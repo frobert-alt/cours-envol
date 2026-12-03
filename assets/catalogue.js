@@ -1,0 +1,38 @@
+/* Images du diaporama de l'accueil (dossier img/). Ajouter une ligne par image. */
+window.DIAPO = [
+  { src: 'img/diapo-1.jpg', alt: 'Un chaton roux endormi sur un cahier.' },
+  { src: 'img/diapo-2.jpg', alt: 'Un lapin blanc à côté de livres d’école.' },
+  { src: 'img/diapo-3.jpg', alt: 'Une figurine de licorne près d’un cahier.' },
+  { src: 'img/diapo-4.jpg', alt: 'Une licorne dans une prairie fleurie.' },
+  { src: 'img/diapo-5.jpg', alt: 'Trois chatons roux dans un panier fleuri.' },
+  { src: 'img/accueil-1.jpg', alt: 'Une élève écrit dans son cahier, un chat roux couché à côté d’elle.' }
+];
+
+/* ENVOL · catalogue des matières et des fiches.
+   Pour ajouter un cours : ajouter une ligne dans "fiches" (num, nom, type, url, id). */
+window.CATALOGUE = [
+  { cle: 'maths', photo: 'img/maths.jpg', nom: 'Maths', ico: 'maths', c: 'c-maths', phrase: 'Calculer, raisonner, comprendre',
+    chapitres: [
+      { titre: 'Chapitre 5 · Addition et soustraction', fiches: [
+        { num: 'Fiche 1', nom: 'Addition, soustraction', type: 'Exercices guidés', url: 'maths/chap5-fiche1.html', id: 'maths-c5-f1' },
+        { num: 'Fiche 2', nom: 'Ordre de grandeur', type: 'Exercices guidés', url: 'maths/chap5-fiche2.html', id: 'maths-c5-f2' },
+        { num: 'Fiche 3', nom: 'Les problèmes', type: 'Exercices guidés', url: 'maths/chap5-fiche3.html', id: 'maths-c5-f3' },
+        { num: 'Fiche 4', nom: 'Organisation d’un calcul', type: 'Exercices guidés', url: 'maths/chap5-fiche4.html', id: 'maths-c5-f4' },
+        { num: 'Ex. 40 et 50', nom: 'Additions et soustractions à trous', type: 'Exercices guidés', url: 'maths/operations-a-trous.html' },
+        { num: 'Quiz', nom: 'Grand quiz mélangé du chapitre', type: 'Révision', url: 'maths/chap5-quiz.html', id: 'maths-c5-quiz' },
+        { num: 'Mémo', nom: 'Fiche mémo, cartes et plan de révision', type: 'À imprimer', url: 'maths/chap5-memo.html' }
+      ] }
+    ] },
+  { cle: 'francais', photo: 'img/francais.jpg', nom: 'Français', ico: 'francais', c: 'c-francais', phrase: 'Lire, écrire, bien conjuguer', chapitres: [] },
+  { cle: 'anglais', photo: 'img/anglais.jpg', nom: 'Anglais', ico: 'anglais', c: 'c-anglais', phrase: 'Speak, play, learn',
+    chapitres: [
+      { titre: 'Friends and family · Les possessifs', fiches: [
+        { num: 'Activité 1', nom: 'His, her ou their ?', type: 'Exercice B', url: 'anglais/determinants-possessifs.html' },
+        { num: 'Activité 2', nom: 'Possessifs et génitif · cours et jeu', type: 'Cours + jeu', url: 'anglais/possessifs-et-genitif.html' },
+        { num: 'Activité 3', nom: 'L’enquête de Tom', type: 'Jeu', url: 'anglais/enquete-tom.html' }
+      ] }
+    ] },
+  { cle: 'histoire', photo: 'img/histoire.jpg', nom: 'Histoire-Géo', ico: 'histoire', c: 'c-histoire', phrase: 'Le passé et le monde', chapitres: [] },
+  { cle: 'sciences', photo: 'img/sciences.jpg', nom: 'Sciences', ico: 'sciences', c: 'c-sciences', phrase: 'Observer et expérimenter', chapitres: [] },
+  { cle: 'emc', photo: 'img/emc.jpg', nom: 'EMC', ico: 'emc', c: 'c-emc', phrase: 'Vivre ensemble', chapitres: [] }
+];

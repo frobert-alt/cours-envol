@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’enquête de Tom · ENVOL</title>
+<link rel="stylesheet" href="../envol.css">
+<style>
+.cover{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:center}.cover img{width:100%;border-radius:14px}.choice[aria-pressed=true]{background:#523589;color:white}.phrase{font-size:clamp(1.15rem,4vw,1.5rem);font-weight:680;line-height:1.5}.tools{display:flex;flex-wrap:wrap;gap:4px}button{min-height:44px}.stamp{animation:stamp .32s ease-out}@keyframes stamp{from{transform:translateY(5px);opacity:.4}}@media(prefers-reduced-motion:reduce){.stamp{animation:none}}@media(max-width:550px){.cover{grid-template-columns:1fr}.cover img{max-height:140px;object-fit:cover}}
+</style>
+<body>
+<nav class="bar" aria-label="Navigation"><a class="brand" href="../index.html">ENVOL</a><button type="button" id="sound" aria-pressed="false">Activer le son</button></nav>
+<main class="lesson">
+<header class="cover"><div><p class="eyebrow">Anglais · Friends and Family</p><h1>L’enquête de Tom</h1><p>Le chat a mélangé les étiquettes du dossier. Retrouve de qui on parle, puis complète chaque phrase avec le bon possessif.</p></div><img src="../img/chat.svg" alt="Un chat roux près d’un cahier ouvert."></header>
+<details open id="example"><summary>Essaie la méthode avec un exemple</summary><p lang="en">Emma has a brother. <mark>Emma’s</mark> brother is Max.</p><button id="transform" type="button" aria-expanded="false" aria-controls="reveal">Remplacer Emma’s</button><p id="reveal" hidden><span lang="en"><mark>Her</mark> brother is Max.</span> Le frère est celui d’Emma. <strong>She → her.</strong></p><button id="start" type="button" class="primary">Ouvrir le dossier</button></details>
+<article id="game" hidden>
+<label id="progress-label" for="progress"></label><progress id="progress" max="6" value="0"></progress>
+<h2 id="heading" tabindex="-1"></h2>
+<p id="phrase" class="phrase" lang="en"></p>
+<form id="answer">
+<div id="fields"></div>
+<div class="tools"><button class="primary" id="check">Vérifier</button><button type="button" id="hint">Indice</button><button type="button" id="solution">Voir la solution</button></div>
+</form>
+<p id="feedback" aria-live="polite"></p>
+<button type="button" id="next" hidden>Ouvrir l’indice suivant →</button>
+</article>
+<article id="results" hidden><h2 id="done" tabindex="-1">Dossier reconstitué !</h2><p id="score"></p>
+<details><summary>Mes réponses à reporter sur la fiche</summary><ol id="correction" lang="en"></ol></details>
+<details><summary>Récite la règle, puis vérifie</summary><p>Repère à qui appartient ce dont on parle. <span lang="en">I → my, you → your, he → his, she → her, it → its, we → our, they → their.</span></p></details>
+<button id="review" type="button">Rejouer les phrases avec aide ou erreur</button>
+<button id="restart" class="primary" type="button">Recommencer</button>
+</article>
+<details id="notes"><summary>Consulter les notes de l’enquête</summary><p lang="en">Delia is Tom’s sister. She is grumpy. Mr Fullerman is Tom’s teacher. He is strict. Marcus Meldrew and Amy Porter are Tom’s classmates. Tom goes to Oakfield Primary School.</p></details>
+</main>
+<script>
+const cards = [
+  { title:"La sœur de Tom", phrase:"She is grumpy: ___ name is ___.", options:["her","his","its"], word:"her", names:[["Delia"]], clue:"Observe « she ». De qui parle la phrase ?", rule:"She → her. La personne grincheuse est Delia." },
+  { title:"Le professeur de Tom", phrase:"He is very strict: ___ name is ___.", options:["her","his","its"], word:"his", names:[["Mr Fullerman","Fullerman"]], clue:"Observe « he ». Qui est très sévère dans les notes ?", rule:"He → his. Le professeur s’appelle Mr Fullerman." },
+  { title:"Les voisins de classe", phrase:"They are Tom’s neighbours in class: ___ names are ___ and ___.", options:["his","her","their"], word:"their", names:[["Marcus","Marcus Meldrew"],["Amy","Amy Porter"]], clue:"Observe « they » et retrouve les deux camarades.", rule:"They → their. On parle de Marcus et d’Amy." },
+  { title:"L’école primaire de Tom", phrase:"Tom goes to Primary school. ___ name is ___.", options:["her","his","its"], word:"its", names:[["Oakfield Primary School","Oakfield"]], clue:"Cherche à quoi appartient le nom. « Name », ici, désigne le nom de l’école.", rule:"It → its. On parle d’Oakfield Primary School." },
+  { title:"Charles Delaunay", phrase:"‘Charles Delaunay’ is the name of ___ school.", options:["my","your","our"], word:"our", names:[], clue:"Imagine que toute la classe présente son école. Comment dit-on « notre » ?", rule:"We → our. Les élèves parlent de leur école ensemble." },
+  { title:"Défi final · sans choix proposés", phrase:"Maya and Leo have a dog. ___ dog is called Pixel.", word:"their", names:[], clue:"Qui a un chien ? Quel pronom remplace Maya et Leo ?", rule:"They → their. Pixel est le chien de Maya et Leo." }
+];
+const $ = id => document.getElementById(id);
+const normalize = value => value.toLowerCase().trim().replace(/[.]/g,"").replace(/\s+/g," ");
+const completed = new Map();
+let deck = [], position = 0, selected = "", hints = 0, neededHelp = false, locked = false;
+let sound = null, audible = false;
+
+function chime(){
+  if(!audible || !sound) return;
+  const tone = sound.createOscillator(), volume = sound.createGain();
+  tone.frequency.setValueAtTime(523, sound.currentTime);
+  tone.frequency.setValueAtTime(659, sound.currentTime + .12);
+  volume.gain.setValueAtTime(.08, sound.currentTime);
+  volume.gain.exponentialRampToValueAtTime(.001, sound.currentTime + .29);
+  tone.connect(volume).connect(sound.destination);
+  tone.start();
+  tone.stop(sound.currentTime + .3);
+}
+$("sound").onclick = async () => {
+  audible = !audible;
+  if(audible){
+    try {
+      sound ||= new AudioContext();
+      await sound.resume();
+    } catch { audible = false; }
+  }
+  $("sound").setAttribute("aria-pressed",audible);
+  $("sound").textContent = audible ? "Couper le son" : "Activer le son";
+  if(audible) chime();
+};
+$("transform").onclick = () => {
+  $("reveal").hidden = !$("reveal").hidden;
+  $("transform").setAttribute("aria-expanded",!$("reveal").hidden);
+  $("reveal").classList.toggle("stamp",!$("reveal").hidden);
+};
+function begin(sequence){
+  deck = sequence;
+  position = 0;
+  $("results").hidden = true;
+  $("example").open = false;
+  $("game").hidden = false;
+  showCard();
+}
+function showCard(){
+  const index = deck[position], card = cards[index];
+  selected = "";
+  hints = 0;
+  neededHelp = false;
+  $("notes").open = false;
+  locked = false;
+  $("progress").max = deck.length;
+  $("progress").value = position;
+  $("progress-label").textContent = position + " / " + deck.length + " étapes terminées";
+  $("heading").textContent = index < 5 ? (index + 1) + " · " + card.title : card.title;
+  $("phrase").textContent = card.phrase;
+  $("fields").replaceChildren();
+  $("feedback").textContent = "";
+  $("next").hidden = true;
+  $("hint").hidden = !card.options;
+  $("solution").hidden = !card.options;
+  $("hint").disabled = $("solution").disabled = $("check").disabled = false;
+  if(card.options){
+    const group = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = "Choisis le possessif";
+    group.append(legend);
+    card.options.forEach(word => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      button.lang = "en";
+      button.textContent = word;
+      button.setAttribute("aria-pressed","false");
+      button.onclick = () => {
+        selected = word;
+        group.querySelectorAll("button").forEach(option => option.setAttribute("aria-pressed",option === button));
+      };
+      group.append(button);
+    });
+    $("fields").append(group);
+  } else addInput("Possessif", "word");
+  card.names.forEach((variants,i) => addInput(card.names.length === 2 ? "Nom " + (i + 1) : "Nom", "name" + i));
+  $("heading").focus();
+}
+function addInput(label,id){
+  const element = document.createElement("label");
+  const input = document.createElement("input");
+  element.textContent = label;
+  input.id = id;
+  input.spellcheck = false;
+  element.append(input);
+  $("fields").append(element);
+}
+function resolvedSentence(card){
+  const words = [card.word,...card.names.map(options => options[0])];
+  const phrase = card.phrase.replace(/___/g,() => words.shift());
+  return phrase.replace(/(^|\. )([a-z])/g,(_,prefix,letter) => prefix + letter.toUpperCase());
+}
+function feedback(message, ok=false){
+  $("feedback").className = ok ? "ok stamp" : "retry";
+  $("feedback").textContent = message;
+}
+function finishCard(card, assisted){
+  locked = true;
+  completed.set(deck[position],assisted);
+  $("fields").querySelectorAll("button,input").forEach(element => element.disabled = true);
+  $("hint").disabled = $("solution").disabled = $("check").disabled = true;
+  $("progress").value = position + 1;
+  $("progress-label").textContent = (position + 1) + " / " + deck.length + " étapes terminées";
+  feedback(resolvedSentence(card) + " " + card.rule,true);
+  $("next").textContent = position === deck.length - 1 ? "Voir mon dossier" : "Étape suivante →";
+  $("next").hidden = false;
+  $("next").focus();
+  if(!assisted) chime();
+}
+$("answer").onsubmit = event => {
+  event.preventDefault();
+  if(locked) return;
+  const card = cards[deck[position]];
+  const word = card.options ? selected : normalize($("word").value);
+  const names = card.names.map((_,i) => normalize($("name"+i).value));
+  if(!word || names.some(name => !name)){
+    feedback("Complète tous les blancs avant de vérifier.");
+    return;
+  }
+  const matches = (i,j) => card.names[j].some(name => normalize(name) === names[i]);
+  const namesOk = names.every((_,i) => matches(i,i)) || (names.length === 2 && matches(0,1) && matches(1,0));
+  if(word === card.word && namesOk){
+    finishCard(card,neededHelp);
+    return;
+  }
+  neededHelp = true;
+  $("hint").hidden = $("solution").hidden = false;
+  feedback(word !== card.word ? "Regarde de qui ou de quoi on parle, puis réessaie." : "Le possessif est bon ! Vérifie les noms dans les notes de l’enquête.");
+};
+$("hint").onclick = () => {
+  neededHelp = true;
+  const card = cards[deck[position]];
+  hints++;
+  feedback(hints === 1 ? card.clue : card.rule.split(". ")[0] + ". Consulte les notes si tu cherches un nom.");
+};
+$("notes").addEventListener("toggle", () => {
+  if($("notes").open && !$("game").hidden && !locked) neededHelp = true;
+});
+$("solution").onclick = () => finishCard(cards[deck[position]],true);
+$("next").onclick = () => {
+  position++;
+  if(position < deck.length){ showCard(); return; }
+  $("game").hidden = true;
+  $("results").hidden = false;
+  const toReview = Array.from(completed).filter(([,assisted]) => assisted);
+  $("score").textContent = (completed.size - toReview.length) + " étapes réussies du premier coup sans indice sur " + cards.length + ".";
+  $("review").hidden = toReview.length === 0;
+  $("correction").replaceChildren(...cards.slice(0,5).map(card => {
+    const item = document.createElement("li");
+    item.textContent = resolvedSentence(card);
+    return item;
+  }));
+  $("done").focus();
+};
+const all = () => cards.map((_,i) => i);
+$("start").onclick = $("restart").onclick = () => {
+  completed.clear();
+  begin(all());
+};
+$("review").onclick = () => begin(Array.from(completed).filter(([,assisted]) => assisted).map(([index]) => index));
+</script>
+</body>
+</html>

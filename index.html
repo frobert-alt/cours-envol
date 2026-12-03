@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours ENVOL</title>
+<link rel="stylesheet" href="assets/envol.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><span id="logoOiseau"></span>ENVOL</a>
+  <span class="sp"></span>
+  <a class="pill" href="#parent">Espace papa</a>
+</header>
+<main class="wrap" id="vue"></main>
+<script src="assets/art.js"></script>
+<script src="assets/catalogue.js"></script>
+<script src="assets/envol.js"></script>
+<script>
+{
+const vue = document.getElementById('vue');
+document.getElementById('logoOiseau').innerHTML = ART.oiseau();
+const lire = id => ENVOL.store.get('envol:' + id, null);
+const etoiles = n => `<span class="etoiles" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(k => k <= n ? ART.etoile() : ART.etoile('#E8D9E6')).join('')}</span>`;
+const nbFiches = m => m.chapitres.reduce((a, c) => a + c.fiches.length, 0);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const sparks = [[8, 12, '#FFD36E', 0], [46, 6, '#F48FB1', .6], [88, 18, '#B9A4E8', 1.2], [60, 40, '#8ED8C1', 1.8], [20, 52, '#FFC8A2', .9]]
+  .map(([x, y, c, d]) => `<span class="scintille" style="left:${x}%;top:${y}%;animation-delay:${d}s">${ART.etoile(c)}</span>`).join('');
+
+const sparksPhoto = [[4, 10, '#FFD36E', 0], [30, 8, '#F48FB1', .7], [12, 70, '#B9A4E8', 1.4]]
+  .map(([x, y, c, d]) => `<span class="scintille" style="--x:${x};top:${y}%;animation-delay:${d}s">${ART.etoile(c)}</span>`).join('');
+function accueil() {
+  const toutes = CATALOGUE.flatMap(m => m.chapitres.flatMap(c => c.fiches.filter(f => f.id).map(f => ({ ...f, m }))));
+  const faites = toutes.filter(f => lire(f.id)?.fait).length;
+  const suivante = toutes.find(f => !lire(f.id)?.fait);
+  vue.innerHTML = `
+  <section class="hero ${DIAPO.length ? 'photo' : ''}">
+    ${DIAPO.length ? `<div class="diapo" aria-roledescription="diaporama">${DIAPO.map((d, k) => `<img src="${d.src}" alt="${esc(d.alt)}" class="${k ? '' : 'on'}">`).join('')}</div>
+    ${DIAPO.length > 1 ? `<div class="points">${DIAPO.map((_, k) => `<button aria-label="Image ${k + 1}" class="${k ? '' : 'on'}" data-k="${k}"></button>`).join('')}</div>` : ''}` : ''}
+    <div class="texte">
+      <p class="chapeau">Coucou Lily ✨</p>
+      <h1>Ton carnet<br><span>magique</span> de 6e</h1>
+      <p>Une idée à la fois, des défis, des étoiles… et Caramel le chat pour t’aider quand ça coince.</p>
+      <div class="rangee">${suivante ? `<a class="btn" href="${suivante.url}">Continuer : ${esc(suivante.num)} ${esc(suivante.m.nom)}</a>` : ''}<a class="btn doux" href="#maths">Mes matières</a></div>
+      <p class="note">⭐ ${faites} fiche${faites > 1 ? 's' : ''} terminée${faites > 1 ? 's' : ''} sur ${toutes.length}</p>
+    </div>
+    <div class="scene" ${DIAPO.length ? 'hidden' : ''}>
+      <svg class="arc" viewBox="0 0 400 200" aria-hidden="true"><g fill="none" stroke-width="14" stroke-linecap="round" opacity=".75">
+        <path d="M30 190 A170 170 0 0 1 370 190" stroke="#F48FB1"/><path d="M52 190 A148 148 0 0 1 348 190" stroke="#FFC8A2"/>
+        <path d="M74 190 A126 126 0 0 1 326 190" stroke="#8ED8C1"/><path d="M96 190 A104 104 0 0 1 304 190" stroke="#B9A4E8"/></g></svg>
+      ${sparks}${ART.chat()}${ART.licorne()}
+    </div>
+    ${DIAPO.length ? sparksPhoto : ''}
+  </section>
+  <div class="section-titre"><h2>Mes matières</h2></div>
+  <div class="matieres">${CATALOGUE.map(m => `
+    <a class="matiere ${m.c}" href="#${m.cle}">${ART.icones[m.ico]}<b>${m.nom}</b><small>${m.phrase}</small>
+    <small>${nbFiches(m) ? nbFiches(m) + ' fiche' + (nbFiches(m) > 1 ? 's' : '') : 'Bientôt'}</small></a>`).join('')}</div>`;
+  diaporama();
+}
+let minuteur;
+function diaporama() {
+  clearInterval(minuteur);
+  const imgs = [...vue.querySelectorAll('.diapo img')], pts = [...vue.querySelectorAll('.points button')];
+  if (imgs.length < 2) return;
+  let k = 0;
+  const montre = n => { k = (n + imgs.length) % imgs.length; imgs.forEach((x, j) => x.classList.toggle('on', j === k)); pts.forEach((x, j) => x.classList.toggle('on', j === k)); };
+  pts.forEach(p => p.onclick = () => { montre(+p.dataset.k); clearInterval(minuteur); minuteur = setInterval(() => montre(k + 1), 6000); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) minuteur = setInterval(() => montre(k + 1), 6000);
+}
+
+function matiere(m) {
+  vue.innerHTML = `
+  <p><a class="pill" href="#">← Toutes mes matières</a></p>
+  <section class="banniere ${m.c}">
+    ${m.photo ? `<img src="${m.photo}" alt="" onerror="this.remove()">` : ''}
+    <div class="bn-txt"><span class="bn-ico">${ART.icones[m.ico]}</span><div><h1>${m.nom}</h1><p>${m.phrase}</p></div></div>
+  </section>
+  ${m.chapitres.length ? m.chapitres.map(c => `
+    <section class="chapitre"><h3>${ART.etoile('#E0457B').replace('class="art etoile"', 'class="art etoile" style="width:26px"')} ${c.titre}</h3>
+    <div class="fiches">${c.fiches.map(f => { const d = f.id ? lire(f.id) : null; return `
+      <a class="fiche" href="${f.url}"><span class="num">${f.num}</span><span class="nom">${f.nom}</span>
+      <span class="note">${f.type}</span>
+      <span class="meta"><span>${d?.fait ? '✅ Terminée' : f.id ? 'À faire' : ''}</span>${f.id ? etoiles(d?.etoiles || 0) : ''}</span></a>`; }).join('')}</div></section>`).join('')
+  : `<div class="vide">${ART.chat()}<div><h3>Bientôt ici !</h3><p>Caramel attend ta prochaine leçon de ${m.nom}. Papa l’ajoutera dès que ton cours sera prêt.</p></div></div>`}`;
+}
+
+function parent() {
+  let ok = null; try { ok = sessionStorage.getItem('envol-papa'); } catch {}
+  if (ok !== 'ok') {
+    vue.innerHTML = `<section class="carte-papa" style="max-width:520px;margin:30px auto"><h2>Espace papa</h2>
+      <p>Entre le code pour voir les réussites et les erreurs de Lily.</p>
+      <label class="saisie"><input id="code" type="password" aria-label="Code parent" autocomplete="off"><button class="btn" id="ok">Entrer</button></label>
+      <p class="note">Code par défaut : <b>papa</b> (les données restent dans ce navigateur, rien n’est envoyé).</p><p id="msg"></p></section>`;
+    const go = () => { if (document.getElementById('code').value.trim().toLowerCase() === 'papa') { try { sessionStorage.setItem('envol-papa', 'ok'); } catch {} parent(); } else document.getElementById('msg').textContent = 'Code incorrect.'; };
+    document.getElementById('ok').onclick = go;
+    document.getElementById('code').onkeydown = e => { if (e.key === 'Enter') go(); };
+    return;
+  }
+  const lignes = CATALOGUE.flatMap(m => m.chapitres.flatMap(c => c.fiches.filter(f => f.id).map(f => ({ f, m, d: lire(f.id) }))));
+  const erreurs = lignes.flatMap(({ f, d }) => Object.values(d?.erreurs || {}).map(e => ({ ...e, f }))).sort((a, b) => b.n - a.n);
+  vue.innerHTML = `<div class="parent">
+  <p><a class="pill" href="#">← Accueil</a></p><h1>Espace papa</h1>
+  <section class="carte-papa"><h2>Où en est Lily ?</h2><div class="tab-wrap"><table><thead><tr><th>Fiche</th><th>État</th><th>Étoiles</th><th>Ressenti</th><th>Dernière fois</th></tr></thead><tbody>
+  ${lignes.map(({ f, m, d }) => `<tr><td>${m.nom} · ${f.num} – ${f.nom}</td><td>${d?.fait ? 'Terminée' : 'À faire'}</td><td>${d ? etoiles(d.etoiles || 0) : '–'}</td><td>${d?.humeur != null ? ['😟', '🙂', '😃'][d.humeur] : '–'}</td><td>${d?.date || '–'}</td></tr>`).join('')}
+  </tbody></table></div></section>
+  <section class="carte-papa"><h2>Les questions les plus ratées</h2>
+  ${erreurs.length ? `<table><thead><tr><th>Fiche</th><th>Question</th><th>Bonne réponse</th><th>Ratée</th></tr></thead><tbody>${erreurs.slice(0, 15).map(e => `<tr><td>${e.f.num}</td><td>${esc(e.q)}</td><td>${esc(e.rep)}</td><td>${e.n}×</td></tr>`).join('')}</tbody></table>
+    <p class="note">Une question « ratée » = 2 essais faux. Faites-la refaire à voix haute en demandant « Pourquoi ? » plutôt que de donner la réponse.</p>`
+  : '<p>Aucune erreur enregistrée pour l’instant.</p>'}</section>
+  <section class="carte-papa"><h2>Plan de révision</h2><p>Date du contrôle : <input type="date" id="ctrl" style="border:3px solid var(--lav);border-radius:12px;padding:6px"></p><ol id="plan"></ol>
+  <p class="note">Révisions espacées (J+1, J+3, J+7, veille, J+30) : 5 à 10 questions à chaque fois, sans regarder la leçon d’abord.</p></section>
+  <section class="carte-papa"><h2>Fiches pour papa</h2><p><a href="maths/chap5-memo.html#papa">Maths · Chapitre 5 : l’essentiel, 3 questions à poser, les pièges</a></p></section>
+  <p><button class="btn doux" id="sortir">Quitter l’espace papa</button></p></div>`;
+  const ctrl = document.getElementById('ctrl');
+  ctrl.value = ENVOL.store.get('envol:controle', '');
+  const plan = () => {
+    const f = d => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const j = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+    const items = [['J+1', j(1)], ['J+3', j(3)], ['J+7', j(7)]];
+    if (ctrl.value) { const c = new Date(ctrl.value + 'T12:00'); const v = new Date(c); v.setDate(c.getDate() - 1); items.push(['Veille du contrôle', v]); const t = new Date(c); t.setDate(c.getDate() + 30); items.push(['J+30 après le contrôle', t]); }
+    document.getElementById('plan').innerHTML = items.map(([l, d]) => `<li><b>${l}</b> : ${f(d)}</li>`).join('');
+  };
+  ctrl.onchange = () => { ENVOL.store.set('envol:controle', ctrl.value); plan(); };
+  plan();
+  document.getElementById('sortir').onclick = () => { try { sessionStorage.removeItem('envol-papa'); } catch {} location.hash = ''; };
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  const m = CATALOGUE.find(x => x.cle === h);
+  if (h === 'parent') parent(); else if (m) matiere(m); else accueil();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Possessifs et génitif • ENVOL Anglais</title>
+<link rel="stylesheet" href="../envol.css">
+<style>
+[hidden]{display:none!important}
+.lesson{max-width:980px}
+.cover{display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;padding:0!important}
+.cover>div{padding:clamp(20px,4vw,36px)}
+.cover img{width:100%;height:100%;min-height:180px;object-fit:cover}
+body.game{background:#211b36;color:#fff4db;--line:#66587a}
+.game .bar,.game .lesson header,.game .lesson article,.game .lesson details{background:#33294a}
+.game .bar a{color:#fff4db}
+.game .eyebrow,.game .ok,.game .retry{color:#ffdc91}
+.game button.primary{background:#ffdc91;color:#302346;border-color:#ffdc91}
+.mode,.actions,.options{display:flex;flex-wrap:wrap;gap:.45rem}
+button[aria-pressed=true]{border:2px solid currentColor;font-weight:750}
+button:disabled{opacity:.55;cursor:default}
+.scene{font-size:clamp(1.22rem,4vw,1.65rem);line-height:1.5;margin:1rem 0}
+.gap{display:inline-block;color:#523589;background:#f2eafb;padding:0 .4em;border-radius:.3em;font-weight:700}
+.album{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 1rem}.album span{width:1.55rem;height:1.9rem;border:1px dashed #b6a4ce;border-radius:.25rem}.album .restored{background:#ffdc91;border:1px solid #ffdc91;color:#302346;text-align:center}
+.tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em;text-align:center;margin:1em 0}
+.tree p{margin:0;padding:.6em;border-radius:.65em;background:#eee7fa;color:#25213a}
+.tree .sisters{grid-column:1/-1;background:#faeddc}
+.tree .child{border-top:3px solid #8b70b2}
+fieldset{border:0;padding:0;margin:0}
+#demo-value{display:inline-block}
+.flash{animation:appear .38s ease-out}
+@keyframes appear{from{transform:translateY(.4em);opacity:.2}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+@media(max-width:600px){.cover{grid-template-columns:1fr}.cover img{max-height:160px;min-height:0;object-position:center 55%}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="../index.html">ENVOL</a><a href="../index.html#anglais">Mes matières</a></header>
+<main class="lesson">
+<header class="cover">
+<div>
+<p class="eyebrow">Anglais · 6e</p>
+<h1>À qui est-ce ?</h1>
+<p>Choisis le bon possessif et apprends à dire « de qui » en anglais.</p>
+<div class="mode"><button type="button" id="learn" aria-pressed="true">Cours guidé</button><button type="button" id="play" aria-pressed="false">Jouer à l’album secret</button><button type="button" id="sound" hidden aria-pressed="false">Son coupé</button></div>
+</div>
+<img src="../img/chat.svg" alt="Un cahier ouvert et un chat roux.">
+</header>
+<article id="intro">
+<h2 id="intro-title">Deux façons de dire « à qui »</h2>
+<div id="lesson-guide">
+<p><strong>Emma’s brother</strong> veut dire « le frère d’Emma ». On peut remplacer <strong>Emma’s</strong> par <strong>her</strong>, car on parle d’Emma.</p>
+<p class="scene" lang="en"><span id="demo-value" class="gap">Emma’s</span> brother</p>
+<button type="button" id="demo">Voir la transformation</button>
+<details><summary>Voir les sept possessifs</summary><p lang="en">I → <b>my</b> · you → <b>your</b> · he → <b>his</b> · she → <b>her</b> · it → <b>its</b> · we → <b>our</b> · they → <b>their</b></p><p>Le possessif se choisit d’après la personne ou la chose à qui quelque chose appartient. <b>Its</b> s’écrit sans apostrophe.</p></details>
+</div>
+<p id="game-guide" hidden>Les étiquettes se sont détachées de l’album. Retrouve d’abord à qui appartiennent les objets, puis rétablis les liens de famille. Chaque réponse réparée rend une page à l’album.</p>
+<div class="actions"><button type="button" class="primary" id="start">Commencer les exercices</button></div>
+</article>
+<article id="activity" hidden>
+<p id="step" class="eyebrow"></p>
+<progress id="progress" aria-label="Progression"></progress>
+<div class="album" id="album" aria-hidden="true" hidden></div>
+<h2 id="question-title" tabindex="-1"></h2>
+<details id="family" hidden>
+<summary>Consulter l’arbre de famille</summary>
+<div class="tree">
+<p class="sisters">Lily Evans et Petunia Evans sont sœurs.</p>
+<p>James Potter et Lily Evans<br><strong>Parents de Harry</strong></p><p>Vernon Dursley et Petunia Evans<br><strong>Parents de Dudley</strong></p>
+<p class="child"><strong>Harry Potter</strong></p><p class="child"><strong>Dudley Dursley</strong></p>
+</div>
+</details>
+<p id="sentence" class="scene" lang="en"></p>
+<form id="answer">
+<fieldset id="fields"><legend id="prompt"></legend><div class="options" id="options"></div><div id="inputs"></div></fieldset>
+<div class="actions"><button class="primary" id="check">Vérifier</button><button type="button" id="hint">Indice</button><button type="button" id="solution" hidden>Voir la solution</button><button type="button" id="listen">Écouter la phrase</button></div>
+</form>
+<p id="feedback" aria-live="polite"></p>
+<button type="button" class="primary" id="next" hidden>Continuer</button>
+</article>
+<article id="finish" hidden>
+<h2 id="result-title" tabindex="-1"></h2>
+<p id="result"></p>
+<details><summary>Comparer avec mon manuel</summary><ol id="review"></ol></details>
+<details><summary>Je me rappelle la règle ?</summary><p>De qui parle le possessif dans <em>her brother</em> ? Où place-t-on le <b>’s</b> dans <em>Emma’s brother</em> ?</p><p><b>Her</b> renvoie à la personne dont on parle. Le <b>’s</b> vient juste après le nom de cette personne, devant <b>brother</b>.</p></details>
+<button type="button" id="retry">Revoir les réponses à retravailler</button><button type="button" id="restart">Recommencer</button>
+</article>
+</main>
+<script>
+const questions = [
+ ['1.1','Liz Pichon is the author of Tom Gates. My teacher loves | books.',['her'],'Qui a écrit les livres ?','Liz Pichon → she → her.'],
+ ['1.2','Amy is nice and smart! Tom is in | class.',['her'],'De qui parle-t-on quand on dit « sa classe » ?','Amy → she → her.'],
+ ['1.3','Tom, Marcus and Amy are in the same class. | teacher is called Mr Fullerman.',['their'],'Combien d’élèves ont ce professeur ?','Tom, Marcus et Amy → they → their.'],
+ ['2.1','“Do you know Amy?” “Yes, | brother is in my class.”',['her'],'Qui est la sœur du garçon ?','Amy → she → her.'],
+ ['2.2','Amy and Tom go to the same school. | name is Oakfield School.',['its'],'Oakfield School est le nom de quoi ?','L’école → it → its.'],
+ ['2.3','This is | teacher, Mr Fullerman. We think he is too strict!',['our'],'Repère le mot « We ». Qui parle de son professeur ?','We → our.'],
+ ['2.4','My twin sister and I are excited. It’s | birthday today!',['our'],'Qui fête son anniversaire ?','Ma sœur et moi → we → our.'],
+ ['3.1','James Potter is | husband.',['Lily Evans’'],'Retrouve la femme de James dans l’arbre.','James est le mari de Lily Evans. Ajoute l’apostrophe après Evans.',['Lily Evans’s']],
+ ['3.2','Petunia Evans is | aunt.',['Harry Potter’s'],'Suis le lien entre Petunia et la maman de Harry.','Petunia est la tante de Harry. Ajoute ’s après le nom de Harry.',['Harry’s']],
+ ['3.3','Dudley is | cousin.',['Harry’s'],'Les mamans de Harry et Dudley sont sœurs.','Dudley est le cousin de Harry. Ajoute ’s après Harry.',['Harry Potter’s']],
+ ['3.4','Harry Potter is | and | son.',['James Potter’s','Lily Evans’'],'Repère les deux parents de Harry, dans l’ordre père puis mère.','James Potter est le père et Lily Evans est la mère. Marque le génitif dans chacun des deux blancs.',['James’s','Lily Evans’s','Lily’s']],
+ ['3.5','Petunia is | sister.',['Lily Evans’'],'Regarde le lien entre Petunia et Lily en haut de l’arbre.','Lily Evans est la sœur de Petunia.',['Lily Evans’s','Lily’s']],
+ ['Défi 1','Maya and I have a dog. | dog is called Pixel.',['Our'],'« Maya and I », c’est « nous ».','We → our.'],
+ ['Défi 2','Leo is Emma’s brother. | brother is called Leo.',['Her'],'De qui est Leo le frère ?','Emma’s peut être remplacé par her.']
+].map(([label,phrase,answers,clue,why,variants=[]])=>({label,phrase,answers,clue,why,variants}));
+const el=id=>document.getElementById(id);
+const all=questions.map((_,i)=>i);
+const normalize=value=>value.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ');
+const complete=(q,values=q.answers)=>q.phrase.split('|').reduce((s,part,i)=>s+(i?values[i-1]+part:part),'');
+const accepted=(q,values)=>q.answers.every((answer,i)=>{
+  const variants=q.answers.length===1?q.variants:i===0?q.variants.slice(0,1):q.variants.slice(1);
+  return [answer,...variants].some(v=>normalize(v)===normalize(values[i]??''));
+});
+let game=false, sound=false, sequence=all, pos=0, attempts=0, helped=false, solved=false, selected=[], results=new Map(), audio;
+function mode(isGame){
+  game=isGame;
+  document.body.classList.toggle('game',game);
+  el('learn').setAttribute('aria-pressed',String(!game));
+  el('play').setAttribute('aria-pressed',String(game));
+  el('intro-title').textContent=game?'Mission · L’album secret':'Deux façons de dire « à qui »';
+  el('start').textContent=game?'Ouvrir l’album':'Commencer les exercices';
+  el('lesson-guide').hidden=game;
+  el('game-guide').hidden=!game;
+  el('sound').hidden=!game;
+  el('intro').hidden=false;
+  el('activity').hidden=true;
+  el('finish').hidden=true;
+}
+function chime(){
+  if(!game||!sound||!window.AudioContext)return;
+  audio??=new AudioContext();
+  audio.resume().then(()=>{
+    [523,659,784].forEach((hz,i)=>{
+      const tone=audio.createOscillator(), gain=audio.createGain(), time=audio.currentTime+i*.09;
+      tone.frequency.value=hz;
+      gain.gain.setValueAtTime(.08,time);
+      gain.gain.exponentialRampToValueAtTime(.001,time+.18);
+      tone.connect(gain).connect(audio.destination);
+      tone.start(time);
+      tone.stop(time+.18);
+    });
+  }).catch(()=>{});
+}
+function start(nextSequence=all){
+  sequence=nextSequence;
+  pos=0;
+  results=new Map();
+  el('intro').hidden=true;
+  el('finish').hidden=true;
+  el('activity').hidden=false;
+  render();
+}
+function render(){
+  const index=sequence[pos], q=questions[index];
+  const family=q.label.startsWith('3'), challenge=index>=12, choices=index<7 && (game||index<5);
+  const tokens=choices?(game?['my','her','his','its','our','their','your']:['her','his','its','our','their']):[];
+  attempts=0;
+  helped=false;
+  solved=false;
+  selected=[];
+  el('step').textContent=game?`Album · ${pos} page${pos===1?'':'s'} sur ${sequence.length}`:`Question ${pos+1} sur ${sequence.length}`;
+  el('album').hidden=!game;
+  el('album').replaceChildren();
+  if(game)sequence.forEach((_,i)=>{
+    const page=document.createElement('span');
+    if(i<pos){
+      page.className='restored';
+      page.textContent='✓';
+    }
+    el('album').append(page);
+  });
+  el('progress').max=sequence.length;
+  el('progress').value=pos;
+  el('question-title').textContent=challenge?q.label:game?`Étiquette ${q.label} · ${family?'Liens de famille':'À qui est-ce ?'}`:`Exercice ${q.label} · ${family?'Génitif':'Déterminants possessifs'}`;
+  el('family').hidden=!family;
+  el('family').open=family&&!game;
+  el('sentence').innerHTML=complete(q,q.answers.map((_,i)=>`<span class="gap">${q.answers.length>1?'___ '+(i+1):'___'}</span>`));
+  el('prompt').textContent=choices?'Choisis un mot.':q.answers.length>1?'Écris les deux groupes de mots dans l’ordre.':'Complète le blanc.';
+  el('options').replaceChildren();
+  el('inputs').replaceChildren();
+  tokens.forEach(token=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.lang='en';
+    button.textContent=token;
+    button.setAttribute('aria-pressed','false');
+    button.onclick=()=>{
+      selected=[token];
+      Array.from(el('options').children).forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    };
+    el('options').append(button);
+  });
+  if(!choices)q.answers.forEach((_,i)=>{
+    const label=document.createElement('label');
+    label.textContent=q.answers.length===1?'Ta réponse':`Réponse ${i+1}`;
+    const input=document.createElement('input');
+    input.type='text';
+    input.lang='en';
+    input.autocomplete='off';
+    input.spellcheck=false;
+    label.append(input);
+    el('inputs').append(label);
+  });
+  el('fields').disabled=false;
+  el('check').hidden=false;
+  el('hint').hidden=challenge;
+  el('solution').hidden=true;
+  el('next').hidden=true;
+  el('feedback').textContent='';
+  el('feedback').className='';
+  el('listen').hidden=!('speechSynthesis' in window);
+  el('question-title').focus();
+}
+function feedback(message,style){
+  el('feedback').className=style;
+  el('feedback').textContent=message;
+}
+function finishQuestion(revealed){
+  if(solved)return;
+  const q=questions[sequence[pos]];
+  solved=true;
+  results.set(sequence[pos],revealed?'revu':helped||attempts?'guidé':'seul');
+  el('sentence').textContent=complete(q);
+  el('fields').disabled=true;
+  el('check').hidden=true;
+  el('hint').hidden=true;
+  el('solution').hidden=true;
+  el('next').hidden=false;
+  el('progress').value=pos+1;
+  if(game){
+    const page=el('album').children[pos];
+    page.className='restored flash';
+    page.textContent='✓';
+  }
+  if(game)el('step').textContent=`Album · ${pos+1} page${pos?'s':''} sur ${sequence.length}`;
+  feedback(revealed?q.why:(game?'Page restaurée ! ':'Bien joué ! ')+q.why,'ok');
+  if(!revealed)chime();
+  el('next').focus();
+}
+el('answer').onsubmit=event=>{
+  event.preventDefault();
+  if(solved)return;
+  const q=questions[sequence[pos]];
+  const inputs=Array.from(el('inputs').querySelectorAll('input'));
+  const values=inputs.length?inputs.map(input=>input.value):selected;
+  if(!values.length||values.some(value=>!value.trim())){
+    feedback('Complète chaque blanc avant de vérifier.','retry');
+    return;
+  }
+  if(accepted(q,values)){finishQuestion(false);return;}
+  attempts++;
+  if(attempts>=2)el('solution').hidden=false;
+  el('hint').hidden=false;
+  feedback(attempts===1?'Réessaie. '+q.clue:'Réessaie avec cet indice. '+q.why,'retry');
+};
+el('hint').onclick=()=>{
+  const q=questions[sequence[pos]];
+  feedback(helped||attempts?q.why:q.clue,'retry');
+  if(helped||attempts)el('solution').hidden=false;
+  helped=true;
+};
+el('solution').onclick=()=>finishQuestion(true);
+el('next').onclick=()=>{
+  pos++;
+  if(pos<sequence.length){render();return;}
+  el('activity').hidden=true;
+  el('finish').hidden=false;
+  el('result-title').textContent=game?'Album reconstitué !':'Tu as terminé !';
+  const values=[...results.values()];
+  el('result').textContent=`${values.filter(v=>v==='seul').length} réussies en autonomie · ${values.filter(v=>v==='guidé').length} réussies avec aide · ${values.filter(v=>v==='revu').length} solutions consultées`;
+  el('review').replaceChildren();
+  questions.slice(0,12).forEach(q=>{
+    const li=document.createElement('li');
+    li.lang='en';
+    li.textContent=q.label+' — '+complete(q);
+    el('review').append(li);
+  });
+  el('retry').hidden=values.every(v=>v==='seul');
+  el('result-title').focus();
+};
+el('listen').onclick=()=>{
+  const q=questions[sequence[pos]];
+  const speech=new SpeechSynthesisUtterance(solved?complete(q):complete(q,q.answers.map(()=> 'blank')));
+  speech.lang='en-GB';
+  speech.rate=.85;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+};
+el('demo').onclick=()=>{
+  const word=el('demo-value');
+  const her=word.textContent==='Emma’s';
+  word.textContent=her?'her':'Emma’s';
+  word.classList.remove('flash');
+  requestAnimationFrame(()=>word.classList.add('flash'));
+  el('demo').textContent=her?'Revoir Emma’s':'Voir la transformation';
+};
+el('learn').onclick=()=>{if(game)mode(false);};
+el('play').onclick=()=>{if(!game)mode(true);};
+el('start').onclick=()=>start();
+el('retry').onclick=()=>start(sequence.filter(index=>results.get(index)!=='seul'));
+el('restart').onclick=()=>start();
+el('sound').onclick=()=>{
+  sound=!sound;
+  el('sound').textContent=sound?'Son activé':'Son coupé';
+  el('sound').setAttribute('aria-pressed',String(sound));
+  if(sound)chime();
+};
+if(location.hash==='#jeu')mode(true);
+</script>
+</body>
+</html>

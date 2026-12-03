@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENVOL – Maths – Additions et soustractions à trous</title>
+<style>
+:root{--rose:#F9C6D9;--fram:#E0457B;--lav:#B9A4E8;--menthe:#8ED8C1;--peche:#FFC8A2;--fond:#FFF6FA;--prune:#3B2140;--ok:#1F7A5C;--ko:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--prune);font-family:"Nunito","Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;font-size:19px;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 12px rgba(224,69,123,.15);padding:8px 14px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--fram);font-size:22px;letter-spacing:1px}
+#bird{width:46px;height:46px;transition:transform .8s cubic-bezier(.2,.8,.2,1.2)}
+.prog{flex:1;height:14px;background:var(--rose);border-radius:10px;overflow:hidden}
+.prog>div{height:100%;width:0;background:linear-gradient(90deg,var(--fram),var(--lav));border-radius:10px;transition:width .5s}
+.hbtn{border:none;background:var(--rose);color:var(--prune);border-radius:14px;padding:6px 10px;font-size:18px;cursor:pointer;font-family:inherit}
+.stars{font-weight:800;color:var(--fram);white-space:nowrap}
+main{max-width:900px;margin:18px auto;padding:0 14px 120px}
+.card{background:#fff;border-radius:26px;box-shadow:0 6px 22px rgba(59,33,64,.08);padding:22px 24px;margin-bottom:16px}
+.tag{display:inline-block;border-radius:12px;padding:3px 12px;font-weight:800;font-size:16px;margin-bottom:6px}
+.t1{background:var(--menthe)}.t2{background:var(--peche)}.t3{background:var(--lav)}.t0{background:var(--rose)}
+h1{font-size:28px;margin:4px 0 10px;color:var(--fram)}
+h2{font-size:22px;margin:4px 0 8px}
+.btn{border:none;background:var(--fram);color:#fff;font-weight:800;font-size:19px;border-radius:18px;padding:11px 22px;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #a92d5a}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.sec{background:#fff;color:var(--fram);border:2px solid var(--fram);box-shadow:none}
+.btn.small{font-size:16px;padding:6px 12px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:default}
+.ecoute{border:none;background:var(--lav);color:var(--prune);border-radius:12px;padding:4px 10px;font-size:16px;cursor:pointer;font-family:inherit;font-weight:700;margin-left:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -2px 12px rgba(224,69,123,.15);padding:10px;display:flex;justify-content:center;gap:14px;z-index:5}
+.def{border-bottom:3px dotted var(--fram);cursor:help;font-weight:800;position:relative}
+.bulle{display:none;position:absolute;left:0;top:110%;background:var(--prune);color:#fff;padding:8px 12px;border-radius:14px;font-weight:600;font-size:16px;width:260px;z-index:9}
+.def.on .bulle{display:block}
+.bloom{font-weight:900;padding:0 4px;border-radius:6px}
+.b1{background:var(--menthe)}.b2{background:var(--peche)}.b3{background:var(--lav)}
+/* opération posée */
+.opwrap{display:flex;justify-content:center;margin:12px 0}
+table.op{border-collapse:collapse;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+table.op td{width:50px;height:54px;text-align:center;border-radius:10px;transition:background .3s}
+table.op td.virg{width:22px}
+table.op tr.head td{font-size:14px;height:24px;color:#6b4a74;font-weight:800}
+table.op tr.carry td{font-size:20px;height:26px;color:var(--fram)}
+table.op tr.line td{border-top:4px solid var(--prune)}
+table.op td.hl{background:#FFE3B8}
+table.op td.pick{cursor:pointer}
+table.op td.pick:hover{background:var(--rose)}
+.slot{width:42px;height:46px;font-size:30px;font-weight:900;text-align:center;border:3px solid #2E8FD6;border-radius:12px;background:#E8F4FF;color:var(--prune);font-family:inherit}
+.slot:disabled{background:#E8F4FF;opacity:1}
+.slot.ok{border-color:var(--ok);background:#DFF6EC}
+.slot.ko{border-color:var(--ko);background:#FDE4E2}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;background:#2E8FD6;vertical-align:middle}
+.bulleq{background:var(--fond);border-left:8px solid var(--fram);border-radius:16px;padding:12px 16px;margin:10px 0}
+.fb{border-radius:16px;padding:12px 16px;margin:10px 0;font-weight:600}
+.fb.ok{background:#DFF6EC;border-left:8px solid var(--ok)}
+.fb.ko{background:#FDE4E2;border-left:8px solid var(--ko)}
+.fb.hint{background:#FFF0E0;border-left:8px solid #E08A2E}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.flip{perspective:800px;height:150px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800}
+.flip .f{background:var(--rose);font-size:21px}
+.flip .b{background:#fff;border:3px solid var(--lav);transform:rotateY(180deg);font-size:16px;font-weight:600}
+.chip{display:inline-block;background:var(--peche);border-radius:14px;padding:9px 14px;font-weight:800;cursor:grab;touch-action:none;user-select:none;margin:4px}
+.chip.sel{outline:4px solid var(--fram)}
+.zone{min-height:54px;border:3px dashed var(--lav);border-radius:16px;padding:6px 10px;display:flex;align-items:center;gap:8px;margin:6px 0;background:#FBF8FF}
+.zone b{color:var(--fram);font-size:22px}
+.zone.ok{border-color:var(--ok);border-style:solid;background:#DFF6EC}
+.zone.ko{border-color:var(--ko);background:#FDE4E2}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--rose);border-radius:16px;padding:10px 14px;margin:6px 0;font-size:19px;font-family:inherit;cursor:pointer;color:var(--prune);font-weight:700}
+.choice:hover{border-color:var(--fram)}
+.choice.ok{border-color:var(--ok);background:#DFF6EC}.choice.ko{border-color:var(--ko);background:#FDE4E2}
+input.txt{font-size:22px;font-family:inherit;padding:6px 10px;border:3px solid #2E8FD6;border-radius:12px;width:120px;text-align:center;font-weight:800;background:#E8F4FF;color:var(--prune)}
+.cle{display:flex;gap:12px;align-items:flex-start;margin:8px 0;padding:10px 14px;border-radius:18px}
+.cle .n{flex:0 0 40px;height:40px;border-radius:50%;background:var(--fram);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:22px}
+.emo{font-size:44px;background:none;border:3px solid transparent;border-radius:18px;cursor:pointer;padding:4px 10px}
+.emo.sel{border-color:var(--fram);background:var(--rose)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--rose);border-radius:20px;padding:6px 12px;font-weight:800;margin:4px}
+.badge.off{opacity:.35;filter:grayscale(1)}
+.mot{display:inline-block;background:var(--lav);border-radius:12px;padding:6px 14px;font-weight:900;margin:4px;font-size:22px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+.overlay{display:none;position:fixed;inset:0;background:rgba(59,33,64,.45);z-index:30;overflow:auto;padding:20px}
+.overlay.on{display:block}
+.sheet{background:#fff;max-width:800px;margin:0 auto;border-radius:20px;padding:26px 30px;font-size:17px}
+.sheet h1{font-size:26px}
+.sheet table{border-collapse:collapse;width:100%}
+.sheet td,.sheet th{border:2px solid var(--rose);padding:6px 8px;text-align:left}
+.sheet th{background:var(--rose)}
+.leit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.leit div{background:var(--fond);border-radius:16px;padding:10px;text-align:center;font-weight:800}
+.small{font-size:16px}
+@media print{
+ body{background:#fff}
+ header,main,.nav,#confetti,.noprint{display:none!important}
+ .overlay.on{display:block;position:static;background:none;padding:0}
+ .sheet{box-shadow:none;border-radius:0;padding:0;max-width:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:600px){table.op{font-size:26px}table.op td{width:38px;height:46px}.slot{width:34px;height:40px;font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="../index.html#maths" style="text-decoration:none" title="Retour à mes fiches">
+  <svg id="bird" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="38" rx="16" ry="12" fill="#E0457B"/><circle cx="44" cy="28" r="9" fill="#E0457B"/><circle cx="47" cy="26" r="2.2" fill="#fff"/><path d="M53 28 l8 2 -8 3z" fill="#FFC8A2"/><path d="M22 34 q-6 -18 14 -20 q-4 10 -2 20z" fill="#B9A4E8"/><path d="M15 40 l-10 -4 4 9z" fill="#8ED8C1"/></svg>
+  ENVOL
+ </a>
+ <div class="prog" aria-label="Progression"><div id="bar"></div></div>
+ <span class="stars" id="stars">⭐ 0</span>
+ <button class="hbtn" id="sonBtn" title="Son">🔊</button>
+ <button class="hbtn" id="parentBtn" title="Espace parent">👨‍👧</button>
+</header>
+<main id="app"></main>
+<div class="nav"><button class="btn sec" id="prev">◀ Retour</button><button class="btn" id="next">Suite ▶</button></div>
+<canvas id="confetti"></canvas>
+<div class="overlay" id="ov"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ---------- stockage local (protégé) ---------- */
+const KEY="envol_maths_trous_v1";
+let S={stars:0,first:{},done:{},conf:null,leit:{},start:null,son:true,screen:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s);}catch(e){}
+if(!S.start)S.start=new Date().toISOString().slice(0,10);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function rec(id,ok,q,expl){if(!(id in S.first)){S.first[id]={ok,q,expl};save();}}
+function star(n=1){S.stars+=n;save();document.getElementById("stars").textContent="⭐ "+S.stars;}
+
+/* ---------- voix ---------- */
+let voix=null;
+function pickVoice(){const v=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.startsWith("fr"));
+ voix=v.find(x=>/Natural|Online|Neural/i.test(x.name))||v.find(x=>/Google/i.test(x.name))||v[0]||null;}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function dire(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t.replace(/●/g,"le rond").replace(/−/g," moins ").replace(/,/g," virgule ").replace(/virgule  /g,", "));
+ u.lang="fr-FR";u.rate=.92;if(voix)u.voice=voix;speechSynthesis.speak(u);}
+function ecoute(t){const b=document.createElement("button");b.className="ecoute";b.textContent="🔈 Écouter";b.onclick=()=>dire(t);return b;}
+
+/* ---------- confettis discrets ---------- */
+const cv=document.getElementById("confetti"),cx=cv.getContext("2d");
+function confettis(){if(!S.son&&false)return;cv.width=innerWidth;cv.height=innerHeight;
+ const cols=["#E0457B","#B9A4E8","#8ED8C1","#FFC8A2","#F9C6D9"];
+ let p=Array.from({length:60},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*10,vy:Math.random()*-9-2,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6+4}));
+ let f=0;(function an(){cx.clearRect(0,0,cv.width,cv.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.35;cx.fillStyle=q.c;cx.fillRect(q.x,q.y,q.r,q.r*.6);});
+ if(++f<80)requestAnimationFrame(an);else cx.clearRect(0,0,cv.width,cv.height);})();}
+function bip(ok){if(!S.son)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();
+ o.frequency.value=ok?880:300;g.gain.value=.06;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.15);}catch(e){}}
+
+/* ---------- petits outils ---------- */
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function def(mot,txt){return `<span class="def" tabindex="0" onclick="this.classList.toggle('on')">${mot}<span class="bulle">${txt}</span></span>`;}
+let lockNext=false;
+function setLock(v){lockNext=v;document.getElementById("next").disabled=v;}
+
+/* ---------- les 6 opérations ---------- */
+const OPS={
+"40a":{sign:"+",head:["C","D","U",",","d"],rows:[["1","a","4",",","b"],["","5","c",",","1"],["e","7","6",",","4"]],ans:{a:2,b:3,c:2,e:1},
+ steps:[
+ {col:4,s:["b"],q:"Colonne des dixièmes : ● + 1 = 4. Quel chiffre ?",h:"Quel nombre ajouté à 1 donne 4 ?",w:"3 + 1 = 4. Pas de retenue."},
+ {col:3,s:[],q:"La virgule : elle est alignée. Celle du résultat est juste en dessous.",w:""},
+ {col:2,s:["c"],q:"Colonne des unités : 4 + ● = 6. Quel chiffre ?",h:"4, puis je compte jusqu’à 6 : combien de pas ?",w:"4 + 2 = 6. Pas de retenue."},
+ {col:1,s:["a"],q:"Colonne des dizaines : ● + 5 = 7. Quel chiffre ?",h:"Quel nombre ajouté à 5 donne 7 ?",w:"2 + 5 = 7. Pas de retenue."},
+ {col:0,s:["e"],q:"Colonne des centaines : il n’y a que le 1 en haut. Que vaut le ● ?",h:"1 + rien = ?",w:"1 descend tout seul : 1."}],
+ check:"124,3 + 52,1 = 176,4 ✔"},
+"40b":{sign:"+",head:["C","D","U",",","d","c"],rows:[["","a","3",",","9","b"],["","5","c",",","8","4"],["d","0","2",",","e","0"]],ans:{a:4,b:6,c:8,d:1,e:8},
+ steps:[
+ {col:5,s:["b"],q:"Centièmes : ● + 4 donne un nombre qui finit par 0. Quel chiffre ?",h:"Le seul nombre qui finit par 0 et qu’on peut obtenir ici, c’est 10. Combien faut-il ajouter à 4 pour faire 10 ?",w:"6 + 4 = 10 : j’écris 0 et je retiens 1.",carry:4},
+ {col:4,s:["e"],q:"Dixièmes : 9 + 8 + 1 (la retenue). Quel chiffre j’écris ?",h:"Calcule 9 + 8, puis ajoute la retenue 1. Tu écris seulement le chiffre des unités.",w:"9 + 8 + 1 = 18 : j’écris 8 et je retiens 1.",carry:2},
+ {col:3,s:[],q:"La virgule : elle est alignée. Je continue à gauche.",w:""},
+ {col:2,s:["c"],q:"Unités : 3 + ● + 1 donne un nombre qui finit par 2. Quel chiffre ?",h:"3 + ● + 1 ne peut pas faire 2 (trop petit). Il faut faire 12. Combien faut-il ajouter à 4 pour faire 12 ?",w:"3 + 8 + 1 = 12 : j’écris 2 et je retiens 1.",carry:1},
+ {col:1,s:["a"],q:"Dizaines : ● + 5 + 1 donne un nombre qui finit par 0. Quel chiffre ?",h:"Il faut faire 10. Combien faut-il ajouter à 6 pour faire 10 ?",w:"4 + 5 + 1 = 10 : j’écris 0 et je retiens 1.",carry:0},
+ {col:0,s:["d"],q:"Centaines : il ne reste que la retenue. Que vaut le ● ?",h:"Regarde le petit 1 rose en haut de la colonne.",w:"La retenue 1 descend : 1."}],
+ check:"43,96 + 58,84 = 102,80 ✔"},
+"40c":{sign:"+",head:["U",",","d","c","m"],rows:[["a",",","9","4","b"],["5",",","c","8","2"],["6",",","0","d","1"]],ans:{a:0,b:9,c:0,d:3},
+ steps:[
+ {col:4,s:["b"],q:"Millièmes : ● + 2 finit par 1.",h:"● + 2 = 1, c’est impossible. Il faut faire 11. Combien ajouter à 2 ?",w:"9 + 2 = 11 : j’écris 1, je retiens 1.",carry:3},
+ {col:3,s:["d"],q:"Centièmes : 4 + 8 + 1.",h:"4 + 8 = 12, plus la retenue.",w:"4 + 8 + 1 = 13 : j’écris 3, je retiens 1.",carry:2},
+ {col:2,s:["c"],q:"Dixièmes : 9 + ● + 1 finit par 0.",h:"9 + 1 fait déjà 10…",w:"9 + 0 + 1 = 10 : j’écris 0, je retiens 1.",carry:0},
+ {col:0,s:["a"],q:"Unités : ● + 5 + 1 = 6.",h:"5 + 1 = 6 déjà. Que reste-t-il à ajouter ?",w:"0 + 5 + 1 = 6."}],
+ check:"0,949 + 5,082 = 6,031 ✔"},
+"50a":{sign:"−",head:["D","U",",","d","c"],rows:[["6","5",",","a","5"],["5","b",",","5","c"],["d","4",",","5","2"]],ans:{a:0,b:0,c:3,d:1},
+ steps:[
+ {col:4,s:["c"],q:"Centièmes : 5 − ● = 2. Astuce détective : 2 + ● = 5.",h:"Quel nombre ajouté à 2 donne 5 ?",w:"5 − 3 = 2, car 2 + 3 = 5."},
+ {col:3,s:["a"],q:"Dixièmes : ● − 5 = 5. Astuce : 5 + 5 = ?",h:"Calcule 5 + 5. Tu n’écris que le chiffre des unités.",w:"5 + 5 = 10 : en haut il y a 0. On ne peut pas faire 0 − 5, donc on emprunte : 10 − 5 = 5. Il y a une retenue.",carry:1},
+ {col:2,s:[],q:"La virgule : elle est alignée. Je continue à gauche.",w:""},
+ {col:1,s:["b"],q:"Unités : 5 − ● − 1 (la retenue) = 4. Astuce : 4 + ● + 1 = 5.",h:"4 + 1 = 5 déjà. Que reste-t-il ?",w:"4 + 0 + 1 = 5 : le ● vaut 0."},
+ {col:0,s:["d"],q:"Dizaines : 6 − 5 = ●.",h:"6 − 5 = ?",w:"6 − 5 = 1."}],
+ check:"Preuve : 14,52 + 50,53 = 65,05 ✔"},
+"50b":{sign:"−",head:["C","D","U",",","d"],rows:[["a","4","b",",","c"],["6","d","3",",","6"],["1","8","4",",","8"]],ans:{a:8,b:8,c:4,d:6},
+ steps:[
+ {col:4,s:["c"],q:"Dixièmes : ● − 6 = 8. Astuce : 8 + 6 = ?",h:"Calcule 8 + 6 et garde le chiffre des unités.",w:"8 + 6 = 14 : en haut il y a 4. On emprunte : 14 − 6 = 8. Retenue 1.",carry:2},
+ {col:3,s:[],q:"La virgule : elle est alignée.",w:""},
+ {col:2,s:["b"],q:"Unités : ● − 3 − 1 = 4. Astuce : 4 + 3 + 1 = ?",h:"Additionne 4, 3 et 1.",w:"4 + 3 + 1 = 8 : le ● vaut 8."},
+ {col:1,s:["d"],q:"Dizaines : 4 − ● = 8. Astuce : 8 + ● finit par 4.",h:"8 + ● = 4 est impossible. Il faut 14. Combien ajouter à 8 ?",w:"8 + 6 = 14 : le ● vaut 6. On a emprunté : retenue 1.",carry:0},
+ {col:0,s:["a"],q:"Centaines : ● − 6 − 1 = 1. Astuce : 1 + 6 + 1 = ?",h:"Additionne 1, 6 et 1.",w:"1 + 6 + 1 = 8."}],
+ check:"Preuve : 184,8 + 663,6 = 848,4 ✔"},
+"50c":{sign:"−",head:["D","U",",","d","c"],rows:[["9","3",",","0","7"],["a","b",",","c","1"],["4","5",",","2","d"]],ans:{a:4,b:7,c:8,d:6},
+ steps:[
+ {col:4,s:["d"],q:"Centièmes : 7 − 1.",h:"7 − 1 = ?",w:"7 − 1 = 6."},
+ {col:3,s:["c"],q:"Dixièmes : 0 − ● = 2. Astuce : 2 + ● finit par 0.",h:"Il faut faire 10. Combien ajouter à 2 ?",w:"2 + 8 = 10 : le ● vaut 8. Retenue 1.",carry:1},
+ {col:1,s:["b"],q:"Unités : 3 − ● − 1 = 5. Astuce : 5 + ● + 1 finit par 3.",h:"Il faut faire 13. 5 + 1 = 6. Combien ajouter à 6 pour faire 13 ?",w:"5 + 7 + 1 = 13 : le ● vaut 7. Retenue 1.",carry:0},
+ {col:0,s:["a"],q:"Dizaines : 9 − ● − 1 = 4. Astuce : 4 + ● + 1 = 9.",h:"4 + 1 = 5. Combien pour aller à 9 ?",w:"4 + 4 + 1 = 9 : le ● vaut 4."}],
+ check:"Preuve : 45,26 + 47,81 = 93,07 ✔"}
+};
+
+/* ---------- widget opération posée ---------- */
+function opWidget(box,id,mode,onDone){
+ const op=OPS[id],n=op.head.length,inputs={};
+ const wrap=el("div","opwrap"),t=el("table","op");wrap.appendChild(t);
+ const hr=el("tr","head");hr.appendChild(el("td"));op.head.forEach((h,i)=>{const c=el("td",h===","?"virg":"",h===","?"":h);c.dataset.col=i;hr.appendChild(c);});t.appendChild(hr);
+ const cr=el("tr","carry");cr.appendChild(el("td"));const carryCells=[];for(let i=0;i<n;i++){const c=el("td",op.head[i]===","?"virg":"");c.dataset.col=i;carryCells.push(c);cr.appendChild(c);}t.appendChild(cr);
+ op.rows.forEach((r,ri)=>{const tr=el("tr",ri==2?"line":"");tr.appendChild(el("td","",ri==1?op.sign:""));
+  r.forEach((v,i)=>{const c=el("td",v===","?"virg":"");c.dataset.col=i;
+   if(/^[a-e]$/.test(v)){if(mode==="static"){c.innerHTML='<span class="dot"></span>';}else{const inp=el("input","slot");inp.maxLength=1;inp.inputMode="numeric";inp.disabled=true;inp.setAttribute("aria-label","chiffre manquant");inputs[v]=inp;c.appendChild(inp);}}
+   else c.textContent=v;tr.appendChild(c);});t.appendChild(tr);});
+ box.appendChild(wrap);
+ const zone=el("div");box.appendChild(zone);
+ const hl=col=>{t.querySelectorAll("td").forEach(c=>c.classList.toggle("hl",+c.dataset.col===col&&c.dataset.col!==undefined));};
+ const putCarry=st=>{if(st.carry!=null)carryCells[st.carry].textContent="1";};
+ if(mode==="static")return {table:t,hl};
+ let k=0;
+ function fin(){hl(-1);zone.innerHTML="";const f=el("div","fb ok","🎉 Bravo ! "+op.check);zone.appendChild(f);
+  const ae=el("div","bulleq","<b>Pourquoi on peut être sûr ?</b> ");const bb=el("button","btn small sec","Voir");bb.onclick=()=>{bb.remove();ae.innerHTML+="Parce que j’ai refait l’opération (ou l’opération inverse) avec mes chiffres, et je retombe bien sur le résultat.";};ae.appendChild(bb);zone.appendChild(ae);
+  S.done[id]=1;save();confettis();bip(true);onDone&&onDone();}
+ if(mode==="auto"){
+  Object.values(inputs).forEach(i=>i.disabled=false);
+  zone.appendChild(el("div","bulleq","🕵️ À toi seule ! Commence par la <b>droite</b>. Pense aux <b>retenues</b>."));
+  const b=el("button","btn","Vérifier");zone.appendChild(b);const fbz=el("div");zone.appendChild(fbz);let essai=0;
+  b.onclick=()=>{fbz.innerHTML="";let tout=true;essai++;
+   op.steps.forEach(st=>st.s.forEach(s=>{const inp=inputs[s],ok=inp.value.trim()===String(op.ans[s]);
+    if(essai===1)rec(id+"-"+s,ok,"Ex. "+id+" : "+st.q,st.w);
+    inp.classList.toggle("ok",ok);inp.classList.toggle("ko",!ok);
+    if(ok){inp.disabled=true;putCarry(st);}else{tout=false;fbz.appendChild(el("div","fb hint","🔎 Indice — "+st.q+" "+st.h));}}));
+   if(tout){b.remove();star(3);fin();}else bip(false);};
+  return;}
+ const box2=el("div");zone.appendChild(box2);
+ function etape(){
+  box2.innerHTML="";if(k>=op.steps.length){fin();return;}
+  const st=op.steps[k];hl(st.col);
+  const q=el("div","bulleq","<b>Étape "+(k+1)+"</b> — "+st.q);q.appendChild(ecoute(st.q));box2.appendChild(q);
+  if(!st.s.length||mode==="worked"){
+   if(st.s.length){st.s.forEach(s=>{inputs[s].value=op.ans[s];inputs[s].classList.add("ok");});box2.appendChild(el("div","fb ok","✅ "+st.w));putCarry(st);
+    const p=el("div","bulleq small","🤔 <b>Pourquoi ?</b> Explique cette étape avec tes mots avant de cliquer.");box2.appendChild(p);}
+   const b=el("button","btn","Étape suivante ▶");b.onclick=()=>{k++;etape();};box2.appendChild(b);return;}
+  const inp=inputs[st.s[0]];inp.disabled=false;inp.focus();let essai=0;
+  const row=el("div","row");const b=el("button","btn","Vérifier");row.appendChild(b);box2.appendChild(row);const fbz=el("div");box2.appendChild(fbz);
+  const go=()=>{const ok=inp.value.trim()===String(op.ans[st.s[0]]);essai++;
+   if(essai===1)rec(id+"-"+st.s[0],ok,"Ex. "+id+" : "+st.q,st.w);
+   fbz.innerHTML="";inp.classList.toggle("ok",ok);inp.classList.toggle("ko",!ok);
+   if(ok){inp.disabled=true;putCarry(st);bip(true);if(essai===1)star();b.remove();fbz.appendChild(el("div","fb ok","✅ Exact ! "+st.w));
+    const nb=el("button","btn","Étape suivante ▶");nb.onclick=()=>{k++;etape();};fbz.appendChild(nb);}
+   else{bip(false);fbz.appendChild(el("div","fb hint","🔎 Question-indice : "+st.h+"<br>Réfléchis, puis réessaie."));inp.select();}};
+  b.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go();};}
+ etape();
+}
+
+/* ---------- glisser-déposer (souris, doigt ou clic-clic) ---------- */
+function dragDrop(box,items,zones,onOk){
+ const pool=el("div","");box.appendChild(pool);
+ const zs=zones.map((z,i)=>{const d=el("div","zone","<b>"+(i+1)+"</b>");d.dataset.want=z;box.appendChild(d);return d;});
+ let sel=null;
+ items.slice().sort(()=>Math.random()-.5).forEach(it=>{const c=el("span","chip",it);c.dataset.v=it;pool.appendChild(c);
+  c.addEventListener("click",()=>{if(sel)sel.classList.remove("sel");sel=c;c.classList.add("sel");});
+  c.addEventListener("pointerdown",e=>{const sx=e.clientX,sy=e.clientY;let moved=false,ghost=null;
+   const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){moved=true;ghost=c.cloneNode(true);ghost.style.position="fixed";ghost.style.pointerEvents="none";ghost.style.zIndex=50;document.body.appendChild(ghost);}
+    if(ghost){ghost.style.left=ev.clientX-30+"px";ghost.style.top=ev.clientY-20+"px";}};
+   const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(ghost){ghost.remove();const z=document.elementFromPoint(ev.clientX,ev.clientY);const zz=z&&z.closest(".zone");if(zz)poser(c,zz);}};
+   addEventListener("pointermove",mv);addEventListener("pointerup",up);});});
+ zs.forEach(z=>z.addEventListener("click",e=>{if(sel&&!e.target.closest(".chip")){poser(sel,z);sel.classList.remove("sel");sel=null;}}));
+ function poser(c,z){const old=z.querySelector(".chip");if(old&&old!==c)pool.appendChild(old);z.appendChild(c);z.classList.remove("ok","ko");}
+ const b=el("button","btn","Vérifier");box.appendChild(b);const fb=el("div");box.appendChild(fb);let essai=0;
+ b.onclick=()=>{essai++;let all=true;zs.forEach(z=>{const c=z.querySelector(".chip"),ok=c&&c.dataset.v===z.dataset.want;z.classList.toggle("ok",!!ok);z.classList.toggle("ko",!ok);if(!ok)all=false;});
+  if(essai===1)rec("ordre-methode",all,"Remettre la méthode du détective dans l’ordre","On commence par la droite, on trouve le chiffre, on note la retenue, puis on vérifie.");
+  fb.innerHTML="";if(all){bip(true);star(2);fb.appendChild(el("div","fb ok","✅ Parfait ! On part de la droite, on trouve, on retient, on vérifie."));b.remove();onOk&&onOk();}
+  else{bip(false);fb.appendChild(el("div","fb hint","🔎 Indice : par quelle colonne commence-t-on toujours ? Et que fait-on tout à la fin ?"));}};
+}
+
+/* ---------- question (QCM ou saisie) avec feedback complet ---------- */
+function question(box,o){
+ const c=el("div","card");box.appendChild(c);
+ const q=el("h2","",o.q);q.appendChild(ecoute(o.q.replace(/<[^>]+>/g,"")));c.appendChild(q);
+ const fb=el("div");let essai=0;
+ const verdict=ok=>{essai++;if(essai===1){rec(o.id,ok,o.q.replace(/<[^>]+>/g,""),o.w);if(ok)star();}
+  fb.innerHTML="";if(ok){bip(true);fb.appendChild(el("div","fb ok","✅ Exact ! "+o.w));o.after&&o.after();}
+  else{bip(false);const f=el("div","fb hint","🔎 Pas encore. Question-indice : "+o.h);fb.appendChild(f);
+   if(o.revoir!=null){const r=el("button","btn small sec","📖 Revoir dans la leçon");r.onclick=()=>go(o.revoir);f.appendChild(el("br"));f.appendChild(r);}}
+  return ok;};
+ if(o.choices){o.choices.forEach((ch,i)=>{const b=el("button","choice",ch);b.onclick=()=>{const ok=i===o.good;b.classList.add(ok?"ok":"ko");verdict(ok);};c.appendChild(b);});}
+ else{const r=el("div","row");const inp=el("input","txt");inp.inputMode="decimal";r.appendChild(inp);const b=el("button","btn","Vérifier");r.appendChild(b);c.appendChild(r);
+  const chk=()=>{const v=inp.value.trim().replace(".",",").replace(/\s/g,"");const ok=o.good.includes(v);inp.classList.toggle("ok",ok);if(verdict(ok))b.disabled=true;};
+  b.onclick=chk;inp.onkeydown=e=>{if(e.key==="Enter")chk();};}
+ c.appendChild(fb);
+}
+
+/* ---------- écrans ---------- */
+const STEP_NAMES=["Échauffement","Les additions à trous","Les soustractions à trous","Bilan"];
+const SCR=[];
+function scr(step,f,lock){SCR.push({step,f,lock});}
+
+/* Étape 0 : accueil */
+scr(0,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t0">Maths · Nombres décimaux</span><h1>Les opérations à trous 🕵️</h1>
+ <p>Dans les exercices 40 et 50, des chiffres sont cachés par des <span class="dot"></span>.<br>Tu vas devenir <b>détective des chiffres</b>.</p>
+ <h2>À la fin, tu sauras…</h2>
+ <p>✔ <span class="bloom b1">retrouver</span> un chiffre caché, colonne par colonne ;<br>
+ ✔ <span class="bloom b2">expliquer</span> pourquoi il y a une ${def("retenue","Le 1 que l’on garde quand une colonne dépasse 9 et qu’on ajoute à la colonne de gauche.")} ;<br>
+ ✔ <span class="bloom b3">vérifier</span> ta réponse avec l’${def("opération inverse","L’addition défait la soustraction, et la soustraction défait l’addition.")}.</p>
+ <p class="small">⏱️ 3 étapes de 15 minutes. Tu peux t’arrêter après chaque étape.</p>`;
+ c.querySelector("h1").appendChild(ecoute("Les opérations à trous. Tu vas devenir détective des chiffres. À la fin, tu sauras retrouver un chiffre caché, expliquer la retenue, et vérifier ta réponse."));
+ a.appendChild(c);});
+
+/* Étape 1 : activation */
+scr(1,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t1">Étape 1/3 · Échauffement</span><h1>Tu te souviens ?</h1><p>3 petites questions pour réveiller ton cerveau.</p>`;a.appendChild(c);
+ question(a,{id:"rap1",q:"7 + 5 = 12. En colonne, qu’est-ce que j’écris en bas ?",choices:["J’écris 12","J’écris 2 et je retiens 1","J’écris 1 et je retiens 2"],good:1,h:"Dans une colonne, on n’écrit qu’un seul chiffre. Lequel ?",w:"On écrit le chiffre des unités (2) et on retient la dizaine (1)."});
+ question(a,{id:"rap2",q:"Dans <b>43,96</b>, quel est le chiffre des <b>dixièmes</b> ?",good:["9"],h:"C’est le 1er chiffre juste après la virgule.",w:"Après la virgule : 9 dixièmes, puis 6 centièmes."});
+ question(a,{id:"rap3",q:"Pour poser une addition de décimaux, j’aligne…",choices:["les premiers chiffres à gauche","les virgules","les derniers chiffres à droite"],good:1,h:"Il faut que les unités soient sous les unités…",w:"On aligne les virgules : ainsi chaque chiffre est sous un chiffre de même rang."});
+ const p=el("div","card","<span class='tag t0'>Question mystère 🤔</span><h2>● + 4 donne un nombre qui finit par 0. Que vaut ● ?</h2><p>Garde ton idée en tête : on va la vérifier ensemble.</p>");a.appendChild(p);});
+
+/* pré-entraînement : cartes à retourner */
+scr(1,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t1">Étape 1/3 · Les mots du détective</span><h1>Retourne les cartes</h1><p>Touche une carte pour voir son secret.</p>`;
+ const g=el("div","flips");
+ [["Colonne","Tous les chiffres d’un même rang, l’un sous l’autre (ex. : tous les dixièmes)."],["Retenue","Quand une colonne fait 10 ou plus, j’écris les unités et je garde 1 pour la colonne de gauche."],["Rang","La place d’un chiffre : unités, dixièmes, centièmes…"],["Opération inverse","Si 93,07 − 47,81 = 45,26, alors 45,26 + 47,81 = 93,07."]].forEach(([f,b])=>{
+  const d=el("div","flip",`<div class="in"><div class="f">${f}</div><div class="b">${b}</div></div>`);d.onclick=()=>{d.classList.toggle("on");dire(d.classList.contains("on")?b:f);};g.appendChild(d);});
+ c.appendChild(g);a.appendChild(c);});
+
+/* méthode */
+scr(1,a=>{
+ const c=el("div","card");c.id="methode";c.innerHTML=`<span class="tag t1">Étape 1/3 · La méthode</span><h1>Les 4 clés du détective 🔑</h1>
+ <div class="cle" style="background:#E5F8F2"><div class="n">1</div><div>Je commence par la <b>colonne de droite</b>. Toujours.</div></div>
+ <div class="cle" style="background:#FFF0E5"><div class="n">2</div><div>Je lis la colonne comme une phrase : <b>« ● + 4 donne … »</b>. Je cherche le chiffre qui marche.</div></div>
+ <div class="cle" style="background:#F1ECFC"><div class="n">3</div><div>Si c’est <b>impossible</b> (trop petit), c’est qu’il y a <b>10 de plus</b> : une <b>retenue</b>. Je l’écris en haut de la colonne suivante.</div></div>
+ <div class="cle" style="background:#FDEAF1"><div class="n">4</div><div>À la fin, je <b>vérifie</b> : je refais le calcul avec mes chiffres.</div></div>`;
+ c.querySelector("h1").appendChild(ecoute("Les 4 clés du détective. Un : je commence par la colonne de droite. Deux : je lis la colonne comme une phrase et je cherche le chiffre qui marche. Trois : si c'est impossible, c'est qu'il y a 10 de plus, une retenue. Quatre : à la fin, je vérifie."));
+ a.appendChild(c);});
+
+/* zone cliquable */
+scr(1,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t1">Étape 1/3 · À toi</span><h1>Par où commencer ?</h1><p>Clique sur la <b>colonne</b> par laquelle le détective commence.</p>`;a.appendChild(c);
+ const w=opWidget(c,"40b","static");const fb=el("div");c.appendChild(fb);let essai=0;
+ w.table.querySelectorAll("td").forEach(td=>{if(td.dataset.col===undefined)return;td.classList.add("pick");td.onclick=()=>{const col=+td.dataset.col;w.hl(col);essai++;const ok=col===5;
+  if(essai===1){rec("colonne-depart",ok,"Par quelle colonne commencer ?","Toujours par la colonne de droite (ici les centièmes), car les retenues vont vers la gauche.");if(ok)star();}
+  fb.innerHTML="";if(ok){bip(true);fb.appendChild(el("div","fb ok","✅ Oui ! La colonne de droite (les centièmes). Les retenues partent toujours vers la gauche."));setLock(false);}
+  else{bip(false);fb.appendChild(el("div","fb hint","🔎 Question-indice : de quel côté vont les retenues ? Alors d’où faut-il partir ?"));}};});
+},true);
+
+/* ordre de la méthode */
+scr(1,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t1">Étape 1/3 · Défi</span><h1>Remets la méthode dans l’ordre</h1><p>Glisse chaque étiquette dans la bonne case (ou touche l’étiquette puis la case).</p>`;a.appendChild(c);
+ const it=["Je pars de la droite","Je trouve le chiffre caché","J’écris la retenue","Je vérifie mon calcul"];
+ dragDrop(c,it,it,()=>{setLock(false);});
+ const bd=el("div","card","<b>🏅 Badge « Détective débutante »</b> gagné à la fin de cette étape !");a.appendChild(bd);
+},true);
+
+/* Étape 2 : additions */
+scr(2,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t2">Étape 2/3 · Exemple résolu</span><h1>Exercice 40 a — je regarde</h1><p>Le détective résout devant toi. Clique sur « Étape suivante » et explique chaque étape <b>à voix haute</b>.</p>`;a.appendChild(c);
+ opWidget(c,"40a","worked",()=>setLock(false));},true);
+scr(2,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t2">Étape 2/3 · Ensemble</span><h1>Exercice 40 b — je complète</h1><p>Le détective pose la question. <b>Toi</b>, tu trouves le chiffre.</p>`;a.appendChild(c);
+ opWidget(c,"40b","guided",()=>setLock(false));},true);
+scr(2,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t2">Étape 2/3 · Pourquoi ?</span><h1>Explique la retenue</h1>`;a.appendChild(c);
+ question(a,{id:"pq1",q:"Dans le 40 b, pourquoi le ● des centièmes vaut 6 et pas autre chose ?",choices:["Parce que 6 + 4 = 10, le seul résultat possible qui finit par 0","Parce que 6 est plus grand que 4","Au hasard"],good:0,h:"Que doit donner la colonne : un nombre qui finit par… ?",w:"● + 4 doit finir par 0. Avec un seul chiffre, c’est forcément 10 : 6 + 4 = 10.",revoir:3});
+ question(a,{id:"pq2",q:"Que se passerait-il si j’oubliais la retenue aux dixièmes du 40 b ?",choices:["Rien, ça ne change rien","Le résultat aurait un 7 au lieu d’un 8 aux dixièmes : faux","Il faudrait enlever la virgule"],good:1,h:"Calcule 9 + 8 sans le 1, puis avec le 1.",w:"9 + 8 = 17 donnerait 7. Avec la retenue : 9 + 8 + 1 = 18, donc 8. Oublier la retenue rend le calcul faux.",revoir:3,after:()=>setLock(false)});
+},true);
+/* récupération : mini-jeu */
+scr(2,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t2">Étape 2/3 · Mini-jeu</span><h1>Retenue ou pas ? ⚡</h1><p>Pas de chrono. Pour chaque colonne : y a-t-il une retenue ?</p>`;a.appendChild(c);
+ const L=[["7 + 5",1],["3 + 4",0],["9 + 8 + 1",1],["6 + 4",1],["2 + 3",0],["5 + 5",1],["4 + 1 + 1",0],["8 + 6",1]];let i=0,sc=0;
+ const z=el("div");c.appendChild(z);
+ function show(){z.innerHTML="";if(i>=L.length){z.appendChild(el("div","fb ok",`🎉 ${sc}/8 ! Règle : retenue dès que la colonne fait <b>10 ou plus</b>.`));star(Math.ceil(sc/2));setLock(false);return;}
+  const [e,r]=L[i];z.appendChild(el("h2","",`Colonne ${i+1}/8 : <span style="font-size:34px">${e}</span>`));
+  const row=el("div","row");[["Retenue ! 🎒",1],["Pas de retenue",0]].forEach(([t,v])=>{const b=el("button","btn"+(v?"":" sec"),t);b.onclick=()=>{const ok=v===r;if(ok)sc++;rec("jeu"+i,ok,"Retenue pour "+e+" ?",(r?"Oui":"Non")+" : "+e+" fait "+eval(e)+".");bip(ok);
+   z.appendChild(el("div","fb "+(ok?"ok":"ko"),(ok?"✅ ":"❌ ")+e+" = "+eval(e)+(r?" : 10 ou plus → retenue.":" : moins de 10 → pas de retenue.")));row.remove();setTimeout(()=>{i++;show();},1300);};row.appendChild(b);});z.appendChild(row);}
+ show();},true);
+scr(2,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t2">Étape 2/3 · Toute seule</span><h1>Exercice 40 c — je résous seule</h1><p>Attention : ici il y a des <b>millièmes</b> (3 chiffres après la virgule).</p>`;a.appendChild(c);
+ opWidget(c,"40c","auto",()=>setLock(false));},true);
+
+/* Étape 3 : soustractions */
+scr(3,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t3">Étape 3/3 · L’astuce</span><h1>Une soustraction ? Pense addition ! 💡</h1>
+ <p>Si <b>8 − 3 = 5</b>, alors <b>5 + 3 = 8</b>.</p>
+ <p>Dans une soustraction à trous, je transforme chaque colonne en <b>addition</b> :</p>
+ <div class="bulleq" style="font-size:24px"><b>résultat + nombre du bas = nombre du haut</b></div>
+ <p>Exemple : <b>5 − ● = 2</b> devient <b>2 + ● = 5</b>. Donc ● = 3.</p>`;
+ c.querySelector("h1").appendChild(ecoute("Une soustraction ? Pense addition ! Si 8 moins 3 égale 5, alors 5 plus 3 égale 8. Le résultat plus le nombre du bas égale le nombre du haut."));a.appendChild(c);
+ question(a,{id:"astuce",q:"9 − ● = 4. Quelle addition m’aide ?",choices:["4 + ● = 9","9 + 4 = ●","● + 9 = 4"],good:0,h:"résultat + nombre du bas = nombre du haut. Le résultat, ici, c’est 4.",w:"4 + ● = 9, donc ● = 5. Et 9 − 5 = 4 ✔",after:()=>setLock(false)});
+},true);
+scr(3,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t3">Étape 3/3 · Exemple résolu</span><h1>Exercice 50 a — je regarde</h1><p>Écoute bien : quand on <b>emprunte</b>, il y a une retenue.</p>`;a.appendChild(c);
+ opWidget(c,"50a","worked",()=>setLock(false));},true);
+scr(3,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t3">Étape 3/3 · Ensemble</span><h1>Exercice 50 b — je complète</h1>`;a.appendChild(c);
+ opWidget(c,"50b","guided",()=>setLock(false));},true);
+scr(3,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t3">Étape 3/3 · Pourquoi ?</span><h1>Réfléchis comme une détective</h1>`;a.appendChild(c);
+ question(a,{id:"pq3",q:"Dans le 50 b, aux dixièmes : ● − 6 = 8. Pourquoi le ● n’est pas 14 ?",choices:["Parce qu’on n’écrit qu’un seul chiffre par case : on écrit 4 et on a emprunté 10","Parce que 14 est trop grand pour une soustraction","Parce qu’il faut toujours écrire 4"],good:0,h:"Combien de chiffres peut-on mettre dans une case ?",w:"Une case = un chiffre. 14 − 6 = 8 : on écrit 4 en haut et le 10 vient d’un emprunt (la retenue).",revoir:3,after:()=>setLock(false)});
+},true);
+scr(3,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t3">Étape 3/3 · Toute seule</span><h1>Exercice 50 c — je résous seule</h1><p>Ici, presque tout le nombre du bas est caché. Utilise l’astuce addition !</p>`;a.appendChild(c);
+ opWidget(c,"50c","auto",()=>setLock(false));},true);
+
+/* Bilan : quiz entrelacé */
+scr(4,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t0">Bilan · Quiz mélangé</span><h1>Le grand défi 🏆</h1><p>Des questions de ce module et des leçons d’avant.</p>`;a.appendChild(c);
+ question(a,{id:"q1",q:"● + 7 finit par 2. Que vaut ● ?",good:["5"],h:"● + 7 = 2 est impossible. Il faut faire 12.",w:"5 + 7 = 12 : j’écris 2, je retiens 1.",revoir:3});
+ question(a,{id:"q2",q:"8,4 − ●,6 = 5,8. Que vaut ● ?",good:["2"],h:"Astuce : 5,8 + ●,6 = 8,4.",w:"5,8 + 2,6 = 8,4. Donc 8,4 − 2,6 = 5,8 ✔",revoir:3});
+ question(a,{id:"q3",q:"Pour vérifier 93,07 − 47,81 = 45,26, je calcule…",choices:["45,26 + 47,81","93,07 + 45,26","47,81 − 45,26"],good:0,h:"résultat + nombre du bas = … ?",w:"45,26 + 47,81 = 93,07 : c’est l’opération inverse.",revoir:3});
+ question(a,{id:"q4",q:"(Leçon d’avant) Une droite graduée va de 0 à 1, coupée en 10 parts égales. Que vaut le 3e trait après 0 ?",good:["0,3"],h:"Chaque petite part vaut 1 dixième.",w:"3 parts de 0,1 : 0,3 (3 dixièmes)."});
+ question(a,{id:"q5",q:"(Leçon d’avant) Quel nombre est le plus grand ?",choices:["2,75","2,8"],good:1,h:"Compare d’abord les unités, puis les dixièmes.",w:"Mêmes unités (2). Dixièmes : 8 > 7, donc 2,8 > 2,75.",after:()=>setLock(false)});
+},true);
+/* Explique à papa + confiance */
+scr(4,a=>{
+ const c=el("div","card");c.innerHTML=`<span class="tag t0">Bilan · Explique à papa 🗣️</span><h1>C’est toi la maîtresse !</h1>
+ <p>Explique à papa comment trouver un chiffre caché dans le 40 b. Tu dois utiliser ces 3 mots :</p>
+ <p><span class="mot">droite</span><span class="mot">retenue</span><span class="mot">vérifier</span></p>
+ <label style="font-weight:800"><input type="checkbox" id="papaOk" style="width:24px;height:24px"> J’ai expliqué à papa avec les 3 mots</label>
+ <h2 style="margin-top:20px">Comment tu te sens ?</h2><div class="row" id="emos"></div>`;a.appendChild(c);
+ const ck=c.querySelector("#papaOk");ck.checked=!!S.done.papa;ck.onchange=()=>{S.done.papa=ck.checked?1:0;save();if(ck.checked){star(2);confettis();}};
+ const E=c.querySelector("#emos");[["😟","Pas encore sûre"],["🙂","Ça va"],["😃","Je maîtrise"]].forEach(([e,t])=>{const b=el("button","emo"+(S.conf===e?" sel":""),e);b.title=t;b.onclick=()=>{S.conf=e;save();E.querySelectorAll(".emo").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");};E.appendChild(b);});});
+/* Fin */
+scr(4,a=>{
+ const c=el("div","card");
+ const b=(ok,t)=>`<span class="badge ${ok?"":"off"}">${t}</span>`;
+ c.innerHTML=`<span class="tag t0">Bravo !</span><h1>Tu t’es envolée ! 🕊️</h1><p>Tu as gagné <b>${S.stars} étoiles</b>.</p>
+ ${b(S.first["ordre-methode"],"🔑 Détective débutante")}${b(S.done["40c"],"➕ Reine des additions")}${b(S.done["50c"],"➖ Reine des soustractions")}${b(S.done.papa,"🗣️ Maîtresse d’un jour")}
+ <h2 style="margin-top:16px">Pour la suite</h2><div class="row noprint">
+ <button class="btn" onclick="fiche('memo')">📄 Fiche mémo</button>
+ <button class="btn" onclick="fiche('cartes')">🗂️ Cartes mémoire</button>
+ <button class="btn sec" onclick="fiche('plan')">📅 Plan de révision</button>
+ <button class="btn sec" onclick="fiche('papa')">👨‍👧 Pour papa</button></div>`;a.appendChild(c);confettis();});
+
+/* ---------- navigation ---------- */
+const app=document.getElementById("app");
+function go(i){i=Math.max(0,Math.min(SCR.length-1,i));S.screen=i;save();app.innerHTML="";window.scrollTo(0,0);
+ const s=SCR[i];setLock(!!s.lock&&!S.done["scr"+i]);s.f(app);
+ document.getElementById("bar").style.width=Math.round(i/(SCR.length-1)*100)+"%";
+ document.getElementById("bird").style.transform=`translateY(${-Math.min(s.step,4)*3}px) rotate(${-s.step*6}deg)`;
+ document.getElementById("prev").disabled=i===0;document.getElementById("next").textContent=i===SCR.length-1?"🏠 Début":"Suite ▶";}
+const _set=setLock;setLock=function(v){_set(v);if(!v)S.done["scr"+S.screen]=1,save();};
+document.getElementById("next").onclick=()=>{if(lockNext)return;go(S.screen===SCR.length-1?0:S.screen+1);};
+document.getElementById("prev").onclick=()=>go(S.screen-1);
+const sb=document.getElementById("sonBtn");const majSon=()=>sb.textContent=S.son?"🔊":"🔇";majSon();sb.onclick=()=>{S.son=!S.son;save();majSon();if(!S.son)try{speechSynthesis.cancel()}catch(e){}};
+document.getElementById("stars").textContent="⭐ "+S.stars;
+
+/* ---------- fiches imprimables ---------- */
+const ov=document.getElementById("ov"),sheet=document.getElementById("sheet");
+ov.onclick=e=>{if(e.target===ov)ov.classList.remove("on");};
+function bar(){return `<div class="row noprint" style="justify-content:flex-end"><button class="btn small" onclick="try{print()}catch(e){}" title="Depuis le fichier Nextcloud ouvert dans le navigateur">🖨️ Imprimer</button><button class="btn small sec" onclick="document.getElementById('ov').classList.remove('on')">✖ Fermer</button></div>`;}
+function addDays(n){const d=new Date(S.start);d.setDate(d.getDate()+n);return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});}
+const CARTES=[["● + 4 finit par 0. ● = ?","6 (6 + 4 = 10, je retiens 1)"],["Par quelle colonne je commence ?","Toujours par la droite"],["Quand y a-t-il une retenue ?","Quand la colonne fait 10 ou plus"],["5 − ● = 2. Quelle addition m’aide ?","2 + ● = 5, donc ● = 3"],["Comment vérifier 93,07 − 47,81 = 45,26 ?","45,26 + 47,81 = 93,07"],["0 − ● = 2. ● = ?","8 (2 + 8 = 10 : j’emprunte, retenue 1)"],["9 + 8 + 1 en colonne : j’écris ?","8 et je retiens 1 (18)"],["Que dois-je aligner ?","Les virgules"]];
+function fiche(k){
+ let h=bar();
+ if(k==="memo")h+=`<h1 style="color:#E0457B">ENVOL · Fiche mémo — Opérations à trous</h1>
+ <table><tr><th style="background:#8ED8C1">Addition à trous</th><th style="background:#B9A4E8">Soustraction à trous</th></tr>
+ <tr><td>1. Je pars de la <b>droite</b>.<br>2. Je lis : « ● + 4 donne … ».<br>3. Impossible ? Il faut <b>10 de plus</b> → <b>retenue</b>.<br>4. Je <b>vérifie</b> en refaisant l’addition.</td>
+ <td>1. Je pars de la <b>droite</b>.<br>2. Je pense addition : <b>résultat + bas = haut</b>.<br>3. Si en haut c’est trop petit, j’<b>emprunte</b> 10 → retenue.<br>4. Preuve : résultat + bas = haut.</td></tr>
+ <tr><td>Ex. : 43,96 + 58,84 = 102,80<br>6 + 4 = 10 → j’écris 0, je retiens 1.</td><td>Ex. : 93,07 − 47,81 = 45,26<br>Preuve : 45,26 + 47,81 = 93,07 ✔</td></tr></table>
+ <p><b>Piège :</b> une case = <b>un seul chiffre</b>. Toujours aligner les <b>virgules</b>.</p>
+ <p>Ma confiance : 😟 🙂 😃 (entoure)</p>`;
+ if(k==="plan")h+=`<h1 style="color:#E0457B">📅 Plan de révision</h1><p>5 à 10 minutes à chaque fois, avec les cartes mémoire.</p>
+ <table><tr><th>Quand</th><th>Date</th><th>Quoi</th><th>Fait</th></tr>
+ <tr><td>J+1</td><td>${addDays(1)}</td><td>Les 8 cartes + refaire 40 c sur papier</td><td>☐</td></tr>
+ <tr><td>J+3</td><td>${addDays(3)}</td><td>Cartes des boîtes 1 et 2 + refaire 50 c</td><td>☐</td></tr>
+ <tr><td>J+7</td><td>${addDays(7)}</td><td>Quiz mélangé du module</td><td>☐</td></tr>
+ <tr><td>Veille du contrôle</td><td>………………</td><td>Fiche mémo + toutes les cartes</td><td>☐</td></tr>
+ <tr><td>J+30</td><td>${addDays(30)}</td><td>Les 8 cartes, sans aide</td><td>☐</td></tr></table>`;
+ if(k==="papa")h+=`<h1 style="color:#E0457B">👨‍👧 Pour papa</h1>
+ <p><b>L’essentiel.</b> Lily doit lire chaque colonne comme une petite équation (« ● + 4 finit par 0 »), de droite à gauche. Une impossibilité signale une retenue. Pour la soustraction, on la retourne en addition : résultat + bas = haut.</p>
+ <p><b>3 questions à lui poser</b> (sans donner la réponse) :<br>1. « Par quelle colonne tu commences, et pourquoi ? »<br>2. « Est-ce possible sans retenue ? Comment tu le sais ? »<br>3. « Comment tu peux être sûre de ton résultat ? »</p>
+ <p><b>Pièges fréquents :</b> écrire 2 chiffres dans une case (14 au lieu de 4) ; oublier la retenue ; partir de la gauche ; soustraire « le plus petit du plus grand » dans la colonne.</p>
+ <p><b>Votre rôle :</b> la laisser chercher, relancer par une question, la féliciter pour la <b>méthode</b> (« tu as bien vérifié ») plutôt que « tu es forte ».</p>
+ <p class="small">Programme : cycle 3, BO n° 16 du 17 avril 2025 (nombres décimaux, addition et soustraction).</p>`;
+ if(k==="cartes"){h+=`<h1 style="color:#E0457B">🗂️ Cartes mémoire (boîtes de Leitner)</h1><p>Juste → la carte monte d’une boîte. Faux → retour en boîte 1. Boîte 1 : tous les jours · Boîte 2 : tous les 3 jours · Boîte 3 : chaque semaine.</p><div id="lt"></div>`;}
+ sheet.innerHTML=h;ov.classList.add("on");if(k==="cartes")leitner();}
+function leitner(){
+ const lt=document.getElementById("lt");lt.innerHTML="";
+ const boxes=[[],[],[]];CARTES.forEach((c,i)=>{const b=S.leit[i]||1;boxes[b-1].push(i);});
+ const g=el("div","leit");boxes.forEach((b,i)=>g.appendChild(el("div","",`Boîte ${i+1}<br><span style="font-size:30px">${b.length}</span> carte(s)`)));lt.appendChild(g);
+ const i=boxes[0].length?boxes[0][0]:boxes[1].length?boxes[1][0]:boxes[2][Math.floor(Math.random()*boxes[2].length)];
+ const [r,v]=CARTES[i];const d=el("div","flip",`<div class="in"><div class="f">${r}</div><div class="b" style="font-size:19px">${v}</div></div>`);d.style.margin="14px 0";d.onclick=()=>d.classList.toggle("on");lt.appendChild(d);
+ const row=el("div","row noprint");const ok=el("button","btn","✅ Je savais");const ko=el("button","btn sec","❌ Pas encore");
+ ok.onclick=()=>{S.leit[i]=Math.min(3,(S.leit[i]||1)+1);save();leitner();};ko.onclick=()=>{S.leit[i]=1;save();leitner();};row.appendChild(ok);row.appendChild(ko);lt.appendChild(row);
+ const t=el("table","");t.style.marginTop="14px";t.innerHTML="<tr><th>Recto</th><th>Verso</th></tr>"+CARTES.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join("");lt.appendChild(t);}
+
+/* ---------- espace parent ---------- */
+document.getElementById("parentBtn").onclick=()=>{
+ sheet.innerHTML=bar()+`<h1 style="color:#E0457B">Espace parent</h1><p>Code parent :</p><div class="row"><input class="txt" id="pc" type="password"><button class="btn" id="pcb">Entrer</button></div><div id="pcm"></div>`;ov.classList.add("on");
+ const t=()=>{if(document.getElementById("pc").value.trim().toLowerCase()==="papa")espaceParent();else document.getElementById("pcm").innerHTML='<div class="fb ko">Code incorrect.</div>';};
+ document.getElementById("pcb").onclick=t;document.getElementById("pc").onkeydown=e=>{if(e.key==="Enter")t();};};
+function espaceParent(){
+ const rat=Object.values(S.first).filter(x=>!x.ok),tot=Object.keys(S.first).length;
+ let h=bar()+`<h1 style="color:#E0457B">Espace parent</h1><p>Premières réponses : <b>${tot-rat.length}/${tot}</b> justes du premier coup. Confiance : ${S.conf||"—"} · Explication à papa : ${S.done.papa?"faite ✔":"pas encore"}</p>`;
+ h+=rat.length?"<h2>Questions ratées au 1er essai</h2><table><tr><th>Question</th><th>Réponse expliquée</th></tr>"+rat.map(x=>`<tr><td>${x.q}</td><td>${x.expl}</td></tr>`).join("")+"</table>":"<p>Aucune erreur au premier essai pour l’instant.</p>";
+ h+=`<p class="noprint"><button class="btn small sec" onclick="if(this.dataset.c){try{localStorage.removeItem('${KEY}')}catch(e){};location.reload()}else{this.dataset.c=1;this.textContent='Sûr ? Clique encore pour tout effacer'}">Remettre à zéro</button></p>`;
+ sheet.innerHTML=h;ov.classList.add("on");}
+
+go(S.screen||0);
+</script>
+</body>
+</html>

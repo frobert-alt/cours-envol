@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENVOL · Les possessifs en anglais</title>
+<link rel="stylesheet" href="../envol.css">
+<nav class="bar"><a class="brand" href="../index.html">ENVOL</a><a href="../index.html#anglais">Mes matières</a></nav><main class="lesson"><header><small>ENVOL · Anglais 6ᵉ</small><h1>His, her ou their ?</h1><p>Reprends l’exercice B, une phrase à la fois.</p></header>
+<details open><summary>Mon aide-mémoire</summary><p>Repère la personne écrite juste avant l’apostrophe. Si tu peux remplacer cette personne par <strong>he</strong>, choisis <strong>his</strong>. Si c’est <strong>she</strong>, choisis <strong>her</strong>. Si ce sont plusieurs personnes (<strong>they</strong>), choisis <strong>their</strong>.</p><p lang="en">Ben is <mark>Emma’s</mark> brother. → Ben is <mark>her</mark> brother.</p><p>C’est Emma qui donne <strong>her</strong>. Le mot <em>brother</em> reste après le possessif.</p></details>
+<p id="progressLabel"></p><progress id="progress" max="10" value="0" aria-labelledby="progressLabel"></progress>
+<article id="card"></article><button id="restart">Recommencer</button></main>
+<script>
+const questions = [
+ ["Delia is","Tom’s","sister","his","Tom","sœur"],
+ ["Tom is","Delia’s","brother","her","Delia","frère"],
+ ["Mr and Mrs Gates are","Tom and Delia’s","parents","their","Tom et Delia","parents"],
+ ["Tom and Delia are","Mr and Mrs Gates’","children","their","Mr et Mrs Gates","enfants"],
+ ["Tom is","Marcus’s","classmate","his","Marcus","camarade de classe"],
+ ["Mr Fullerman is","the students’","teacher","their","les élèves","professeur"],
+ ["Rita is","Frank’s","wife","his","Frank","épouse"],
+ ["Frank is","Rita’s","husband","her","Rita","mari"],
+ ["Tom is","Rita’s","son","her","Rita","fils"],
+ ["Delia is","Frank’s","daughter","his","Frank","fille"]
+];
+let index = 0;
+const card = document.querySelector('#card');
+const normalize = value => value.trim().toLowerCase().replace(/\./g, '').replace(/\s+/g,' ');
+function render() {
+ document.querySelector('#progress').value = index;
+ document.querySelector('#progressLabel').textContent = index + ' phrase' + (index === 1 ? '' : 's') + ' sur 10 validée' + (index === 1 ? '' : 's');
+ if (index === questions.length) {
+  card.innerHTML = '<h2 tabindex="-1">Tu as validé les 10 phrases !</h2><p>Tu peux maintenant recopier les phrases dans l’exercice B.</p><details><summary>Relire mes phrases</summary><ol lang="en">' + questions.map(([start,,noun,possessive]) => '<li>' + start + ' ' + possessive + ' ' + noun + '.</li>').join('') + '</ol></details>';
+  card.querySelector('h2').focus();
+  return;
+ }
+ const [start,genitive,noun,possessive,owner,translation] = questions[index];
+ card.innerHTML = `<h2 tabindex="-1">Phrase ${index + 1} sur 10</h2><p lang="en">${start} <mark>${genitive}</mark> ${noun}.</p>
+ <form><label for="choice">1. Remplace la partie surlignée</label><br><select id="choice" required><option value="">Choisis</option><option>his</option><option>her</option><option>their</option></select>
+ <div id="writing" hidden><label for="answer">2. Réécris la phrase entière</label><input id="answer" lang="en" autocomplete="off" spellcheck="false"></div>
+ <p id="feedback" aria-live="polite"></p><button class="primary" id="check">Vérifier</button><button type="button" id="hint">Indice</button><button type="button" id="next" hidden>Phrase suivante</button></form>`;
+ const form = card.querySelector('form');
+ const choice = card.querySelector('#choice');
+ const writing = card.querySelector('#writing');
+ const answer = card.querySelector('#answer');
+ const feedback = card.querySelector('#feedback');
+ const check = card.querySelector('#check');
+ const next = card.querySelector('#next');
+ const clue = card.querySelector('#hint');
+ const pronoun = {his:'he',her:'she',their:'they'}[possessive];
+ let hints = 0;
+ const show = (message, kind) => { feedback.textContent = message; feedback.className = kind; };
+ clue.onclick = () => {
+  hints++;
+  if (!writing.hidden) show('Ordre des mots : ' + start + ' + ' + possessive + ' + ' + noun + ' (' + translation + ').', '');
+  else show(hints === 1 ? 'À qui est lié le mot « ' + noun + ' » ? Regarde la partie surlignée.' : 'La phrase parle de ' + owner + '. Quel possessif va avec « ' + pronoun + ' » ?', '');
+ };
+ form.onsubmit = event => {
+  event.preventDefault();
+  if (writing.hidden) {
+   if (choice.value !== possessive) {
+    show('Réessaie. Pour ' + owner + ', pense au pronom « ' + pronoun + ' ».', 'retry');
+    return;
+   }
+   show('Bien joué ! Garde le début et place « ' + possessive + ' » devant « ' + noun + ' ».', 'ok');
+   choice.disabled = true;
+   writing.hidden = false;
+   answer.required = true;
+   answer.focus();
+   return;
+  }
+  const expected = start + ' ' + possessive + ' ' + noun;
+  if (normalize(answer.value) !== normalize(expected)) {
+   show('Vérifie le début « ' + start + ' », puis l’ordre des mots. Attention : on écrit « is » pour une personne et « are » pour plusieurs.', 'retry');
+   return;
+  }
+  show('Phrase correcte ! ' + expected + '.', 'ok');
+  answer.readOnly = true;
+  check.hidden = clue.hidden = true;
+  next.hidden = false;
+  next.focus();
+ };
+ next.onclick = () => { index++; render(); card.querySelector('h2').focus(); };
+}
+document.querySelector('#restart').onclick = () => { index = 0; render(); card.querySelector('h2').focus(); };
+render();
+</script></html>
