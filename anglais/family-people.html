@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENVOL · Anglais · Family, people, personality, appearance</title>
+<style>
+:root{--rose:#F9C6D9;--fr:#E0457B;--frd:#B8285C;--lav:#B9A4E8;--men:#8ED8C1;--pec:#FFC8A2;--bg:#FFF6FA;--tx:#3B2140;--ok:#1E7F5C;--ko:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Atkinson Hyperlegible",Nunito,"Segoe UI",Verdana,sans-serif;font-size:19px;line-height:1.5}
+header.top{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;box-shadow:0 2px 10px #e0457b22;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;color:var(--frd);font-size:22px;text-decoration:none;display:flex;align-items:center;gap:6px}
+#bird{display:inline-block;transition:transform .8s cubic-bezier(.2,.8,.2,1);font-size:26px}
+.sp{flex:1}
+.pill{border:2px solid var(--fr);background:#fff;color:var(--frd);border-radius:999px;padding:6px 14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+main{max-width:920px;margin:0 auto;padding:18px 14px 60px}
+h1{color:var(--frd);font-size:30px;margin:6px 0 10px}
+h2{margin:4px 0 8px;font-size:23px}
+.card{background:#fff;border-radius:22px;padding:16px 18px;margin:14px 0;box-shadow:0 4px 16px #3b214014}
+.obj{background:var(--rose);border-radius:18px;padding:12px 16px}
+.bl1{color:#6A3FB5;font-weight:800}.bl2{color:#0E7A5A;font-weight:800}.bl3{color:#B3541E;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tile{border:none;border-radius:24px;padding:18px 14px;cursor:pointer;font:inherit;color:var(--tx);text-align:left;box-shadow:0 5px 16px #3b21401c;transition:transform .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px)}
+.tile .big{font-size:42px;display:block}.tile b{font-size:22px;display:block}.tile small{font-size:16px}
+.c-family{background:#EDE6FB}.c-other{background:#DDF4EC}.c-perso{background:#FFE9DA}.c-appear{background:#FCE0EB}.c-mix{background:#fff;border:3px dashed var(--fr)}
+.stars{font-size:18px;letter-spacing:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tab{border:2px solid var(--lav);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;color:var(--tx)}
+.tab[aria-current=true]{background:var(--fr);border-color:var(--fr);color:#fff}
+.btn{border:none;background:var(--fr);color:#fff;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.btn.s{background:#fff;color:var(--frd);border:2px solid var(--fr)}
+.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.say{border:none;background:var(--men);border-radius:999px;padding:4px 10px;cursor:pointer;font-size:16px;font-weight:700;color:var(--tx)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.flip{perspective:800px;height:170px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 3px 10px #3b214018}
+.front{background:#fff;border:3px solid var(--lav)}.back{background:var(--rose);transform:rotateY(180deg);font-weight:700}
+.front .em{font-size:40px}.front .en{font-size:20px}.en b{color:var(--frd);text-decoration:underline}
+.plus{font-size:13px;background:#E0457B;color:#fff;border-radius:999px;padding:1px 8px;margin-top:2px}
+.ph{font-size:14px;color:#5b3c62}
+.chip{border:2px solid var(--lav);background:#fff;border-radius:14px;padding:8px 12px;font:inherit;cursor:pointer;color:var(--tx);min-height:44px}
+.chip.sel{background:var(--lav);color:#2a1440;font-weight:800}
+.chip.good{background:#D6F3E7;border-color:var(--ok);cursor:default}
+.chip.bad{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:8px}
+.zone{border:3px dashed var(--lav);border-radius:18px;padding:10px;min-height:90px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.zone.ready{border-color:var(--fr);background:#fff0f6;cursor:pointer}
+.fb{margin-top:10px;border-radius:14px;padding:0}
+.fb.ok{background:#E3F6EE;padding:10px 14px;border-left:6px solid var(--ok)}
+.fb.ko{background:#FDECEA;padding:10px 14px;border-left:6px solid var(--ko)}
+input[type=text]{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--lav);min-width:180px}
+.tree{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:16px}
+.slot{border:3px dashed var(--lav);border-radius:14px;min-height:56px;display:flex;align-items:center;justify-content:center;padding:4px;background:#fff;cursor:pointer;font-weight:800}
+.slot.filled{border-style:solid;border-color:var(--ok);background:#E3F6EE}
+.lvl{grid-column:1/-1;font-weight:800;color:#6A3FB5;text-align:left;margin-top:4px}
+.sent{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;border-bottom:3px solid var(--lav);padding:6px 0;margin:8px 0}
+.prog{height:12px;background:#f3dbe6;border-radius:999px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--fr),var(--lav));width:0;transition:width .4s}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.rule{background:#FFF0E5;border-radius:18px;padding:12px 16px;border:3px solid var(--pec)}
+.conf{font-size:34px;background:none;border:none;cursor:pointer}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.tree{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html#anglais"><span id="bird" aria-hidden="true">🐦</span>ENVOL</a>
+  <span class="sp"></span>
+  <button class="pill" id="snd" aria-pressed="true">🔊 Son</button>
+  <button class="pill" id="home">🏠 Menu</button>
+</header>
+<main id="app"></main>
+<canvas id="confetti"></canvas>
+<div id="print"></div>
+<script>
+/* ===================== DONNÉES (fidèles à la page « WORDS » p. 36) ===================== */
+const SECTIONS={
+family:{nom:'Family',fr:'La famille',em:'👨‍👩‍👧‍👦',cls:'c-family',
+ obj:'À la fin, tu sauras <span class="bl1">nommer</span> les membres d’une famille et <span class="bl2">placer</span> chacun dans un arbre.',
+ words:[
+ ['grandparents','grands-parents','👴👵','<b>grand</b>parents'],
+ ['grandfather','grand-père','👴','<b>grand</b>father'],
+ ['grandmother','grand-mère','👵','<b>grand</b>mother'],
+ ['parents','parents','👨👩','<b>pa</b>rents'],
+ ['mother, mum','mère, maman','👩','<b>mo</b>ther, mum'],
+ ['stepmother','belle-mère (la femme de papa)','👩‍🦰','<b>step</b>mother'],
+ ['father, dad','père, papa','👨','<b>fa</b>ther, dad'],
+ ['stepfather','beau-père (le mari de maman)','🧔','<b>step</b>father'],
+ ['children','enfants','🧒👧','<b>chil</b>dren'],
+ ['brother','frère','👦','<b>bro</b>ther'],
+ ['sister','sœur','👧','<b>sis</b>ter'],
+ ['uncle','oncle','👨‍🦱','<b>un</b>cle',1],
+ ['aunt','tante','👩‍🦱','aunt',1],
+ ['cousin','cousin, cousine','🧑','<b>cou</b>sin',1],
+ ['married','mariés','💍','<b>mar</b>ried',1],
+ ['husband','mari','🤵','<b>hus</b>band',1],
+ ['wife','épouse, femme','👰','wife','/aɪ/'],
+ ['son','fils','👦','son',1],
+ ['daughter','fille (l’enfant)','👧','<b>daugh</b>ter',1],
+ ['an only child','un enfant unique','🧒','an only child','/aɪ/'],
+ ['divorced = separated','divorcés = séparés','💔','di<b>vor</b>ced = <b>se</b>parated',1]
+ ]},
+other:{nom:'Other people',fr:'Les autres personnes',em:'🧑‍🏫',cls:'c-other',
+ obj:'À la fin, tu sauras <span class="bl1">nommer</span> les gens autour de toi et <span class="bl2">reconnaître</span> qui est qui.',
+ words:[
+ ['a teacher','un professeur','🧑‍🏫','a <b>tea</b>cher'],
+ ['a neighbour','un voisin, une voisine','🏡','a <b>neigh</b>bour'],
+ ['a pupil (UK)','un élève (Royaume-Uni)','🎒','a <b>pu</b>pil'],
+ ['a student (US)','un élève (États-Unis)','🎒','a <b>stu</b>dent'],
+ ['best friend','meilleur(e) ami(e)','👭','best friend (le « i » ne se dit pas)'],
+ ['a classmate','un camarade de classe','🧑‍🤝‍🧑','a <b>class</b>mate',1],
+ ['a schoolmate','un camarade d’école','🏫','a <b>school</b>mate',1],
+ ['the headmaster','le directeur','👔','the head<b>mas</b>ter',1]
+ ]},
+perso:{nom:'Personality',fr:'Le caractère',em:'😊',cls:'c-perso',
+ obj:'À la fin, tu sauras <span class="bl1">décrire</span> le caractère de quelqu’un et <span class="bl2">trier</span> qualités et défauts.',
+ words:[
+ ['nice','gentil(le)','🤗','nice','/aɪ/'],
+ ['kind','gentil(le)','💖','kind','/aɪ/'],
+ ['funny','drôle','😂','<b>fun</b>ny'],
+ ['intelligent','intelligent(e)','💡','in<b>tel</b>ligent'],
+ ['smart','intelligent(e)','🧠','smart (= intelligent)'],
+ ['happy','heureux, heureuse','😊','<b>hap</b>py'],
+ ['jolly','joyeux, joyeuse','😄','<b>jol</b>ly'],
+ ['annoying','agaçant(e)','😤','an<b>noy</b>ing',1],
+ ['strict','sévère','🧐','strict',1],
+ ['grumpy','grognon','😠','<b>grum</b>py',1],
+ ['nosy','curieux (qui se mêle de tout)','👀','<b>no</b>sy',1],
+ ['curious','curieux, curieuse','🔍','<b>cu</b>rious (= nosy)',1]
+ ]},
+appear:{nom:'Appearance',fr:'L’apparence',em:'👱‍♀️',cls:'c-appear',
+ obj:'À la fin, tu sauras <span class="bl1">décrire</span> une personne et <span class="bl3">écrire</span> deux adjectifs dans le bon ordre.',
+ words:[
+ ['young','jeune','🧒','young'],
+ ['old','vieux, vieille','👴','old'],
+ ['tall','grand(e)','🦒','tall'],
+ ['short, small','petit(e)','🐭','short, small'],
+ ['short hair','cheveux courts','💇‍♂️','short hair'],
+ ['long hair','cheveux longs','👩','long hair'],
+ ['blond hair','cheveux blonds','👱‍♀️','blond hair'],
+ ['dark hair','cheveux bruns (foncés)','👩🏻‍🦱','dark hair'],
+ ['straight hair','cheveux raides','💁‍♀️','straight hair',1],
+ ['curly hair','cheveux bouclés','👩‍🦱','<b>cur</b>ly hair',1],
+ ['bald','chauve','👨‍🦲','bald','/ɔː/'],
+ ['a hat','un chapeau','🤠','a hat',1],
+ ['glasses','des lunettes','👓','<b>glas</b>ses',1],
+ ['sunglasses','des lunettes de soleil','🕶️','<b>sun</b>glasses',1]
+ ]}
+};
+const ORDER=['family','other','perso','appear'];
+const clean=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\(.*?\)/g,'').replace(/[.!?]/g,'').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>document.querySelector(s);
+/* ===================== STOCKAGE, SON, RÉCOMPENSES ===================== */
+const KEY='envolFamily_';
+const st={get(k,d){try{const v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+let sound=st.get('sound',true);
+function setSnd(){$('#snd').textContent=sound?'🔊 Son':'🔇 Son coupé';$('#snd').setAttribute('aria-pressed',sound)}
+$('#snd').onclick=()=>{sound=!sound;st.set('sound',sound);setSnd()};setSnd();
+function voice(lang){const v=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').startsWith(lang));return v.find(x=>/natural|neural|online/i.test(x.name))||v[0]}
+function say(txt,lang='en-GB'){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang;const v=voice(lang.slice(0,2)==='en'?'en-GB':'fr');if(v)u.voice=v;u.rate=lang.startsWith('en')?.85:1;speechSynthesis.speak(u)}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+const sayBtn=(t,lang='en-GB',lab='🔊')=>`<button class="say" data-say="${t.replace(/"/g,'&quot;')}" data-lang="${lang}" aria-label="Écouter">${lab}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b.dataset.lang)}},true);
+function chime(ok){if(!sound)return;try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.35);o.start();o.stop(c.currentTime+.35)}catch(e){}}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#E0457B','#B9A4E8','#8ED8C1','#FFC8A2','#F9C6D9'];let p=[...Array(50)].map(()=>({x:Math.random()*cv.width,y:-20-Math.random()*200,v:2+Math.random()*3,c:cols[Math.random()*5|0],r:Math.random()*6}));let n=0;(function f(){x.clearRect(0,0,cv.width,cv.height);p.forEach(q=>{q.y+=q.v;q.x+=Math.sin((q.y+q.r)/30);x.fillStyle=q.c;x.fillRect(q.x,q.y,7,7)});if(++n<140)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})()}
+/* étoiles : 1 par activité réussie, par section */
+function star(sec,act){const s=st.get('stars',{});s[sec]=s[sec]||{};if(!s[sec][act]){s[sec][act]=1;st.set('stars',s);confetti()}bird()}
+function nStars(sec){const s=st.get('stars',{});return Object.keys(s[sec]||{}).length}
+function bird(){const t=ORDER.reduce((a,k)=>a+nStars(k),0)+nStars('mix');$('#bird').style.transform=`translateY(${-Math.min(t,20)}px) rotate(-8deg)`}
+/* première réponse enregistrée pour l'espace parent */
+function rec(id,ok,q,expl){const r=st.get('first',{});if(!(id in r)){r[id]={ok,q,expl};st.set('first',r)}}
+function fb(el,ok,txt,back){el.className='fb '+(ok?'ok':'ko');el.innerHTML=(ok?'✅ ':'🤔 ')+txt+(back&&!ok?` <button class="btn s" style="padding:4px 12px;margin-left:6px" data-back="${back}">Revoir dans la leçon</button>`:'');chime(ok)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){openSec(b.dataset.back,'learn')}});
+/* ===================== MENU ===================== */
+function home(){speechSynthesis&&speechSynthesis.cancel();
+ $('#app').innerHTML=`<h1>Tom's World · Words 🇬🇧</h1>
+ <div class="obj">🎯 Choisis ce que tu veux réviser. Tu peux commencer par n’importe quelle carte : <b>pas besoin de tout faire dans l’ordre</b>.</div>
+ <div class="tiles" style="margin-top:14px">${ORDER.map(k=>{const S=SECTIONS[k];return`<button class="tile ${S.cls}" data-open="${k}"><span class="big">${S.em}</span><b lang="en">${S.nom}</b><small>${S.fr} · ${S.words.length} mots</small><div class="stars" aria-label="${nStars(k)} étoiles sur 5">${'⭐'.repeat(nStars(k))}${'☆'.repeat(5-nStars(k))}</div></button>`}).join('')}</div>
+ <h2 style="margin-top:22px">Pour aller plus loin</h2>
+ <div class="tiles">
+  <button class="tile c-mix" id="mix"><span class="big">🎲</span><b>Grand quiz mélangé</b><small>Les 4 parties + Possessifs</small><div class="stars">${nStars('mix')?'⭐':'☆'}</div></button>
+  <button class="tile c-mix" id="leit"><span class="big">🗂️</span><b>Cartes mémoire</b><small>3 boîtes : je révise ce que je ne sais pas encore</small></button>
+  <button class="tile c-mix" id="memo"><span class="big">🖨️</span><b>Fiche mémo</b><small>À imprimer + plan de révision</small></button>
+  <button class="tile c-mix" id="papa"><span class="big">👨‍👧</span><b>Espace papa</b><small>Avec le code</small></button>
+ </div>`;
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSec(b.dataset.open,'learn'));
+ $('#mix').onclick=mixQuiz;$('#leit').onclick=leitner;$('#memo').onclick=memo;$('#papa').onclick=papaGate;scrollTo(0,0)}
+$('#home').onclick=home;
+/* ===================== SECTION ===================== */
+const ACTS=[['learn','1 · Découvre'],['match','2 · Relie'],['special','3 · Joue'],['write','4 · Écris'],['quiz','5 · Défi']];
+const SPECIAL={family:'L’arbre',other:'Qui est-ce ?',perso:'Trie',appear:'Construis'};
+function openSec(k,act){const S=SECTIONS[k];speechSynthesis&&speechSynthesis.cancel();
+ const s=st.get('stars',{})[k]||{};
+ $('#app').innerHTML=`<h1>${S.em} <span lang="en">${S.nom}</span> <small style="font-size:20px;color:#6b4a70">· ${S.fr}</small></h1>
+ <div class="obj">🎯 ${S.obj}</div>
+ <nav class="tabs" aria-label="Activités">${ACTS.map(([a,l])=>`<button class="tab" data-a="${a}" aria-current="${a===act}">${a==='special'?'3 · '+SPECIAL[k]:l} ${s[a]?'⭐':''}</button>`).join('')}</nav>
+ <div id="zone"></div>`;
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>openSec(k,b.dataset.a));
+ ({learn,match,special:SP[k],write,quiz})[act](k);scrollTo(0,0)}
+/* 1. Découvre : cartes à retourner + rappel/pré-question */
+const PRE={family:['Pré-question : comment dit-on « le frère de Tom » ? (leçon Possessifs)',"Tom's brother"],other:['Pré-question : à ton avis, que veut dire « classmate » ? (class = classe)','un camarade de classe'],perso:['Pré-question : « funny » ressemble à « fun ». Que veut-il dire ?','drôle'],appear:['Pré-question : en français on dit « cheveux longs ». À ton avis, en anglais, l’adjectif est avant ou après « hair » ?','Avant : long hair']};
+function learn(k){const S=SECTIONS[k];
+ $('#zone').innerHTML=`<div class="card"><b>💭 ${PRE[k][0]}</b><div class="row" style="margin-top:6px"><button class="btn s" id="pre">Voir la réponse</button><span id="preR"></span></div></div>
+ <div class="card"><div class="row"><b>Touche une carte pour la retourner.</b> ${sayBtn('Touche une carte pour voir le mot en français. Le bouton haut-parleur te fait écouter le mot en anglais. Les syllabes soulignées se disent plus fort.','fr-FR','🔊 Consigne')}</div>
+ <p style="font-size:16px;margin:4px 0">La syllabe <b style="color:var(--frd);text-decoration:underline">soulignée</b> se prononce plus fort. <span class="plus">+</span> = « Pour en dire plus ».</p>
+ <div class="flips">${S.words.map(w=>`<div class="flip" tabindex="0" role="button" aria-label="${w[0]}"><div class="in"><div class="face front"><span class="em">${w[2]}</span><span class="en" lang="en">${w[3]}</span>${typeof w[4]==='string'?`<span class="ph">${w[4]}</span>`:''}${w[4]?'<span class="plus">+</span>':''}<span style="margin-top:4px">${sayBtn(w[0].replace(/\(.*?\)/g,''))}</span></div><div class="face back">${w[1]}</div></div></div>`).join('')}</div></div>
+ ${k==='appear'?ruleCard():''}
+ ${k==='family'?`<div class="card rule">⚠️ <b>step</b>mother / <b>step</b>father : la nouvelle femme de papa, le nouveau mari de maman. Un <b>only child</b> n’a ni frère ni sœur.</div>`:''}
+ ${k==='perso'?`<div class="card rule">🔗 Mots jumeaux (=) : <b lang="en">intelligent = smart</b> · <b lang="en">nice, kind</b> · <b lang="en">happy, jolly</b> · <b lang="en">nosy = curious</b>.</div>`:''}
+ ${k==='other'?`<div class="card rule">🇬🇧 / 🇺🇸 Un élève se dit <b lang="en">a pupil</b> au Royaume-Uni et <b lang="en">a student</b> aux États-Unis.</div>`:''}
+ <div class="card"><b>🗣️ Explique à papa</b> (à voix haute) avec ces 3 mots : ${explain(k)}<div class="row" style="margin-top:8px"><button class="btn" id="goM">Je suis prête : on joue ! →</button></div></div>`;
+ $('#pre').onclick=()=>{$('#preR').innerHTML='👉 <b>'+PRE[k][1]+'</b>'};
+ document.querySelectorAll('.flip').forEach(f=>{const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+ $('#goM').onclick=()=>{star(k,'learn');openSec(k,'match')};
+ if(k==='appear')bindRule()}
+const EXP={family:'<b>grandmother</b>, <b>stepfather</b>, <b>an only child</b>',other:'<b>neighbour</b>, <b>pupil</b>, <b>headmaster</b>',perso:'<b>kind</b>, <b>grumpy</b>, <b>nosy</b>',appear:'<b>tall</b>, <b>curly</b>, <b>longueur puis couleur</b>'};
+const explain=k=>EXP[k];
+function ruleCard(){return`<div class="card rule"><h2>A1 ➜ A1+ : deux adjectifs devant le nom</h2>
+ <p><b>A1 :</b> <span lang="en">He has short hair. She has long hair.</span> ${sayBtn('He has short hair. She has long hair.')}</p>
+ <p><b>A1+ :</b> <span lang="en">He has <span class="bl1">short</span> <span class="bl3">blond</span> hair. She has <span class="bl1">long</span> <span class="bl3">dark</span> hair.</span> ${sayBtn('He has short blond hair. She has long dark hair.')}</p>
+ <p>On parle d’abord de la <span class="bl1">longueur</span>, puis de la <span class="bl3">couleur</span>. Et les deux adjectifs sont <b>devant</b> hair.</p>
+ <div class="row"><button class="btn s" id="why">🤔 Pourquoi pas « hair long blond » ?</button></div><div id="whyR"></div></div>`}
+function bindRule(){$('#why').onclick=()=>{$('#whyR').innerHTML='<p>En anglais, l’adjectif se place <b>avant</b> le nom (long hair), jamais après comme en français. Et l’ordre est fixe : longueur, puis couleur.</p>'}}
+/* 2. Relie : paires anglais ↔ français */
+function match(k){const S=SECTIONS[k];let pool=shuffle(S.words).slice(0,6);
+ $('#zone').innerHTML=`<div class="card"><div class="row"><b>Touche un mot anglais, puis sa traduction.</b> ${sayBtn('Touche un mot anglais, puis sa traduction en français.','fr-FR','🔊 Consigne')}</div>
+ <div class="cols" style="margin-top:10px"><div class="col" id="L">${pool.map((w,i)=>`<button class="chip" lang="en" data-i="${i}">${w[2]} ${w[0]}</button>`).join('')}</div>
+ <div class="col" id="R">${shuffle(pool.map((w,i)=>[w,i])).map(([w,i])=>`<button class="chip" data-i="${i}">${w[1]}</button>`).join('')}</div></div>
+ <div class="fb" id="mfb"></div><div class="row" style="margin-top:8px"><button class="btn s" id="again">🔄 Autres mots</button></div></div>`;
+ let sel=null,done=0;
+ document.querySelectorAll('#L .chip').forEach(b=>b.onclick=()=>{if(b.classList.contains('good'))return;document.querySelectorAll('#L .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(pool[b.dataset.i][0].replace(/\(.*?\)/g,''))});
+ document.querySelectorAll('#R .chip').forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('good'))return;const w=pool[sel.dataset.i];
+  if(b.dataset.i===sel.dataset.i){rec(k+'m_'+w[0],true,w[0]+' = '+w[1]);b.classList.add('good');sel.classList.add('good');sel.classList.remove('sel');sel=null;done++;chime(true);
+   if(done===pool.length){fb($('#mfb'),true,'Toutes les paires sont trouvées ! ⭐');star(k,'match')}}
+  else{rec(k+'m_'+w[0],false,w[0]+' = '+w[1],`${w[0]} veut dire « ${w[1]} ».`);b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),300);fb($('#mfb'),false,`Pas encore. Indice : regarde l’image ${w[2]} à côté de <b lang="en">${w[0]}</b>. Qui est-ce ?`,k)}});
+ $('#again').onclick=()=>match(k)}
+/* 4. Écris : rappel actif (taper le mot) */
+function write(k){const S=SECTIONS[k];const items=shuffle(S.words.filter(w=>!w[0].includes('='))).slice(0,6);let i=0,score=0,tries=0;
+ function show(){const w=items[i];const ans=w[0].split(',').map(clean);
+  $('#zone').innerHTML=`<div class="card"><div class="prog"><i style="width:${i/items.length*100}%"></i></div><p>Mot ${i+1}/${items.length} · <b>Écris le mot anglais</b> (sans regarder !). ${sayBtn('Écris le mot en anglais, sans regarder la leçon.','fr-FR','🔊')}</p>
+  <p style="font-size:34px;margin:4px 0">${w[2]}</p><p><b>${w[1]}</b></p>
+  <div class="row"><input type="text" id="inp" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mot en anglais"><button class="btn" id="ok">Vérifier</button></div><div class="fb" id="wfb"></div></div>`;
+  const inp=$('#inp');inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')$('#ok').click()};
+  $('#ok').onclick=()=>{const v=clean(inp.value),good=ans.some(a=>a===v||a.replace(/^(a|an|the) /,'')===v.replace(/^(a|an|the) /,''));
+   if(good){if(tries===0)score++;rec(k+'w_'+w[0],tries===0,'Écrire : '+w[1]);fb($('#wfb'),true,`Oui : <b lang="en">${w[0]}</b> ! ${sayBtn(w[0].replace(/\(.*?\)/g,''))}`);$('#ok').outerHTML='<button class="btn" id="nx">Suite →</button>';$('#nx').onclick=()=>{i++;tries=0;i<items.length?show():end()};say(w[0].replace(/\(.*?\)/g,''))}
+   else{tries++;rec(k+'w_'+w[0],false,'Écrire : '+w[1],`${w[1]} = ${w[0]}`);
+    if(tries===1)fb($('#wfb'),false,`Indice : le mot commence par <b>« ${ans[0].replace(/^(a|an|the) /,'')[0]} »</b> et a ${ans[0].replace(/^(a|an|the) /,'').length} lettres. Réessaie !`);
+    else{fb($('#wfb'),false,`La réponse est <b lang="en">${w[0]}</b>. Recopie-la pour l’apprendre.`,k)}}}}
+ function end(){$('#zone').innerHTML=`<div class="card"><h2>${score}/${items.length} du premier coup !</h2><p>${score>=4?'Super mémoire ! ⭐':'Retourne les cartes de « Découvre », puis recommence.'}</p><div class="row"><button class="btn" id="re">🔄 Encore</button><button class="btn s" id="q">5 · Défi →</button></div></div>`;if(score>=4)star(k,'write');$('#re').onclick=()=>write(k);$('#q').onclick=()=>openSec(k,'quiz')}
+ show()}
+/* 5. Défi : QCM avec feedback expliqué */
+const QZ={
+family:[
+ ['Le père de ton père, c’est ton…',['grandfather','stepfather','uncle'],0,'Les parents de tes parents sont tes grandparents : grandfather et grandmother.'],
+ ['Le nouveau mari de ta maman, c’est ton…',['stepfather','father','husband'],0,'Step- = la famille recomposée. Stepfather = le mari de maman qui n’est pas ton papa.'],
+ ['Lily n’a ni frère ni sœur. She is…',['an only child','a cousin','a daughter'],0,'An only child = un enfant unique (child se prononce /aɪ/).'],
+ ['La sœur de ta mère, c’est ta…',['aunt','uncle','sister'],0,'Aunt = tante ; uncle = oncle.'],
+ ['Le contraire de « married » sur la page :',['divorced','husband','wife'],0,'Divorced = separated : les parents ne vivent plus ensemble.'],
+ ['Tom’s mother has a girl. The girl is her…',['daughter','son','sister'],0,'Une fille (l’enfant de quelqu’un) = a daughter ; un fils = a son.']],
+other:[
+ ['La personne qui habite à côté de chez toi :',['a neighbour','a teacher','a classmate'],0,'A neighbour = un voisin, une voisine.'],
+ ['Un élève, en anglais britannique (UK) :',['a pupil','a student','a headmaster'],0,'UK : a pupil. US : a student.'],
+ ['Il dirige l’école :',['the headmaster','the teacher','the neighbour'],0,'The headmaster = le directeur (head = tête, chef).'],
+ ['La personne assise à côté de toi en classe :',['a classmate','a best friend','a neighbour'],0,'Class + mate (camarade) = un camarade de classe.'],
+ ['« Best friend » : quelle lettre ne se prononce pas ?',['le i de friend','le b de best','le d de friend'],0,'Friend se dit « frend » : le i est muet.']],
+perso:[
+ ['Ton chat boude et grogne. He is…',['grumpy','jolly','kind'],0,'Grumpy = grognon. Jolly = joyeux.'],
+ ['« Smart » veut dire la même chose que…',['intelligent','funny','strict'],0,'Sur la page : intelligent = smart.'],
+ ['Elle veut tout savoir sur tes secrets. She is…',['nosy','nice','happy'],0,'Nosy = curious : qui se mêle de tout (nose = nez !).'],
+ ['Un prof qui donne beaucoup de règles est…',['strict','funny','annoying'],0,'Strict = sévère.'],
+ ['Il raconte des blagues. He is…',['funny','grumpy','strict'],0,'Funny = drôle (comme « fun »).'],
+ ['Dans « nice » et « kind », le i se dit…',['/aɪ/ comme dans « aïe »','/i/ comme dans « lit »','il ne se dit pas'],0,'Nice et kind : i = /aɪ/.']],
+appear:[
+ ['Le contraire de « young » :',['old','tall','short'],0,'Young ≠ old : jeune ≠ vieux.'],
+ ['Le contraire de « tall » :',['short, small','long','old'],0,'Tall ≠ short, small.'],
+ ['Il n’a plus de cheveux. He is…',['bald','blond','curly'],0,'Bald = chauve (al se dit /ɔː/).'],
+ ['Quelle phrase est juste ?',['She has long dark hair.','She has dark long hair.','She has hair long dark.'],0,'Longueur puis couleur, devant hair : long dark hair.'],
+ ['Le contraire de « straight hair » :',['curly hair','short hair','dark hair'],0,'Straight ≠ curly : raides ≠ bouclés.'],
+ ['« Short » peut vouloir dire…',['petit (taille) ET court (cheveux)','grand','vieux'],0,'He is short = il est petit. Short hair = cheveux courts.']]
+};
+function runQuiz(qs,id,onEnd){let i=0,score=0,first=true;
+ function show(){const q=qs[i];const opts=shuffle(q[1].map((t,j)=>[t,j]));
+  $('#zone').innerHTML=`<div class="card"><div class="prog"><i style="width:${i/qs.length*100}%"></i></div><p>Question ${i+1}/${qs.length} ${q[4]?'<span class="plus">'+q[4]+'</span>':''}</p><h2>${q[0]}</h2>${sayBtn(q[0],'fr-FR','🔊 Écouter')}
+  <div>${opts.map(([t,j])=>`<button class="chip opt" lang="en" data-j="${j}">${t}</button>`).join('')}</div><div class="fb" id="qfb"></div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q[2];rec(id+'_'+i+'_'+q[0],ok&&first,q[0]+' → '+q[1][q[2]],q[3]);
+   if(ok){if(first)score++;b.classList.add('good');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);fb($('#qfb'),true,q[3]);$('#qfb').insertAdjacentHTML('beforeend',' <button class="btn" id="nx" style="margin-top:6px">Suite →</button>');$('#nx').onclick=()=>{i++;first=true;i<qs.length?show():onEnd(score,qs.length)}}
+   else{first=false;b.classList.add('bad');b.disabled=true;fb($('#qfb'),false,'Indice : '+hint(q)+' Réessaie !',q[5]||null)}})}
+ show()}
+const hint=q=>q[3].split(/[.:]/)[0]+'.';
+function quiz(k){runQuiz(shuffle(QZ[k]).map(q=>[...q,null,k]),k+'q',(s,n)=>{$('#zone').innerHTML=`<div class="card"><h2>${s}/${n} du premier coup</h2><p>${s>=n-1?'Bravo, défi réussi ! ⭐':'Relis les cartes, puis retente le défi.'}</p>
+ <p><b>Ta confiance ?</b> <button class="conf" aria-label="pas sûre">😟</button><button class="conf" aria-label="moyen">🙂</button><button class="conf" aria-label="sûre">😃</button></p>
+ <div class="row"><button class="btn" id="re">🔄 Recommencer</button><button class="btn s" id="hm">🏠 Choisir une autre partie</button></div></div>`;
+ if(s>=n-1)star(k,'quiz');document.querySelectorAll('.conf').forEach(c=>c.onclick=()=>{const cf=st.get('conf',{});cf[k]=c.textContent;st.set('conf',cf);c.style.transform='scale(1.4)'});$('#re').onclick=()=>quiz(k);$('#hm').onclick=home})}
+/* 3. Activités spéciales */
+const SP={
+family(k){/* arbre généalogique : touche un mot puis une case */
+ const slots=[['Grandparents',['grandfather','grandmother']],['Parents',['mother','father']],['Children',['brother','sister']]];
+ const bank=shuffle(['grandfather','grandmother','mother','father','brother','sister','uncle','cousin']);
+ $('#zone').innerHTML=`<div class="card"><div class="row"><b>Complète l’arbre de la famille de Tom.</b> ${sayBtn('Touche un mot, puis la bonne case de l’arbre. Attention, deux mots sont des pièges.','fr-FR','🔊 Consigne')}</div>
+ <p style="font-size:16px">Touche un mot, puis la bonne case. ⚠️ 2 mots sont des pièges !</p>
+ <div class="row" id="bank">${bank.map(w=>`<button class="chip" lang="en" data-w="${w}">${w}</button>`).join('')}</div>
+ <div class="tree" style="margin-top:12px">${slots.map(([lv,ws])=>`<div class="lvl">${lv}</div><div></div>${ws.map(w=>`<div class="slot" data-w="${w}">${w==='grandfather'||w==='father'||w==='brother'?'♂️ ?':'♀️ ?'}</div>`).join('')}<div></div>`).join('')}</div>
+ <div class="fb" id="tfb"></div></div>`;
+ let sel=null,n=0;
+ document.querySelectorAll('#bank .chip').forEach(b=>b.onclick=()=>{if(b.classList.contains('good'))return;document.querySelectorAll('#bank .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(b.dataset.w)});
+ document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{if(!sel||s.classList.contains('filled'))return;const ok=sel.dataset.w===s.dataset.w;rec('tree_'+s.dataset.w,ok,'Arbre : case '+s.dataset.w,'Grandparents = grandfather + grandmother ; parents = mother + father ; children = brother + sister.');
+  if(ok){s.textContent=sel.dataset.w;s.classList.add('filled');sel.classList.add('good');sel.classList.remove('sel');sel=null;n++;chime(true);if(n===6){fb($('#tfb'),true,'L’arbre est complet ! <b>uncle</b> et <b>cousin</b> ne sont pas dans cet arbre : ils sont dans « Pour en dire plus ». ⭐');star(k,'special')}}
+  else fb($('#tfb'),false,`Indice : <b lang="en">${sel.dataset.w}</b>, c’est quelle génération ? Et garçon ♂️ ou fille ♀️ ?`,k)})},
+other(k){const qs=[['Elle t’apprend l’anglais au collège.',['a teacher','a neighbour','a pupil'],0,'A teacher = un professeur.'],['Il habite dans la maison d’à côté.',['a neighbour','a classmate','the headmaster'],0,'A neighbour = un voisin.'],['Tu lui racontes tous tes secrets.',['best friend','a teacher','a neighbour'],0,'Best friend = meilleure amie.'],['Il est dans la même école que toi, mais pas dans ta classe.',['a schoolmate','a classmate','a teacher'],0,'School + mate : camarade d’école.'],['Aux États-Unis, Lily est…',['a student','a pupil','a headmaster'],0,'US : a student.']];
+ runQuiz(qs.map(q=>[...q,null,k]),'whois',(s,n)=>{$('#zone').innerHTML=`<div class="card"><h2>Qui est-ce ? ${s}/${n}</h2><p>${s>=4?'Bravo ! ⭐':'Retourne les cartes, puis rejoue.'}</p><button class="btn" id="re">🔄 Rejouer</button></div>`;if(s>=4)star(k,'special');$('#re').onclick=()=>SP.other(k)})},
+perso(k){const items=shuffle([['nice','p'],['kind','p'],['funny','p'],['intelligent','p'],['smart','p'],['happy','p'],['jolly','p'],['annoying','n'],['grumpy','n'],['nosy','n']]);
+ $('#zone').innerHTML=`<div class="card"><div class="row"><b>Trie : qualité ou défaut ?</b> ${sayBtn('Touche un mot, puis la bonne boîte : qualité ou défaut.','fr-FR','🔊 Consigne')}</div>
+ <div class="row" id="bank" style="margin-top:8px">${items.map(w=>`<button class="chip" lang="en" data-c="${w[1]}" data-w="${w[0]}">${w[0]}</button>`).join('')}</div>
+ <div class="cols" style="margin-top:12px"><div class="zone" data-c="p"><b style="width:100%">😊 Qualité</b></div><div class="zone" data-c="n"><b style="width:100%">😤 Défaut</b></div></div><div class="fb" id="pfb"></div></div>`;
+ let sel=null,n=0;
+ document.querySelectorAll('#bank .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#bank .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(b.dataset.w);document.querySelectorAll('.zone').forEach(z=>z.classList.add('ready'))});
+ document.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{if(!sel)return;const ok=sel.dataset.c===z.dataset.c;rec('tri_'+sel.dataset.w,ok,'Trier : '+sel.dataset.w,'annoying, grumpy, nosy sont des défauts ; les autres sont des qualités.');
+  if(ok){sel.classList.remove('sel');sel.classList.add('good');sel.onclick=null;z.appendChild(sel);sel=null;n++;chime(true);document.querySelectorAll('.zone').forEach(x=>x.classList.remove('ready'));if(n===items.length){fb($('#pfb'),true,'Tout est trié ! ⭐ Et toi, quelle qualité as-tu ? Dis-le en anglais : « I am… »');star(k,'special')}}
+  else fb($('#pfb'),false,`Indice : retourne la carte de <b lang="en">${sel.dataset.w}</b> dans « Découvre ». Est-ce agréable chez quelqu’un ?`,k)})},
+appear(k){/* exemple résolu → complété → autonome */
+ const tasks=[
+  {fr:'Il a les cheveux courts et blonds.',ans:['He','has','short','blond','hair.'],given:5},
+  {fr:'Elle a les cheveux longs et bruns.',ans:['She','has','long','dark','hair.'],given:3},
+  {fr:'Elle a les cheveux longs et blonds.',ans:['She','has','long','blond','hair.'],given:0},
+  {fr:'Il a les cheveux courts et bruns.',ans:['He','has','short','dark','hair.'],given:0}];
+ let t=0;
+ function show(){const T=tasks[t];const placed=T.ans.slice(0,T.given>2?T.given:2);const rest=shuffle(T.ans.slice(placed.length));
+  $('#zone').innerHTML=`<div class="card"><div class="prog"><i style="width:${t/tasks.length*100}%"></i></div>
+  <p>${t===0?'<b>Exemple résolu</b> : regarde et écoute.':t===1?'<b>À compléter</b> : place les mots qui manquent.':'<b>Toute seule</b> : construis la phrase.'} ${sayBtn('Remets les mots dans l’ordre. Rappelle-toi : la longueur, puis la couleur.','fr-FR','🔊 Consigne')}</p>
+  <h2>${T.fr}</h2><div class="sent" id="sent">${placed.map(w=>`<span class="chip good" lang="en">${w}</span>`).join('')}</div>
+  <div class="row" id="bank">${rest.map(w=>`<button class="chip" lang="en" data-w="${w}">${w}</button>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><button class="btn s" id="undo">↩️ Effacer</button></div><div class="fb" id="afb"></div>
+  ${t===0?`<p><b>🤔 Pourquoi « short » est avant « blond » ?</b> <button class="btn s" id="w2">Voir</button></p><div id="w2r"></div><button class="btn" id="nx">J’ai compris, à moi ! →</button>`:''}</div>`;
+  if(t===0){say(T.ans.join(' '));$('#w2').onclick=()=>{$('#w2r').innerHTML='<p>Short = la <span class="bl1">longueur</span>, blond = la <span class="bl3">couleur</span>. On parle d’abord de la longueur.</p>'};$('#nx').onclick=()=>{t++;show()};return}
+  const sent=[...placed];
+  document.querySelectorAll('#bank .chip').forEach(b=>b.onclick=()=>{sent.push(b.dataset.w);b.remove();$('#sent').insertAdjacentHTML('beforeend',`<span class="chip" lang="en">${b.dataset.w}</span>`);if(sent.length===T.ans.length)check()});
+  $('#undo').onclick=show;
+  function check(){const ok=sent.join(' ')===T.ans.join(' ');rec('build'+t,ok,'Construire : '+T.fr,T.ans.join(' ')+' (longueur puis couleur, devant hair)');
+   if(ok){fb($('#afb'),true,`<span lang="en">${T.ans.join(' ')}</span> ${sayBtn(T.ans.join(' '))}`);say(T.ans.join(' '));$('#afb').insertAdjacentHTML('beforeend',` <button class="btn" id="nx">${t<tasks.length-1?'Suite →':'Terminer'}</button>`);$('#nx').onclick=()=>{t++;if(t<tasks.length)show();else{$('#zone').innerHTML=`<div class="card"><h2>Bravo ! ⭐</h2><p>Décris maintenant quelqu’un de ta famille à papa : « My … has … hair. »</p><button class="btn" id="re">🔄 Rejouer</button></div>`;star(k,'special');$('#re').onclick=()=>SP.appear(k)}}}
+   else fb($('#afb'),false,'Indice : qu’est-ce qui vient d’abord, la longueur ou la couleur ? Et « hair » est à la fin. Touche « Effacer » et réessaie.',k)}}
+ show()}
+};
+/* ===================== GRAND QUIZ MÉLANGÉ (entrelacement + leçon précédente) ===================== */
+function mixQuiz(){const prev=[['Révision Possessifs : « le frère de Tom » se dit…',["Tom's brother","the brother of Tom","Tom brother"],0,"Génitif : possesseur + 's + objet → Tom's brother.",'Possessifs'],['Révision Possessifs : Lily et « sa » sœur (à elle) →',['her sister','his sister','their sister'],0,'Le possessif s’accorde avec le possesseur : Lily = she → her.','Possessifs'],['Révision Possessifs : « les cousins de Max » (Max est un nom qui ne finit pas par s) →',["Max's cousins","Maxs' cousins","Max cousins'"],0,"Max's cousins : 's après le possesseur.",'Possessifs']];
+ let all=[];ORDER.forEach(k=>shuffle(QZ[k]).slice(0,3).forEach(q=>all.push([...q,SECTIONS[k].nom,k])));
+ all=shuffle(all.concat(prev.map(q=>[...q,null])));
+ $('#app').innerHTML=`<h1>🎲 Grand quiz mélangé</h1><div class="obj">🎯 Les 4 parties sont mélangées, avec 3 questions de la leçon <b>Possessifs et génitif</b>. Mélanger aide à mieux retenir !</div><div id="zone"></div>`;
+ runQuiz(all,'mix',(s,n)=>{$('#zone').innerHTML=`<div class="card"><h2>${s}/${n} du premier coup</h2><p>${s>=n-3?'Excellent ! ⭐':'Regarde dans l’espace papa les questions à revoir.'}</p><div class="row"><button class="btn" id="re">🔄 Nouveau mélange</button><button class="btn s" id="hm">🏠 Menu</button></div></div>`;if(s>=n-3)star('mix','quiz');$('#re').onclick=mixQuiz;$('#hm').onclick=home});scrollTo(0,0)}
+/* ===================== CARTES MÉMOIRE (Leitner, 3 boîtes) ===================== */
+function leitner(){const box=st.get('leit',{});const words=ORDER.flatMap(k=>SECTIONS[k].words.map(w=>[k,...w]));
+ words.forEach(w=>{if(!box[w[1]])box[w[1]]=1});st.set('leit',box);
+ const due=shuffle(words).sort((a,b)=>box[a[1]]-box[b[1]]).slice(0,10);let i=0;
+ const cnt=b=>Object.values(box).filter(x=>x===b).length;
+ function show(){if(i>=due.length){$('#zone').innerHTML=`<div class="card"><h2>Séance terminée ! 🗂️</h2><p>Boîte 1 (à revoir) : <b>${cnt(1)}</b> · Boîte 2 : <b>${cnt(2)}</b> · Boîte 3 (je sais) : <b>${cnt(3)}</b></p><button class="btn" id="re">🔄 10 autres cartes</button></div>`;$('#re').onclick=leitner;return}
+  const w=due[i];$('#zone').innerHTML=`<div class="card" style="text-align:center"><p>Carte ${i+1}/10 · boîte ${box[w[1]]} · <span lang="en">${SECTIONS[w[0]].nom}</span></p>
+  <p style="font-size:40px;margin:0">${w[3]}</p><h2>${w[2]}</h2><p>Dis le mot anglais dans ta tête, puis retourne.</p>
+  <button class="btn" id="flip">Retourner</button><div id="ans"></div></div>`;
+  $('#flip').onclick=()=>{$('#flip').remove();say(w[1].replace(/\(.*?\)/g,''));$('#ans').innerHTML=`<h2 lang="en" style="color:var(--frd)">${w[1]}</h2><div class="row" style="justify-content:center"><button class="btn s" id="no">😟 Pas encore</button><button class="btn" id="yes">😃 Je savais</button></div>`;
+   $('#no').onclick=()=>{box[w[1]]=1;st.set('leit',box);i++;show()};$('#yes').onclick=()=>{box[w[1]]=Math.min(3,box[w[1]]+1);st.set('leit',box);i++;show()}}}
+ $('#app').innerHTML=`<h1>🗂️ Cartes mémoire</h1><div class="obj">Les mots que tu ne sais pas encore restent en boîte 1 et reviennent plus souvent.</div><div id="zone"></div>`;show();scrollTo(0,0)}
+/* ===================== FICHE MÉMO IMPRIMABLE ===================== */
+function memoHTML(){const col={family:'#EDE6FB',other:'#DDF4EC',perso:'#FFE9DA',appear:'#FCE0EB'};
+ return `<div style="font-family:Verdana,sans-serif;color:#3B2140;font-size:12.5px;border:3px solid #E0457B;border-radius:16px;padding:14px">
+ <h2 style="color:#B8285C;margin:0 0 8px">ENVOL · Anglais · Tom's World · Words (p. 36)</h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${ORDER.map(k=>`<div style="background:${col[k]};border-radius:12px;padding:8px"><b>${SECTIONS[k].em} ${SECTIONS[k].nom}</b><br>${SECTIONS[k].words.map(w=>`${w[0]} = ${w[1]}`).join(' · ')}</div>`).join('')}</div>
+ <div style="background:#FFF0E5;border-radius:12px;padding:8px;margin-top:10px"><b>A1+ : deux adjectifs devant le nom</b> — d’abord la longueur, puis la couleur : He has short blond hair. She has long dark hair.</div>
+ <p><b>Contraires :</b> young ≠ old · tall ≠ short, small · short hair ≠ long hair · blond hair ≠ dark hair · straight ≠ curly. <b>Prononciation :</b> nice, kind, wife, child /aɪ/ · bald /ɔː/ · friend (i muet).</p>
+ <p><b>Ma confiance :</b> 😟 🙂 😃 &nbsp; <b>Révisions :</b> ☐ J+1 ☐ J+3 ☐ J+7 ☐ veille du contrôle ☐ J+30</p></div>`}
+function memo(){$('#app').innerHTML=`<h1>🖨️ Fiche mémo</h1><div class="card">${memoHTML()}</div><div class="row"><button class="btn" id="pr">Imprimer</button><button class="btn s" id="hm">🏠 Menu</button></div>
+ <div class="card"><h2>📅 Plan de révision</h2><p>5 à 10 minutes à chaque fois, sur une partie au choix + le grand quiz :</p><p>☐ <b>J+1</b> : Découvre + Relie (2 parties) · ☐ <b>J+3</b> : Écris (les 4 parties) · ☐ <b>J+7</b> : Cartes mémoire · ☐ <b>Veille du contrôle</b> : Grand quiz mélangé · ☐ <b>J+30</b> : Cartes mémoire</p></div>`;
+ $('#pr').onclick=()=>{$('#print').innerHTML=memoHTML();window.print()};$('#hm').onclick=home;scrollTo(0,0)}
+/* ===================== ESPACE PAPA ===================== */
+function papaGate(){$('#app').innerHTML=`<h1>👨‍👧 Espace papa</h1><div class="card"><p>Code (le même que d’habitude) :</p><div class="row"><input type="text" id="code" aria-label="code"><button class="btn" id="go">Entrer</button></div><div class="fb" id="cfb"></div></div>`;
+ $('#go').onclick=()=>{const c=$('#code').value.trim().toLowerCase();if(c==='papa'||c==='1234')papa();else fb($('#cfb'),false,'Code incorrect.')}}
+function papa(){const r=st.get('first',{});const v=Object.values(r);const miss=v.filter(x=>!x.ok);const cf=st.get('conf',{});
+ $('#app').innerHTML=`<h1>👨‍👧 Espace papa</h1>
+ <div class="card"><h2>Bilan</h2><p>Réussite au premier essai : <b>${v.length?Math.round((v.length-miss.length)/v.length*100):0} %</b> sur ${v.length} réponses.</p>
+ <p>Étoiles : ${ORDER.map(k=>`${SECTIONS[k].nom} ${nStars(k)}/5`).join(' · ')}</p><p>Confiance déclarée : ${ORDER.map(k=>`${SECTIONS[k].nom} ${cf[k]||'—'}`).join(' · ')}</p></div>
+ <div class="card"><h2>À revoir (ratés au 1er essai)</h2>${miss.length?'<ul>'+miss.slice(-15).map(m=>`<li><b>${m.q}</b>${m.expl?'<br><small>'+m.expl+'</small>':''}</li>`).join('')+'</ul>':'<p>Rien pour l’instant.</p>'}</div>
+ <div class="card"><h2>L’essentiel</h2><p>4 familles de mots (Family, Other people, Personality, Appearance), avec les mots de base et les mots « Pour en dire + ». Règle A1+ : deux adjectifs <b>devant</b> le nom, <b>longueur puis couleur</b> (short blond hair).</p>
+ <h2>3 questions à poser</h2><p>• « Comment dis-tu le nouveau mari de maman ? » (stepfather)<br>• « Décris-moi en anglais avec deux adjectifs. » (I have long dark hair…)<br>• « Que veut dire grumpy ? Et nosy ? »</p>
+ <h2>Pièges fréquents</h2><p>• <b>short</b> = petit (taille) ET court (cheveux).<br>• Mettre l’adjectif après le nom (hair long) ou inverser couleur / longueur.<br>• Prononcer le i de <b>friend</b> ; dire « nisse » au lieu de nice /aɪ/.<br>• <b>daughter</b> (fille-enfant) ≠ girl ; <b>pupil</b> (UK) / <b>student</b> (US).</p>
+ <p style="font-size:16px">Conseil : laisse-la choisir la partie et chercher ; donne un indice plutôt que la réponse.</p>
+ <div class="row"><button class="btn" id="hm">🏠 Menu</button><button class="btn s" id="rst">Effacer la progression</button></div></div>`;
+ $('#hm').onclick=home;$('#rst').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith(KEY)).forEach(k=>localStorage.removeItem(k))}catch(e){}home();bird()}}
+/* ===================== DÉMARRAGE (accès direct par #family, #appear…) ===================== */
+bird();const h=location.hash.slice(1);SECTIONS[h]?openSec(h,'learn'):home();
+</script>
+</body>
+</html>

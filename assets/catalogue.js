@@ -30,10 +30,11 @@ window.CATALOGUE = [
   { cle: 'francais', photo: 'img/francais.jpg', nom: 'Français', ico: 'francais', c: 'c-francais', phrase: 'Lire, écrire, bien conjuguer', chapitres: [] },
   { cle: 'anglais', photo: 'img/anglais.jpg', nom: 'Anglais', ico: 'anglais', c: 'c-anglais', phrase: 'Speak, play, learn',
     chapitres: [
-      { titre: 'Friends and family · Les possessifs', fiches: [
+      { titre: 'Tom\'s World · Friends and family', fiches: [
         { num: 'Activité 1', nom: 'His, her ou their ?', type: 'Exercice B', url: 'anglais/determinants-possessifs.html' },
         { num: 'Activité 2', nom: 'Possessifs et génitif · cours et jeu', type: 'Cours + jeu', url: 'anglais/possessifs-et-genitif.html' },
-        { num: 'Activité 3', nom: 'L’enquête de Tom', type: 'Jeu', url: 'anglais/enquete-tom.html' }
+        { num: 'Activité 3', nom: 'L’enquête de Tom', type: 'Jeu', url: 'anglais/enquete-tom.html' },
+        { num: 'Activité 4', nom: 'Words · family, people, personality, appearance', type: 'Vocabulaire + jeux', url: 'anglais/family-people.html', id: 'anglais-tw-words' }
       ] }
     ] },
   { cle: 'histoire', photo: 'img/histoire.jpg', nom: 'Histoire-Géo', ico: 'histoire', c: 'c-histoire', phrase: 'Le passé et le monde', chapitres: [] },
