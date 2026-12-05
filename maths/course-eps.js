@@ -1,6 +1,6 @@
 const T = v => [v, v + 's', v.replace(',', '.')];
 ENVOL.lancer({
-  id: 'maths-c5-course-eps', fiche: 'Exercice 3', titre: 'La course en EPS', chapitre: 'Maths · Chapitre 5 · Addition et soustraction', duree: 20, retour: '../index.html#maths',
+  id: 'maths-c5-course-eps', fiche: 'Exercice 2', titre: 'La course en EPS', chapitre: 'Maths · Chapitre 5 · Addition et soustraction', duree: 20, retour: '../index.html#maths',
   objectifs: [['Lire', 'un temps sur une droite graduée'], ['Comprendre', 'le piège du mot « devancer »'], ['Ranger', 'des temps du plus petit au plus grand']],
   explique: { mots: ['devancer', 'centième', 'ranger'], aide: 'Par exemple : « Adrien a devancé Dounia, donc Dounia a un temps plus grand… »' },
   etapes: [

@@ -19,7 +19,7 @@ window.CATALOGUE = [
         { num: 'Fiche 3', nom: 'Les problèmes', type: 'Exercices guidés', url: 'maths/chap5-fiche3.html', id: 'maths-c5-f3' },
         { num: 'Fiche 4', nom: 'Organisation d’un calcul', type: 'Exercices guidés', url: 'maths/chap5-fiche4.html', id: 'maths-c5-f4' },
         { num: 'Ex. 40 et 50', nom: 'Additions et soustractions à trous', type: 'Exercices guidés', url: 'maths/operations-a-trous.html' },
-        { num: 'Ex. 3', nom: 'La course en EPS · nombres décimaux', type: 'Exercice corrigé', url: 'maths/course-eps.html', id: 'maths-c5-course-eps' },
+        { num: 'Ex. 2', nom: 'La course en EPS · nombres décimaux', type: 'Exercice corrigé', url: 'maths/course-eps.html', id: 'maths-c5-course-eps' },
         { num: 'Quiz', nom: 'Grand quiz mélangé du chapitre', type: 'Révision', url: 'maths/chap5-quiz.html', id: 'maths-c5-quiz' },
         { num: 'Mémo', nom: 'Fiche mémo, cartes et plan de révision', type: 'À imprimer', url: 'maths/chap5-memo.html' }
       ] }
