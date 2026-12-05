@@ -34,7 +34,8 @@ window.CATALOGUE = [
         { num: 'Activité 1', nom: 'His, her ou their ?', type: 'Exercice B', url: 'anglais/determinants-possessifs.html' },
         { num: 'Activité 2', nom: 'Possessifs et génitif · cours et jeu', type: 'Cours + jeu', url: 'anglais/possessifs-et-genitif.html' },
         { num: 'Activité 3', nom: 'L’enquête de Tom', type: 'Jeu', url: 'anglais/enquete-tom.html' },
-        { num: 'Activité 4', nom: 'Words · family, people, personality, appearance', type: 'Vocabulaire + jeux', url: 'anglais/family-people.html', id: 'anglais-tw-words' }
+        { num: 'Activité 4', nom: 'Words · family, people, personality, appearance', type: 'Vocabulaire + jeux', url: 'anglais/family-people.html', id: 'anglais-tw-words' },
+        { num: 'Ex. 3 p. 22', nom: 'Guess who? · décrire une personne', type: 'Cours + jeux', url: 'anglais/guess-who.html', id: 'anglais-tw-guesswho' }
       ] }
     ] },
   { cle: 'histoire', photo: 'img/histoire.jpg', nom: 'Histoire-Géo', ico: 'histoire', c: 'c-histoire', phrase: 'Le passé et le monde', chapitres: [] },
