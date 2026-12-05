@@ -22,6 +22,9 @@ window.CATALOGUE = [
         { num: 'Ex. 2', nom: 'La course en EPS · nombres décimaux', type: 'Exercice corrigé', url: 'maths/course-eps.html', id: 'maths-c5-course-eps' },
         { num: 'Quiz', nom: 'Grand quiz mélangé du chapitre', type: 'Révision', url: 'maths/chap5-quiz.html', id: 'maths-c5-quiz' },
         { num: 'Mémo', nom: 'Fiche mémo, cartes et plan de révision', type: 'À imprimer', url: 'maths/chap5-memo.html' }
+      ] },
+      { titre: 'Révisions', fiches: [
+        { num: 'Révision', nom: 'Les tables de multiplication', type: 'Jeu de révision', url: 'maths/tables-multiplication.html', id: 'maths-tables-multiplication' }
       ] }
     ] },
   { cle: 'francais', photo: 'img/francais.jpg', nom: 'Français', ico: 'francais', c: 'c-francais', phrase: 'Lire, écrire, bien conjuguer', chapitres: [] },
