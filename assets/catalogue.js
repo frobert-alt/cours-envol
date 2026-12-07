@@ -18,6 +18,7 @@ window.CATALOGUE = [
         { num: 'Fiche 2', nom: 'Ordre de grandeur', type: 'Exercices guidés', url: 'maths/chap5-fiche2.html', id: 'maths-c5-f2' },
         { num: 'Fiche 3', nom: 'Les problèmes', type: 'Exercices guidés', url: 'maths/chap5-fiche3.html', id: 'maths-c5-f3' },
         { num: 'Fiche 4', nom: 'Organisation d’un calcul', type: 'Exercices guidés', url: 'maths/chap5-fiche4.html', id: 'maths-c5-f4' },
+        { num: 'Devoirs 8/12', nom: 'Fiche 3 Ex 1 a-b et Ex 3 · Fiche 4 Ex 2 G-H-I', type: 'Devoirs guidés', url: 'maths/devoirs-8-dec.html', id: 'maths-c5-devoirs-8dec' },
         { num: 'Ex. 40 et 50', nom: 'Additions et soustractions à trous', type: 'Exercices guidés', url: 'maths/operations-a-trous.html' },
         { num: 'Ex. 2', nom: 'La course en EPS · nombres décimaux', type: 'Exercice corrigé', url: 'maths/course-eps.html', id: 'maths-c5-course-eps' },
         { num: 'Quiz', nom: 'Grand quiz mélangé du chapitre', type: 'Révision', url: 'maths/chap5-quiz.html', id: 'maths-c5-quiz' },
