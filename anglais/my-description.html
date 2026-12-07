@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENVOL – Anglais – Project 1 · My physical description</title>
+<style>
+:root{--rose:#F9C6D9;--fram:#E0457B;--framD:#B8285F;--lav:#B9A4E8;--menthe:#8ED8C1;--peche:#FFC8A2;--jaune:#FFE3A8;--fond:#FFF6FA;--prune:#3B2140}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--prune);font-family:Nunito,"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;font-size:19px;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 10px #e0457b22;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;flex:none}.logo svg{transition:transform .9s cubic-bezier(.2,1.4,.4,1)}
+.brand{font-weight:900;color:var(--framD);letter-spacing:2px;text-decoration:none}
+.bar{flex:1;height:14px;background:var(--rose);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lav),var(--fram));transition:width .5s}
+.hbtn{border:0;background:var(--rose);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none;text-decoration:none;display:grid;place-items:center;color:var(--prune)}
+main{max-width:880px;margin:0 auto;padding:14px 14px 120px}
+.step{display:inline-block;font-weight:800;font-size:16px;padding:3px 12px;border-radius:20px;background:var(--lav)}
+h1,h2,h3{color:var(--framD);margin:.3em 0;line-height:1.2}h1{font-size:30px}h2{font-size:25px}h3{font-size:21px}
+.card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 20px #e0457b1f;margin:14px 0}
+.cons{display:flex;gap:10px;align-items:flex-start;background:var(--rose);border-radius:18px;padding:12px 14px;font-weight:700}
+.say{border:0;background:#fff;border-radius:14px;padding:4px 10px;font-size:17px;cursor:pointer;flex:none;font-family:inherit;color:var(--prune);box-shadow:0 0 0 2px #e0457b33 inset}
+.say:disabled{opacity:.45;cursor:not-allowed}
+.btn{border:0;background:var(--framD);color:#fff;font-weight:800;font-size:20px;padding:12px 22px;border-radius:18px;cursor:pointer;box-shadow:0 4px 0 #8a1d47;font-family:inherit;text-decoration:none;display:inline-block}
+.btn:disabled{background:#e6d3db;box-shadow:none;cursor:not-allowed;color:#6b5560}
+.btn.alt{background:#fff;color:var(--framD);box-shadow:0 0 0 2px var(--framD) inset}
+.btn.sm{font-size:17px;padding:8px 14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;padding:10px;display:flex;justify-content:center;gap:12px;box-shadow:0 -2px 10px #e0457b22;z-index:4}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:10px}
+.opt{border:3px solid var(--lav);background:#fff;border-radius:16px;padding:12px;font-size:19px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--prune)}
+.opt.ok{background:#d6f5ea;border-color:#2e9e72}.opt.ko{background:#ffe0e6;border-color:#c0304a}
+.fb{margin-top:10px;border-radius:16px;padding:10px 14px;display:none}
+.fb.ok{display:block;background:#e3f8f0;border-left:6px solid #2e9e72}.fb.ko{display:block;background:#fff0f3;border-left:6px solid #c0304a}
+.fb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.small{font-size:16px}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-weight:800}
+.c-body{background:var(--lav)}.c-eyes{background:var(--menthe)}.c-len{background:var(--peche)}.c-shape{background:var(--rose)}.c-col{background:var(--jaune)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.flip{perspective:800px;height:118px;cursor:pointer;border:0;background:none;padding:0;font-family:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;font-weight:900;font-size:22px;color:var(--prune);padding:6px;text-align:center}
+.flip .b{transform:rotateY(180deg);background:#fff;border:3px dashed var(--framD);font-size:20px}
+.tok{border:0;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--prune);margin:4px}
+.pool,.line{min-height:60px;border-radius:16px;padding:6px;display:flex;flex-wrap:wrap;align-items:center}
+.pool{background:#fff;border:2px dashed var(--lav)}.line{background:#fdeef4;border:2px solid var(--rose)}
+input.t{font-size:20px;font-family:inherit;padding:6px 10px;border-radius:12px;border:3px solid var(--lav);width:100%;color:var(--prune)}
+input.t.ok{border-color:#2e9e72;background:#e3f8f0}input.t.ko{border-color:#c0304a;background:#fff0f3}
+.gap{display:inline-block;width:140px;font-size:19px;padding:3px 8px;border-radius:10px;border:3px solid var(--lav);font-family:inherit;color:var(--prune)}
+.gap.ok{border-color:#2e9e72;background:#e3f8f0}.gap.ko{border-color:#c0304a;background:#fff0f3}
+.def{border-bottom:3px dotted var(--framD);cursor:help;position:relative}
+.def:hover::after,.def:focus::after{content:attr(data-def);position:absolute;left:0;top:120%;background:var(--prune);color:#fff;padding:6px 10px;border-radius:10px;font-size:15px;width:max-content;max-width:240px;z-index:3}
+.sent{font-size:24px;font-weight:800;margin:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hide{background:var(--lav);color:transparent;border-radius:8px;user-select:none}
+.conf{position:fixed;top:-10px;width:10px;height:14px;border-radius:3px;animation:fall 2s ease-in forwards;z-index:9}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+table.recap{border-collapse:collapse;width:100%;font-size:18px}table.recap td,table.recap th{padding:6px 8px;border-bottom:1px solid var(--rose);text-align:left}
+.persos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.perso{border:3px solid var(--lav);border-radius:18px;background:#fff;padding:6px;cursor:pointer;font-family:inherit;font-weight:800;color:var(--prune)}
+.perso.ok{border-color:#2e9e72;background:#e3f8f0}.perso.ko{border-color:#c0304a;background:#fff0f3}
+.hum{font-size:40px;border:0;background:#fff;border-radius:50%;width:70px;height:70px;cursor:pointer;box-shadow:0 0 0 3px var(--rose) inset}
+.hum[aria-pressed=true]{box-shadow:0 0 0 4px var(--framD) inset}
+#novoice{display:none;background:#fff0f3;border-radius:12px;padding:6px 10px;font-size:16px;margin-top:8px}
+@media print{header,.nav,.noprint{display:none!important}main{padding:0}.card{box-shadow:none;border:1px solid var(--rose)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <a class="hbtn" href="../index.html#anglais" aria-label="Retour à l'accueil">🏠</a>
+ <span class="logo" id="logo"></span><span class="brand">ENVOL</span>
+ <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+ <span id="stars" class="small" style="font-weight:900">⭐ 0</span>
+ <button class="hbtn" id="snd" aria-label="Son activé / coupé">🔔</button>
+ <button class="hbtn" id="papa" aria-label="Espace papa">👨</button>
+</header>
+<main id="app"></main>
+<nav class="nav"><button class="btn alt" id="prev">← Retour</button><button class="btn" id="next">Suite →</button></nav>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>s.toLowerCase().replace(/[.!?,]/g,'').replace(/['’]/g,"'").replace(/\s+/g,' ').trim();
+const KEY='envol:anglais-project1';
+let ST;try{ST=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){ST={};}
+ST.stars=ST.stars||0;ST.stats=ST.stats||{};ST.leit=ST.leit||{};
+let SOUND=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+
+/* ---------- Voix : anglais = voix anglaise uniquement ---------- */
+let voices=[];
+function loadV(){voices=speechSynthesis.getVoices();majVoix();}
+function pickVoice(lang){
+ const L=voices.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang.slice(0,2)));
+ const pref=lang.toLowerCase();
+ const score=v=>(/natural|online|neural/i.test(v.name)?10:0)+(/sonia|libby|ryan|google uk|serena|daniel|kate/i.test(v.name)?6:0)+(v.lang.toLowerCase().replace('_','-')===pref?5:0);
+ return L.sort((a,b)=>score(b)-score(a))[0];
+}
+function enOK(){return 'speechSynthesis' in window && !!pickVoice('en-GB');}
+function majVoix(){document.querySelectorAll('.say[data-en]').forEach(b=>{b.disabled=!enOK();b.title=enOK()?'Écouter en anglais':'Voix anglaise indisponible';});const n=$('#novoice');if(n)n.style.display=enOK()?'none':'block';}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV;}
+function speak(t,lang){
+ if(!('speechSynthesis' in window))return;
+ const v=pickVoice(lang);
+ if(lang.startsWith('en')&&!v)return; // jamais de voix française pour un mot anglais
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=lang.startsWith('en')?.85:.95;if(v)u.voice=v;speechSynthesis.speak(u);
+}
+function beep(ok){if(!SOUND)return;try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?880:220;g.gain.value=.05;o.start();o.frequency.linearRampToValueAtTime(ok?1320:180,c.currentTime+.15);o.stop(c.currentTime+.18);}catch(e){}}
+function confetti(n=24){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#E0457B','#B9A4E8','#8ED8C1','#FFC8A2','#F9C6D9'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%5];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2300);}}
+function star(n=1){ST.stars+=n;$('#stars').textContent='⭐ '+ST.stars;save();}
+function cons(t){return `<div class="cons"><button class="say" data-fr="${esc(t.replace(/<[^>]+>/g,''))}" aria-label="Écouter la consigne">🔊</button><div>${t}</div></div>`;}
+function en(w){return `<button class="say" data-en="${esc(w)}" aria-label="Écouter « ${esc(w)} » en anglais">🔊</button>`;}
+function D(word,def){return `<span class="def" tabindex="0" data-def="${esc(def)}">${word}</span>`;}
+function rec(id,ok,label,answer){const s=ST.stats[id]||(ST.stats[id]={label,first:null,err:0,answer});if(s.first===null)s.first=ok;if(!ok)s.err++;save();}
+
+/* ---------- Le vocabulaire de la fiche (mots de Mme Parisot) ---------- */
+const V={
+ body:{t:'Le corps',c:'c-body',w:[['small','petit(e)'],['tall','grand(e)'],['slim','mince'],['a little','un peu'],['fat','gros(se)']]},
+ eyes:{t:'Les yeux · eyes',c:'c-eyes',w:[['black (= dark) eyes','les yeux noirs (foncés)'],['brown eyes','les yeux marron'],['blue eyes','les yeux bleus'],['green eyes','les yeux verts']]},
+ len:{t:'Cheveux · la taille',c:'c-len',w:[['short','courts'],['shoulder-length','mi-longs'],['long','longs']]},
+ shape:{t:'Cheveux · la forme',c:'c-shape',w:[['straight','raides'],['wavy','ondulés'],['curly','bouclés'],['frizzy','très frisés']]},
+ col:{t:'Cheveux · la couleur',c:'c-col',w:[['blond','blonds'],['red','roux'],['brown','bruns'],['light brown','châtain clair'],['dark brown','brun foncé'],['black (= dark)','noirs']]}
+};
+const MA=[ // description de Lily, en bas de la fiche
+ {en:'I am tall.',fr:'Je suis grande.'},
+ {en:'I am a little fat.',fr:'Je suis un peu ronde.'},
+ {en:'I have brown eyes.',fr:"J'ai les yeux marron."},
+ {en:'I have long straight dark brown hair.',fr:"J'ai les cheveux longs, raides, brun foncé."}
+];
+
+/* ---------- Personnages dessinés (SVG) ---------- */
+const HC={blond:'#F2D16B',red:'#D9662B',brown:'#8B5A2B','light brown':'#B07A45','dark brown':'#5A3418',black:'#1F1A1C'};
+const EC={blue:'#3D8BD9',green:'#3C9A5B',brown:'#7A4A21',black:'#1F1A1C'};
+function perso(p,sc=1){
+ const H=p.h==='tall'?190:140, W=p.w==='fat'?62:40, top=210-H, cx=60, hc=HC[p.col], fy=top+28;
+ let hair='';
+ const L={short:fy+4,'shoulder-length':fy+44,long:fy+86}[p.len];
+ if(p.shape==='straight')hair=`<path d="M${cx-24} ${fy-6} Q${cx} ${fy-34} ${cx+24} ${fy-6} L${cx+26} ${L} L${cx+16} ${L} L${cx+16} ${fy} L${cx-16} ${fy} L${cx-16} ${L} L${cx-26} ${L} Z" fill="${hc}"/>`;
+ else if(p.shape==='wavy'){let d=`M${cx-24} ${fy-6} Q${cx} ${fy-34} ${cx+24} ${fy-6}`;for(let y=fy;y<L;y+=12)d+=` Q${cx+32} ${y+6} ${cx+24} ${y+12}`;d+=` L${cx+16} ${L} L${cx+16} ${fy} L${cx-16} ${fy} L${cx-16} ${L}`;for(let y=L;y>fy;y-=12)d+=` Q${cx-32} ${y-6} ${cx-24} ${y-12}`;hair=`<path d="${d} Z" fill="${hc}"/>`;}
+ else{const r=p.shape==='frizzy'?9:7;let c='';for(let a=0;a<=8;a++){const an=Math.PI+a*Math.PI/8;c+=`<circle cx="${cx+Math.cos(an)*24}" cy="${fy+Math.sin(an)*22}" r="${r}" fill="${hc}"/>`;}for(let y=fy;y<=L;y+=(p.shape==='frizzy'?10:13)){c+=`<circle cx="${cx-23}" cy="${y}" r="${r}" fill="${hc}"/><circle cx="${cx+23}" cy="${y}" r="${r}" fill="${hc}"/>`;}hair=c;}
+ return `<svg width="${120*sc}" height="${225*sc}" viewBox="0 0 120 225" role="img" aria-label="Personnage">
+ <line x1="0" y1="70" x2="120" y2="70" stroke="#B9A4E8" stroke-dasharray="4 4"/>
+ <rect x="${cx-W/2}" y="${fy+24}" width="${W}" height="${210-fy-24}" rx="${W/2.4}" fill="#B9A4E8"/>
+ ${hair}<circle cx="${cx}" cy="${fy}" r="20" fill="#F7D7C4"/>
+ <circle cx="${cx-7}" cy="${fy-2}" r="3.4" fill="${EC[p.eyes]}"/><circle cx="${cx+7}" cy="${fy-2}" r="3.4" fill="${EC[p.eyes]}"/>
+ <path d="M${cx-6} ${fy+9} Q${cx} ${fy+13} ${cx+6} ${fy+9}" stroke="#B8285F" stroke-width="2" fill="none"/>
+ <line x1="10" y1="212" x2="110" y2="212" stroke="#3B2140" stroke-width="2"/></svg>`;
+}
+function phr(p){return [`I am ${p.h}.`,`I am ${p.w==='fat'?'a little fat':'slim'}.`,`I have ${p.eyes} eyes.`,`I have ${p.len} ${p.shape} ${p.col} hair.`];}
+const P=[
+ {n:'Emma',h:'small',w:'slim',eyes:'blue',len:'short',shape:'curly',col:'blond'},
+ {n:'Jack',h:'tall',w:'fat',eyes:'green',len:'short',shape:'straight',col:'red'},
+ {n:'Mia',h:'small',w:'slim',eyes:'brown',len:'shoulder-length',shape:'wavy',col:'black'},
+ {n:'Lily',h:'tall',w:'fat',eyes:'brown',len:'long',shape:'straight',col:'dark brown'},
+ {n:'Zoe',h:'tall',w:'slim',eyes:'green',len:'long',shape:'frizzy',col:'light brown'}
+];
+
+/* ---------- Moteur d'écrans ---------- */
+const S=[];let i=0,ready=true;
+const add=(part,f,id)=>S.push({part,f,id});
+function go(n){speechSynthesis&&speechSynthesis.cancel();i=Math.max(0,Math.min(S.length-1,n));ready=true;const m=$('#app');m.innerHTML='';
+ const s=S[i];m.insertAdjacentHTML('beforeend',s.part?`<span class="step">${s.part}</span>`:'');s.f(m);
+ $('#prog').style.width=(i/(S.length-1)*100)+'%';$('#prev').disabled=i===0;$('#next').style.display=i===S.length-1?'none':'';$('#next').disabled=!ready;
+ const lg=$('#logo svg');if(lg)lg.style.transform=`translateY(${-Math.min(14,i*.7)}px) rotate(${-4-i}deg)`;majVoix();window.scrollTo(0,0);}
+function lock(){ready=false;$('#next').disabled=true;}
+function unlock(){ready=true;$('#next').disabled=false;}
+const idx=id=>S.findIndex(s=>s.id===id);
+function fbHTML(ok,why,rev){return `<b>${ok?'✅ Bravo !':'💭 Pas encore.'}</b> ${why}${rev?`<div class="row"><button class="btn sm alt rev" data-go="${rev}">📖 Revoir dans la leçon</button></div>`:''}`;}
+
+/* QCM : verdict + pourquoi + indice avant de réessayer */
+function qcm(m,{id,q,opts,ans,why,hint,rev,say}){
+ const good=opts[ans];opts=shuffle(opts);ans=opts.indexOf(good);
+ lock();m.insertAdjacentHTML('beforeend',`<div class="card">${cons(q)}${say?`<p class="sent">${say} ${en(say)}</p>`:''}<div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="fb"></div></div>`);
+ let tries=0;const fb=m.querySelector('.fb');
+ m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+  if(k===ans){b.classList.add('ok');m.querySelectorAll('.opt').forEach(x=>x.disabled=true);fb.className='fb ok';fb.innerHTML=fbHTML(true,why);rec(id,tries===0,q.replace(/<[^>]+>/g,''),opts[ans]);beep(true);if(!tries)star();unlock();}
+  else{tries++;b.classList.add('ko');b.disabled=true;rec(id,false,q.replace(/<[^>]+>/g,''),opts[ans]);beep(false);fb.className='fb ko';fb.innerHTML=fbHTML(false,'Petit indice : '+hint+' Puis réessaie.',rev);}
+ });
+}
+/* Remettre les mots dans l'ordre (toucher pour déplacer) */
+function ordre(m,{id,q,words,ans,why,hint,rev,img}){
+ lock();m.insertAdjacentHTML('beforeend',`<div class="card">${cons(q)}${img||''}<p class="small">Touche les mots dans le bon ordre. Touche un mot de la ligne pour l'enlever.</p><div class="line" aria-label="Ta phrase"></div><div class="pool">${shuffle(words).map(w=>`<button class="tok c-shape" data-t="${esc(w)}">${w}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn sm" id="chk">Vérifier</button></div><div class="fb"></div></div>`);
+ const line=m.querySelector('.line'),pool=m.querySelector('.pool'),fb=m.querySelector('.fb');let tries=0;
+ m.querySelector('.card').addEventListener('click',e=>{const t=e.target.closest('.tok');if(!t)return;(t.parentNode===pool?line:pool).appendChild(t);speak(t.dataset.t,'en-GB');});
+ m.querySelector('#chk').onclick=()=>{const got=[...line.children].map(t=>t.dataset.t).join(' ');
+  if(norm(got)===norm(ans)){fb.className='fb ok';fb.innerHTML=fbHTML(true,why)+`<p class="sent">${ans} ${en(ans)}</p>`;rec(id,tries===0,q.replace(/<[^>]+>/g,''),ans);beep(true);if(!tries)star(2);confetti(14);unlock();majVoix();}
+  else{tries++;rec(id,false,q.replace(/<[^>]+>/g,''),ans);beep(false);fb.className='fb ko';fb.innerHTML=fbHTML(false,'Petit indice : '+hint,rev);}};
+}
+/* Saisie libre (rappel) */
+function ecrit(m,{id,q,ans,why,hint,rev,fr}){
+ lock();m.insertAdjacentHTML('beforeend',`<div class="card">${cons(q)}${fr?`<p class="sent">🇫🇷 ${fr}</p>`:''}<input class="t" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse en anglais"><div class="row" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="chk">Vérifier</button><button class="btn sm alt" id="sol" hidden>Voir la réponse</button></div><div class="fb"></div></div>`);
+ const inp=m.querySelector('input'),fb=m.querySelector('.fb');let tries=0;
+ const v=()=>{if(!inp.value.trim())return;if(norm(inp.value)===norm(ans)){inp.className='t ok';fb.className='fb ok';fb.innerHTML=fbHTML(true,why)+`<p class="sent">${ans} ${en(ans)}</p>`;rec(id,tries===0,q.replace(/<[^>]+>/g,''),ans);beep(true);if(!tries)star(2);unlock();majVoix();}
+  else{tries++;inp.className='t ko';rec(id,false,q.replace(/<[^>]+>/g,''),ans);beep(false);fb.className='fb ko';fb.innerHTML=fbHTML(false,'Petit indice : '+hint,rev);if(tries>=2)m.querySelector('#sol').hidden=false;}};
+ m.querySelector('#chk').onclick=v;inp.onkeydown=e=>{if(e.key==='Enter')v();};inp.oninput=()=>inp.className='t';
+ m.querySelector('#sol').onclick=()=>{inp.value=ans;fb.className='fb ok';fb.innerHTML=`<b>La réponse :</b> <span class="sent">${ans} ${en(ans)}</span> Recopie-la sur ton cahier, puis réessaie plus tard.`;unlock();majVoix();};
+}
+
+/* =================== ÉCRANS =================== */
+add('',m=>{m.insertAdjacentHTML('beforeend',`<div class="card"><p class="small">Anglais · Mme Parisot · Pour mardi 8 décembre</p><h1>Project 1 · My physical description</h1>
+ <p><b>À la fin, tu sauras :</b></p><ul>
+ <li><span class="tag c-eyes">Réciter</span> ta description par cœur, sans erreur.</li>
+ <li><span class="tag c-body">Reconnaître</span> tous les adjectifs de la fiche.</li>
+ <li><span class="tag c-len">Décrire</span> une autre personne en anglais.</li></ul>
+ <p class="small">⏱️ Environ 20 minutes · 3 étapes. Le 🔊 lit l'anglais avec une voix anglaise.</p><p id="novoice">⚠️ Voix anglaise indisponible sur cet appareil : demande à papa de lire les mots.</p></div>`);});
+
+/* ---- Étape 1 : les mots ---- */
+add('Étape 1/3 · Je me souviens',m=>{m.insertAdjacentHTML('beforeend',`<h2>🧠 Je me souviens ?</h2>${cons('Réponds dans ta tête, puis retourne la carte.')}<div class="grid" style="margin-top:12px">
+ ${[['Comment dit-on « les yeux » ?','eyes'],['Comment dit-on « les cheveux » ?','hair'],['« I am » veut dire…','je suis'],['Devine : « I have » veut dire…',"j'ai"]].map(([q,r])=>`<button class="flip c-body"><div class="in"><div class="f c-body" style="font-size:18px">${q}</div><div class="b">${r}</div></div></button>`).join('')}</div>`);
+ m.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));});
+
+add('Étape 1/3 · Les mots',m=>{m.insertAdjacentHTML('beforeend',`<h2>📏 I am… : le corps</h2>${cons('Retourne chaque carte et répète le mot anglais à voix haute.')}
+ <div class="grid" style="margin-top:12px">${V.body.w.map(([e,f])=>`<button class="flip" data-en="${e}"><div class="in"><div class="f c-body">${e}</div><div class="b">${f}</div></div></button>`).join('')}</div>
+ <div class="card"><p class="sent">I am small. ${en('I am small.')}</p><p class="sent">I am a little fat. ${en('I am a little fat.')}</p><p class="small">« I am » = je suis. ${D('a little','= un peu')} se met <b>devant</b> l'adjectif.</p></div>`);
+ m.querySelectorAll('.flip').forEach(b=>b.onclick=()=>{b.classList.toggle('on');speak(b.dataset.en,'en-GB');});},'v-body');
+
+add('Étape 1/3 · Les mots',m=>{m.insertAdjacentHTML('beforeend',`<h2>👁️ I have… eyes : les yeux</h2>${cons('Retourne les cartes. Attention : en anglais, la couleur se met AVANT le mot eyes.')}
+ <div class="grid" style="margin-top:12px">${V.eyes.w.map(([e,f])=>`<button class="flip" data-en="${e.replace(' (= dark)','')}"><div class="in"><div class="f c-eyes">${e}</div><div class="b">${f}</div></div></button>`).join('')}</div>
+ <div class="card"><p class="sent"><span class="tag c-eyes">brown</span> eyes ${en('brown eyes')}</p><p>= les yeux <span class="tag c-eyes">marron</span> : l'ordre est <b>inversé</b> par rapport au français !</p></div>`);
+ m.querySelectorAll('.flip').forEach(b=>b.onclick=()=>{b.classList.toggle('on');speak(b.dataset.en,'en-GB');});},'v-eyes');
+
+add('Étape 1/3 · Les mots',m=>{m.insertAdjacentHTML('beforeend',`<h2>💇 I have… hair : les cheveux</h2>${cons('Comme sur ta fiche : 3 colonnes. La taille, puis la forme, puis la couleur, puis hair.')}
+ ${['len','shape','col'].map(k=>`<div class="card"><h3><span class="tag ${V[k].c}">${V[k].t}</span></h3><div class="grid">${V[k].w.map(([e,f])=>`<button class="flip" data-en="${e.replace(' (= dark)','')}" style="height:96px"><div class="in"><div class="f ${V[k].c}" style="font-size:19px">${e}</div><div class="b" style="font-size:18px">${f}</div></div></button>`).join('')}</div></div>`).join('')}
+ <div class="card"><p class="sent"><span class="tag c-len">long</span><span class="tag c-shape">straight</span><span class="tag c-col">dark brown</span> hair ${en('long straight dark brown hair')}</p>
+ <p>⚠️ <b>hair</b> ne prend jamais de <b>s</b> (comme « la chevelure »). Les adjectifs anglais ne prennent jamais de s non plus.</p></div>`);
+ m.querySelectorAll('.flip').forEach(b=>b.onclick=()=>{b.classList.toggle('on');speak(b.dataset.en,'en-GB');});},'v-hair');
+
+add('Étape 1/3 · Je trie',m=>{const items=shuffle([['short','c-len'],['long','c-len'],['shoulder-length','c-len'],['straight','c-shape'],['wavy','c-shape'],['curly','c-shape'],['frizzy','c-shape'],['blond','c-col'],['red','c-col'],['light brown','c-col']]);
+ lock();m.insertAdjacentHTML('beforeend',`<h2>🧺 Range les mots dans la bonne colonne</h2>${cons('Touche un mot, puis touche sa colonne : la taille, la forme ou la couleur.')}
+ <div class="pool" id="pl" style="margin:12px 0">${items.map(([w,c])=>`<button class="tok" style="background:#fff;box-shadow:0 0 0 2px #B9A4E8 inset" data-t="${w}" data-c="${c}">${w}</button>`).join('')}</div>
+ <div class="grid">${[['c-len','📏 Taille'],['c-shape','〰️ Forme'],['c-col','🎨 Couleur']].map(([c,t])=>`<div class="line ${c}" data-c="${c}" style="flex-direction:column;align-items:stretch;min-height:140px" role="button" tabindex="0"><b style="text-align:center">${t}</b></div>`).join('')}</div><div class="fb"></div>`);
+ let sel=null,ok=0,err=0;const fb=m.querySelector('.fb');
+ m.querySelectorAll('#pl .tok').forEach(t=>t.onclick=()=>{m.querySelectorAll('#pl .tok').forEach(x=>x.style.outline='');sel=t;t.style.outline='4px solid #B8285F';speak(t.dataset.t,'en-GB');});
+ m.querySelectorAll('.line[data-c]').forEach(z=>z.onclick=()=>{if(!sel)return;
+  if(sel.dataset.c===z.dataset.c){sel.style.outline='';sel.className='tok '+sel.dataset.c;sel.onclick=null;z.appendChild(sel);ok++;beep(true);sel=null;fb.className='fb';
+   if(ok===items.length){fb.className='fb ok';fb.innerHTML=fbHTML(true,'Taille → forme → couleur : c’est l’ordre des mots devant <b>hair</b>.');rec('tri',err===0,'Trier les adjectifs des cheveux','taille / forme / couleur');if(!err)star(2);confetti();unlock();}}
+  else{err++;beep(false);fb.className='fb ko';fb.innerHTML=fbHTML(false,'Indice : ce mot dit-il si les cheveux sont longs, comment ils tombent, ou de quelle couleur ils sont ?','v-hair');}});});
+
+add('Étape 1/3 · Pourquoi ?',m=>qcm(m,{id:'q-hair-s',q:'Pourquoi écrit-on « brown <b>hair</b> » et pas « brown hairs » ?',opts:['Parce que hair (la chevelure) ne prend pas de s','Parce que brown est au singulier','On peut écrire hairs, c’est pareil'],ans:0,why:'En anglais, <b>hair</b> = la chevelure : pas de s. Et les adjectifs ne s’accordent jamais.',hint:'Relis l’encadré ⚠️ sur les cheveux.',rev:'v-hair'}));
+
+/* ---- Étape 2 : ma description par cœur ---- */
+add('Étape 2/3 · Ma description',m=>{m.insertAdjacentHTML('beforeend',`<h2>⭐ Ma description (à apprendre par cœur)</h2>${cons('Écoute chaque phrase, puis répète-la 3 fois à voix haute.')}
+ <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div>${perso(P[3])}</div><div style="flex:1;min-width:260px">${MA.map(s=>`<p class="sent">${s.en} ${en(s.en)}</p><p class="small" style="margin-top:-8px">🇫🇷 ${s.fr}</p>`).join('')}</div></div>
+ <div class="card"><p>🧩 <b>Mon truc :</b> 2 phrases avec <b>I am</b> (le corps), 2 phrases avec <b>I have</b> (les yeux, les cheveux).</p></div>`);},'ma-desc');
+
+add('Étape 2/3 · Je cache',m=>{let lvl=0;const words=MA.map(s=>s.en.split(' '));
+ const draw=()=>{m.querySelector('#hid').innerHTML=words.map((ws,k)=>`<p class="sent">${ws.map((w,j)=>`<span class="${(j*7+k*3)%4<lvl?'hide':''}">${w}</span>`).join(' ')}</p>`).join('');};
+ m.insertAdjacentHTML('beforeend',`<h2>🙈 Les mots disparaissent !</h2>${cons('Lis ta description à voix haute. À chaque clic, des mots se cachent : dis-les quand même !')}<div class="card" id="hid"></div><button class="btn" id="mo">🙈 Cacher plus de mots</button>`);
+ draw();lock();m.querySelector('#mo').onclick=()=>{lvl++;draw();beep(true);if(lvl>=4){m.querySelector('#mo').disabled=true;m.querySelector('#mo').textContent='Tout est caché : récite tout !';star();unlock();}};});
+
+add('Étape 2/3 · Je reconstruis',m=>ordre(m,{id:'o-ma4',q:'Remets la phrase des cheveux de ta description dans l’ordre.',words:['I','have','long','straight','dark brown','hair.'],ans:'I have long straight dark brown hair.',why:'Taille (long) → forme (straight) → couleur (dark brown) → hair.',hint:'Après « I have » : d’abord la taille, puis la forme, puis la couleur, et hair à la fin.',rev:'v-hair'}));
+
+add('Étape 2/3 · Je reconstruis',m=>ordre(m,{id:'o-ma2',q:'Et celle-ci ?',words:['I','am','a little','fat.'],ans:'I am a little fat.',why:'« a little » (un peu) se place devant l’adjectif.',hint:'« un peu » se met juste avant l’adjectif.',rev:'v-body'}));
+
+add('Étape 2/3 · De mémoire',m=>{lock();m.insertAdjacentHTML('beforeend',`<h2>✍️ Les trous</h2>${cons('Complète ta description sans regarder.')}<div class="card">
+ <p class="sent">I am <input class="gap" data-r="tall" aria-label="mot 1">.</p>
+ <p class="sent">I am <input class="gap" data-r="a little" aria-label="mot 2"> fat.</p>
+ <p class="sent">I have <input class="gap" data-r="brown" aria-label="mot 3"> eyes.</p>
+ <p class="sent">I have long <input class="gap" data-r="straight" aria-label="mot 4"> dark brown <input class="gap" data-r="hair" aria-label="mot 5">.</p>
+ <button class="btn sm" id="chk">Vérifier</button><div class="fb"></div></div>`);let tries=0;const fb=m.querySelector('.fb');
+ m.querySelector('#chk').onclick=()=>{let ok=true;m.querySelectorAll('.gap').forEach(g=>{const b=norm(g.value)===g.dataset.r;g.className='gap '+(b?'ok':'ko');if(!b)ok=false;});
+  rec('trous-ma',ok&&tries===0,'Trous dans la description','tall / a little / brown / straight / hair');
+  if(ok){fb.className='fb ok';fb.innerHTML=fbHTML(true,'Tu connais ta description !');beep(true);if(!tries)star(2);confetti();unlock();}else{tries++;beep(false);fb.className='fb ko';fb.innerHTML=fbHTML(false,'Les cases rouges sont à revoir. Indice : « raide » = straight, « cheveux » = hair (sans s).','ma-desc');}};});
+
+add('Étape 2/3 · Le grand défi',m=>ecrit(m,{id:'e-ma1',q:'Écris en anglais, de mémoire (la phrase des yeux) :',fr:"J'ai les yeux marron.",ans:'I have brown eyes.',why:'La couleur se met avant eyes.',hint:'« J’ai » = I have. La couleur vient avant eyes.',rev:'v-eyes'}));
+add('Étape 2/3 · Le grand défi',m=>ecrit(m,{id:'e-ma2',q:'Écris en anglais, de mémoire (la phrase des cheveux) :',fr:"J'ai les cheveux longs, raides, brun foncé.",ans:'I have long straight dark brown hair.',why:'Taille → forme → couleur → hair. Sans virgule et sans s.',hint:'Ordre : long → straight → dark brown → hair. Pas de virgule.',rev:'v-hair'}));
+
+/* ---- Étape 3 : décrire une autre personne ---- */
+add('Étape 3/3 · Je décris',m=>{m.insertAdjacentHTML('beforeend',`<h2>🔁 Pour parler d’une autre personne</h2>${cons('Pour décrire quelqu’un d’autre, on garde les mêmes adjectifs. Écoute Emma se présenter.')}
+ <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div>${perso(P[0])}<p style="text-align:center;font-weight:900">Emma</p></div><div style="flex:1;min-width:250px">${phr(P[0]).map(s=>`<p class="sent">${s} ${en(s)}</p>`).join('')}</div></div>
+ <div class="card"><p class="small">La ligne en pointillés 〰️ sur les dessins montre la taille : au-dessus = <b>tall</b>, en dessous = <b>small</b>.</p></div>`);},'autre');
+
+[1,2,4].forEach((n,k)=>add('Étape 3/3 · Qui est-ce ?',m=>{const p=P[n];const good=phr(p);
+ const wrong=[{...p,shape:p.shape==='straight'?'curly':'straight'},{...p,col:p.col==='red'?'blond':'red',eyes:p.eyes==='green'?'blue':'green'}].map(phr);
+ const opts=shuffle([good,...wrong]);qcm(m,{id:'qui-'+p.n,q:`Regarde ${p.n}. Quelle description est la bonne ?<div style="text-align:center">${perso(p)}</div>`,opts:opts.map(o=>o.join(' ')),ans:opts.indexOf(good),why:`${p.n} : ${good.join(' ')}`,hint:'Regarde la forme des cheveux, leur couleur et la couleur des yeux.',rev:'v-hair'});}));
+
+add('Étape 3/3 · J’écris pour Jack',m=>ordre(m,{id:'o-jack',q:'Écris la phrase des cheveux de Jack.',img:`<div style="text-align:center">${perso(P[1],.8)}</div>`,words:['I','have','short','straight','red','hair.'],ans:'I have short straight red hair.',why:'short (taille) → straight (forme) → red (couleur) → hair.',hint:'Taille, puis forme, puis couleur.',rev:'v-hair'}));
+
+add('Étape 3/3 · Traduis',m=>qcm(m,{id:'q-wavy',q:'Que veut dire « wavy » ?',say:'wavy',opts:['ondulés','bouclés','raides','très frisés'],ans:0,why:'wavy = ondulés (comme des vagues : wave).',hint:'Pense à une vague 🌊 (wave en anglais).',rev:'v-hair'}));
+add('Étape 3/3 · Traduis',m=>qcm(m,{id:'q-shoulder',q:'Comment dit-on « mi-longs » ?',opts:['shoulder-length','short','long','small'],ans:0,why:'shoulder = l’épaule : les cheveux arrivent aux épaules.',hint:'Des cheveux qui tombent jusqu’aux épaules (shoulders).',rev:'v-hair'}));
+add('Étape 3/3 · Traduis',m=>qcm(m,{id:'q-red',q:'Des cheveux roux, en anglais, c’est…',opts:['red hair','pink hair','brown hair','orange hairs'],ans:0,why:'Les cheveux roux = <b>red</b> hair (et jamais hairs).',hint:'Regarde la colonne couleur de ta fiche.',rev:'v-hair'}));
+add('Étape 3/3 · Piège',m=>qcm(m,{id:'q-small',q:'Laquelle est juste pour « Elle est petite et mince » (en parlant de soi : « Je suis… ») ?',opts:['I am small. I am slim.','I have small. I have slim.','I am slim small.'],ans:0,why:'Pour le corps on dit <b>I am</b>. <b>I have</b> sert pour les yeux et les cheveux.',hint:'Le corps : « je suis » ou « j’ai » ?',rev:'v-body'}));
+add('Étape 3/3 · Rappel',m=>ecrit(m,{id:'e-zoe',q:'Zoe a les cheveux longs, très frisés, châtain clair. Écris sa phrase.',fr:"J'ai les cheveux longs, très frisés, châtain clair.",ans:'I have long frizzy light brown hair.',why:'long → frizzy → light brown → hair.',hint:'« très frisés » = frizzy ; « châtain clair » = light brown.',rev:'v-hair'}));
+
+add('Explique à papa',m=>{lock();const mots=['I am / I have','taille → forme → couleur','hair sans s'];m.insertAdjacentHTML('beforeend',`<h2>👩‍🏫 Deviens la prof !</h2>${cons('Récite ta description à papa sans regarder. Puis explique-lui comment décrire les cheveux, avec ces 3 mots-clés.')}
+ <div class="card">${mots.map(w=>`<label style="display:block;margin:8px 0;font-weight:800"><input type="checkbox"> J’ai utilisé « ${w} »</label>`).join('')}<label style="display:block;margin:8px 0;font-weight:800"><input type="checkbox"> J’ai récité ma description sans regarder</label></div>`);
+ const cs=[...m.querySelectorAll('input')];cs.forEach(c=>c.onchange=()=>{if(cs.every(x=>x.checked)){star(2);confetti();unlock();}});});
+
+add('Mes cartes mémoire',m=>{const CARDS=[['grand(e)','tall'],['petit(e)','small'],['mince','slim'],['un peu','a little'],['courts','short'],['mi-longs','shoulder-length'],['raides','straight'],['ondulés','wavy'],['bouclés','curly'],['très frisés','frizzy'],['roux','red'],['châtain clair','light brown'],['brun foncé','dark brown'],['les yeux verts','green eyes'],['les yeux marron','brown eyes']];
+ const draw=()=>{const ord=CARDS.slice().sort((a,b)=>(ST.leit[a[1]]||0)-(ST.leit[b[1]]||0));const c=ord[0];const cnt=[0,0,0];CARDS.forEach(k=>cnt[Math.min(2,ST.leit[k[1]]||0)]++);
+  m.querySelector('#lc').innerHTML=`<p class="small">Boîte 1 : ${cnt[0]} · Boîte 2 : ${cnt[1]} · Boîte 3 (je sais) : ${cnt[2]}</p><div class="card" style="text-align:center"><p style="font-size:28px;font-weight:900">🇫🇷 ${c[0]}</p><p id="lr" style="display:none" class="sent" ><span style="margin:auto">${c[1]} ${en(c[1])}</span></p><button class="btn" id="lt">Retourner</button><div id="lb" style="display:none;gap:10px;justify-content:center;margin-top:8px"><button class="btn sm" id="ly">😃 Je savais</button><button class="btn sm alt" id="ln">😟 À revoir</button></div></div>`;
+  m.querySelector('#lt').onclick=()=>{m.querySelector('#lr').style.display='flex';m.querySelector('#lt').style.display='none';m.querySelector('#lb').style.display='flex';speak(c[1],'en-GB');majVoix();};
+  m.querySelector('#ly').onclick=()=>{ST.leit[c[1]]=Math.min(2,(ST.leit[c[1]]||0)+1);save();draw();};m.querySelector('#ln').onclick=()=>{ST.leit[c[1]]=0;save();draw();};};
+ m.insertAdjacentHTML('beforeend',`<h2>🗂️ Cartes mémoire (boîtes de Leitner)</h2>${cons('Dis le mot anglais à voix haute AVANT de retourner la carte.')}<div id="lc"></div>`);draw();});
+
+add('Fin',m=>{m.insertAdjacentHTML('beforeend',`<div class="card" style="text-align:center"><h1>🦋 Bravo Lily !</h1><p>Tu as gagné <b>${ST.stars}</b> étoiles.</p>
+ <h3>Comment tu te sens avec ta description ?</h3><div style="display:flex;gap:14px;justify-content:center">${['😟','🙂','😃'].map((h,k)=>`<button class="hum" data-h="${k}" aria-pressed="${ST.hum===k}">${h}</button>`).join('')}</div><p id="hm"></p>
+ <div class="noprint" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="../index.html#anglais">Retour à mes fiches</a><button class="btn alt" onclick="go(0)">Recommencer</button><button class="btn alt" onclick="window.print()">🖨️ Imprimer la fiche mémo</button></div></div>
+ <div class="card"><h2>📄 Fiche mémo · My physical description</h2><table class="recap"><tr><th>Le corps · I am…</th><td>small (petit) / tall (grand) · slim (mince) / a little (un peu) fat (gros)</td></tr>
+ <tr><th>Les yeux · I have … eyes</th><td>black = dark (noirs) · brown (marron) · blue (bleus) · green (verts)</td></tr>
+ <tr><th>Cheveux 1 · taille</th><td>short (courts) · shoulder-length (mi-longs) · long (longs)</td></tr>
+ <tr><th>Cheveux 2 · forme</th><td>straight (raides) · wavy (ondulés) · curly (bouclés) · frizzy (très frisés)</td></tr>
+ <tr><th>Cheveux 3 · couleur</th><td>blond · red (roux) · brown (bruns) · light brown (châtain clair) · dark brown (brun foncé) · black = dark (noirs)</td></tr></table>
+ <p><b>Ma description :</b> I am tall. I am a little fat. I have brown eyes. I have long straight dark brown hair.</p><p>⚠️ hair sans s · taille → forme → couleur → hair</p></div>
+ <div class="card"><h3>📅 Plan de révision</h3><p>Ce soir : tout le module · Demain matin (avant le cours) : étape 2 + cartes mémoire · J+3, J+7 et J+30 : cartes mémoire et « Qui est-ce ? ».</p></div>`);
+ m.querySelectorAll('.hum').forEach(b=>b.onclick=()=>{ST.hum=+b.dataset.h;save();m.querySelectorAll('.hum').forEach(x=>x.setAttribute('aria-pressed',x===b));m.querySelector('#hm').textContent=['Pas de souci : refais l’étape 2 demain matin, ça va venir !','Super ! Les cartes mémoire demain matin, et ce sera solide.','Génial ! Révise quand même les cartes dans 3 jours.'][ST.hum];});
+ confetti(50);});
+
+/* ---------- Espace papa ---------- */
+function papa(){const code=prompt('Code papa (1234) :');if(code!=='1234')return;const st=Object.values(ST.stats).filter(s=>s.err>0).sort((a,b)=>b.err-a.err);
+ const m=$('#app');m.innerHTML=`<div class="card"><h2>👨 Espace papa</h2><p><b>L’essentiel :</b> Lily doit réciter sa description par cœur (4 phrases) et connaître tous les adjectifs pour décrire quelqu’un d’autre.</p>
+ <p><b>3 questions à lui poser :</b> 1) Récite ta description. 2) Comment dit-on « cheveux bouclés roux » ? (curly red hair) 3) Décris-moi (papa) en anglais.</p>
+ <p><b>Pièges fréquents :</b> « hairs » avec un s ; mettre la couleur après le nom (« eyes brown ») ; « I have tall » au lieu de « I am tall » ; l’ordre taille → forme → couleur.</p>
+ <p><b>Conseil :</b> faites-la réciter, sans souffler la réponse ; si elle bloque, donnez juste la 1re lettre.</p>
+ <h3>Ce qu’elle a raté (1res réponses)</h3>${st.length?`<table class="recap">${st.map(s=>`<tr><td>${esc(s.label)}</td><td>❌ ${s.err}</td><td><b>${esc(s.answer)}</b></td></tr>`).join('')}</table>`:'<p>Rien de raté pour l’instant 👍</p>'}
+ <p class="small">Source du vocabulaire : fiche « Project 1 – My physical description » (Mme Parisot) ; traductions vérifiées avec le Cambridge Dictionary.</p><button class="btn" onclick="go(i)">Revenir au module</button></div>`;}
+
+/* ---------- Démarrage ---------- */
+$('#logo').innerHTML=`<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><path d="M8 26 Q14 12 22 20 Q30 8 38 18 Q30 22 24 30 Q16 34 8 26Z" fill="#E0457B"/><path d="M14 22 Q20 14 24 22" fill="#B9A4E8"/><circle cx="31" cy="17" r="1.8" fill="#3B2140"/></svg>`;
+$('#stars').textContent='⭐ '+ST.stars;
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>{if(ready)go(i+1);};
+$('#snd').onclick=()=>{SOUND=!SOUND;$('#snd').textContent=SOUND?'🔔':'🔕';};
+$('#papa').onclick=papa;
+document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s&&!s.disabled){e.stopPropagation();s.dataset.en?speak(s.dataset.en,'en-GB'):speak(s.dataset.fr,'fr-FR');return;}
+ const r=e.target.closest('.rev');if(r){const n=idx(r.dataset.go);if(n>=0)go(n);}},true);
+go(0);
+</script>
+</body>
+</html>
