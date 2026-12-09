@@ -43,6 +43,11 @@ window.CATALOGUE = [
       ] }
     ] },
   { cle: 'histoire', photo: 'img/histoire.jpg', nom: 'Histoire-Géo', ico: 'histoire', c: 'c-histoire', phrase: 'Le passé et le monde', chapitres: [] },
-  { cle: 'sciences', photo: 'img/sciences.jpg', nom: 'Sciences', ico: 'sciences', c: 'c-sciences', phrase: 'Observer et expérimenter', chapitres: [] },
+  { cle: 'sciences', photo: 'img/sciences.jpg', nom: 'Sciences', ico: 'sciences', c: 'c-sciences', phrase: 'Observer et expérimenter',
+    chapitres: [
+      { titre: 'SVT · Chapitre 3 · L’évolution de notre environnement au cours des temps géologiques', fiches: [
+        { num: 'Contrôle', nom: 'Révision du contrôle · fossiles, paléoenvironnement, crises biologiques', type: 'Révision du contrôle', url: 'sciences/chap3-revision.html', id: 'svt-c3-revision', date: '2026-12-09' }
+      ] }
+    ] },
   { cle: 'emc', photo: 'img/emc.jpg', nom: 'EMC', ico: 'emc', c: 'c-emc', phrase: 'Vivre ensemble', chapitres: [] }
 ];
