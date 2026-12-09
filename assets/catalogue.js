@@ -9,36 +9,37 @@ window.DIAPO = [
 ];
 
 /* ENVOL · catalogue des matières et des fiches.
-   Pour ajouter un cours : ajouter une ligne dans "fiches" (num, nom, type, url, id). */
+   Pour ajouter un cours : ajouter une ligne dans "fiches" (num, nom, type, url, id, date AAAA-MM-JJ).
+   Le site trie tout seul : la fiche la plus récente apparaît en premier. */
 window.CATALOGUE = [
   { cle: 'maths', photo: 'img/maths.jpg', nom: 'Maths', ico: 'maths', c: 'c-maths', phrase: 'Calculer, raisonner, comprendre',
     chapitres: [
       { titre: 'Chapitre 5 · Addition et soustraction', fiches: [
-        { num: 'Fiche 1', nom: 'Addition, soustraction', type: 'Exercices guidés', url: 'maths/chap5-fiche1.html', id: 'maths-c5-f1' },
-        { num: 'Fiche 2', nom: 'Ordre de grandeur', type: 'Exercices guidés', url: 'maths/chap5-fiche2.html', id: 'maths-c5-f2' },
-        { num: 'Fiche 3', nom: 'Les problèmes', type: 'Exercices guidés', url: 'maths/chap5-fiche3.html', id: 'maths-c5-f3' },
-        { num: 'Fiche 4', nom: 'Organisation d’un calcul', type: 'Exercices guidés', url: 'maths/chap5-fiche4.html', id: 'maths-c5-f4' },
-        { num: 'Devoirs 8/12', nom: 'Fiche 3 Ex 1 a-b et Ex 3 · Fiche 4 Ex 2 G-H-I', type: 'Devoirs guidés', url: 'maths/devoirs-8-dec.html', id: 'maths-c5-devoirs-8dec' },
-        { num: 'Devoir 5', nom: 'Entraînement au devoir du 10/12 · addition, soustraction, problèmes', type: 'Révision du devoir', url: 'maths/devoir-5.html', id: 'maths-c5-devoir5' },
-        { num: 'Ex. 40 et 50', nom: 'Additions et soustractions à trous', type: 'Exercices guidés', url: 'maths/operations-a-trous.html' },
-        { num: 'Ex. 2', nom: 'La course en EPS · nombres décimaux', type: 'Exercice corrigé', url: 'maths/course-eps.html', id: 'maths-c5-course-eps' },
-        { num: 'Quiz', nom: 'Grand quiz mélangé du chapitre', type: 'Révision', url: 'maths/chap5-quiz.html', id: 'maths-c5-quiz' },
-        { num: 'Mémo', nom: 'Fiche mémo, cartes et plan de révision', type: 'À imprimer', url: 'maths/chap5-memo.html' }
+        { num: 'Fiche 1', nom: 'Addition, soustraction', type: 'Exercices guidés', url: 'maths/chap5-fiche1.html', id: 'maths-c5-f1', date: '2026-12-03' },
+        { num: 'Fiche 2', nom: 'Ordre de grandeur', type: 'Exercices guidés', url: 'maths/chap5-fiche2.html', id: 'maths-c5-f2', date: '2026-12-03' },
+        { num: 'Fiche 3', nom: 'Les problèmes', type: 'Exercices guidés', url: 'maths/chap5-fiche3.html', id: 'maths-c5-f3', date: '2026-12-03' },
+        { num: 'Fiche 4', nom: 'Organisation d’un calcul', type: 'Exercices guidés', url: 'maths/chap5-fiche4.html', id: 'maths-c5-f4', date: '2026-12-03' },
+        { num: 'Devoirs 8/12', nom: 'Fiche 3 Ex 1 a-b et Ex 3 · Fiche 4 Ex 2 G-H-I', type: 'Devoirs guidés', url: 'maths/devoirs-8-dec.html', id: 'maths-c5-devoirs-8dec', date: '2026-12-07' },
+        { num: 'Devoir 5', nom: 'Entraînement au devoir du 10/12 · addition, soustraction, problèmes', type: 'Révision du devoir', url: 'maths/devoir-5.html', id: 'maths-c5-devoir5', date: '2026-12-09' },
+        { num: 'Ex. 40 et 50', nom: 'Additions et soustractions à trous', type: 'Exercices guidés', url: 'maths/operations-a-trous.html', date: '2026-12-03' },
+        { num: 'Ex. 2', nom: 'La course en EPS · nombres décimaux', type: 'Exercice corrigé', url: 'maths/course-eps.html', id: 'maths-c5-course-eps', date: '2026-12-04' },
+        { num: 'Quiz', nom: 'Grand quiz mélangé du chapitre', type: 'Révision', url: 'maths/chap5-quiz.html', id: 'maths-c5-quiz', date: '2026-12-03' },
+        { num: 'Mémo', nom: 'Fiche mémo, cartes et plan de révision', type: 'À imprimer', url: 'maths/chap5-memo.html', date: '2026-12-03' }
       ] },
       { titre: 'Révisions', fiches: [
-        { num: 'Révision', nom: 'Les tables de multiplication', type: 'Jeu de révision', url: 'maths/tables-multiplication.html', id: 'maths-tables-multiplication' }
+        { num: 'Révision', nom: 'Les tables de multiplication', type: 'Jeu de révision', url: 'maths/tables-multiplication.html', id: 'maths-tables-multiplication', date: '2026-12-05' }
       ] }
     ] },
   { cle: 'francais', photo: 'img/francais.jpg', nom: 'Français', ico: 'francais', c: 'c-francais', phrase: 'Lire, écrire, bien conjuguer', chapitres: [] },
   { cle: 'anglais', photo: 'img/anglais.jpg', nom: 'Anglais', ico: 'anglais', c: 'c-anglais', phrase: 'Speak, play, learn',
     chapitres: [
       { titre: 'Tom\'s World · Friends and family', fiches: [
-        { num: 'Activité 1', nom: 'His, her ou their ?', type: 'Exercice B', url: 'anglais/determinants-possessifs.html' },
-        { num: 'Activité 2', nom: 'Possessifs et génitif · cours et jeu', type: 'Cours + jeu', url: 'anglais/possessifs-et-genitif.html' },
-        { num: 'Activité 3', nom: 'L’enquête de Tom', type: 'Jeu', url: 'anglais/enquete-tom.html' },
-        { num: 'Activité 4', nom: 'Words · family, people, personality, appearance', type: 'Vocabulaire + jeux', url: 'anglais/family-people.html', id: 'anglais-tw-words' },
-        { num: 'Ex. 3 p. 22', nom: 'Guess who? · décrire une personne', type: 'Cours + jeux', url: 'anglais/guess-who.html', id: 'anglais-tw-guesswho' },
-        { num: 'Project 1', nom: 'My physical description · ma description par cœur', type: 'Par cœur + jeux', url: 'anglais/my-description.html', id: 'anglais-project1' }
+        { num: 'Activité 1', nom: 'His, her ou their ?', type: 'Exercice B', url: 'anglais/determinants-possessifs.html', date: '2026-12-03' },
+        { num: 'Activité 2', nom: 'Possessifs et génitif · cours et jeu', type: 'Cours + jeu', url: 'anglais/possessifs-et-genitif.html', date: '2026-12-03' },
+        { num: 'Activité 3', nom: 'L’enquête de Tom', type: 'Jeu', url: 'anglais/enquete-tom.html', date: '2026-12-03' },
+        { num: 'Activité 4', nom: 'Words · family, people, personality, appearance', type: 'Vocabulaire + jeux', url: 'anglais/family-people.html', id: 'anglais-tw-words', date: '2026-12-05' },
+        { num: 'Ex. 3 p. 22', nom: 'Guess who? · décrire une personne', type: 'Cours + jeux', url: 'anglais/guess-who.html', id: 'anglais-tw-guesswho', date: '2026-12-05' },
+        { num: 'Project 1', nom: 'My physical description · ma description par cœur', type: 'Par cœur + jeux', url: 'anglais/my-description.html', id: 'anglais-project1', date: '2026-12-07' }
       ] }
     ] },
   { cle: 'histoire', photo: 'img/histoire.jpg', nom: 'Histoire-Géo', ico: 'histoire', c: 'c-histoire', phrase: 'Le passé et le monde', chapitres: [] },

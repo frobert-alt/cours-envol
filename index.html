@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cours ENVOL</title>
-<link rel="stylesheet" href="assets/envol.css?v=20261205c">
+<link rel="stylesheet" href="assets/envol.css?v=20261209a">
 </head>
 <body>
 <header class="top">
@@ -14,9 +14,9 @@
   <a class="pill" href="#parent">Espace papa</a>
 </header>
 <main class="wrap" id="vue"></main>
-<script src="assets/art.js?v=20261205c"></script>
-<script src="assets/catalogue.js?v=20261205c"></script>
-<script src="assets/envol.js?v=20261205c"></script>
+<script src="assets/art.js?v=20261209a"></script>
+<script src="assets/catalogue.js?v=20261209a"></script>
+<script src="assets/envol.js?v=20261209a"></script>
 <script>
 {
 const vue = document.getElementById('vue');
@@ -24,6 +24,11 @@ document.getElementById('logoOiseau').innerHTML = ART.oiseau();
 const lire = id => ENVOL.store.get('envol:' + id, null);
 const etoiles = n => `<span class="etoiles" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(k => k <= n ? ART.etoile() : ART.etoile('#E8D9E6')).join('')}</span>`;
 const nbFiches = m => m.chapitres.reduce((a, c) => a + c.fiches.length, 0);
+const dateOf = f => f.date || '2026-12-01';
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const fmtDate = iso => { const [a, m, j] = iso.split('-').map(Number); return `${j} ${MOIS[m - 1]}`; };
+const parDate = (a, b) => dateOf(b).localeCompare(dateOf(a));
+const recentes = () => CATALOGUE.flatMap(m => m.chapitres.flatMap(c => c.fiches.map(f => ({ ...f, m })))).sort(parDate);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const sparks = [[8, 12, '#FFD36E', 0], [46, 6, '#F48FB1', .6], [88, 18, '#B9A4E8', 1.2], [60, 40, '#8ED8C1', 1.8], [20, 52, '#FFC8A2', .9]]
   .map(([x, y, c, d]) => `<span class="scintille" style="left:${x}%;top:${y}%;animation-delay:${d}s">${ART.etoile(c)}</span>`).join('');
@@ -53,6 +58,10 @@ function accueil() {
     </div>
     ${DIAPO.length ? sparksPhoto : ''}
   </section>
+  <div class="section-titre"><h2>Les nouveautés</h2></div>
+  <div class="fiches nouveautes">${recentes().slice(0, 4).map((f, k) => `
+    <a class="fiche" href="${f.url}"><span class="dates">${k === 0 ? '<span class="nouveau">✨ Nouveau</span>' : ''}<span class="date">📅 ${fmtDate(dateOf(f))}</span></span>
+    <span class="num">${esc(f.m.nom)} · ${esc(f.num)}</span><span class="nom">${f.nom}</span><span class="note">${f.type}</span></a>`).join('')}</div>
   <div class="section-titre"><h2>Mes matières</h2></div>
   <div class="matieres">${CATALOGUE.map(m => `
     <a class="matiere ${m.c}" href="#${m.cle}">${ART.icones[m.ico]}<b>${m.nom}</b><small>${m.phrase}</small>
@@ -77,12 +86,12 @@ function matiere(m) {
     ${m.photo ? `<img src="${m.photo}" alt="" onerror="this.remove()">` : ''}
     <div class="bn-txt"><span class="bn-ico">${ART.icones[m.ico]}</span><div><h1>${m.nom}</h1><p>${m.phrase}</p></div></div>
   </section>
-  ${m.chapitres.length ? m.chapitres.map(c => `
+  ${m.chapitres.length ? (() => { const der = m.chapitres.flatMap(c => c.fiches).sort(parDate)[0]; return m.chapitres.map(c => ({ ...c, fiches: [...c.fiches].sort(parDate) })).sort((a, b) => parDate(a.fiches[0] || {}, b.fiches[0] || {})).map(c => `
     <section class="chapitre"><h3>${ART.etoile('#E0457B').replace('class="art etoile"', 'class="art etoile" style="width:26px"')} ${c.titre}</h3>
     <div class="fiches">${c.fiches.map(f => { const d = f.id ? lire(f.id) : null; return `
-      <a class="fiche" href="${f.url}"><span class="num">${f.num}</span><span class="nom">${f.nom}</span>
+      <a class="fiche" href="${f.url}"><span class="dates">${f === der ? '<span class="nouveau">✨ Nouveau</span>' : ''}<span class="date">📅 ${fmtDate(dateOf(f))}</span></span><span class="num">${f.num}</span><span class="nom">${f.nom}</span>
       <span class="note">${f.type}</span>
-      <span class="meta"><span>${d?.fait ? '✅ Terminée' : f.id ? 'À faire' : ''}</span>${f.id ? etoiles(d?.etoiles || 0) : ''}</span></a>`; }).join('')}</div></section>`).join('')
+      <span class="meta"><span>${d?.fait ? '✅ Terminée' : f.id ? 'À faire' : ''}</span>${f.id ? etoiles(d?.etoiles || 0) : ''}</span></a>`; }).join('')}</div></section>`).join(''); })()
   : `<div class="vide">${ART.chat()}<div><h3>Bientôt ici !</h3><p>Caramel attend ta prochaine leçon de ${m.nom}. Papa l’ajoutera dès que ton cours sera prêt.</p></div></div>`}`;
 }
 
