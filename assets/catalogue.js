@@ -42,7 +42,12 @@ window.CATALOGUE = [
         { num: 'Project 1', nom: 'My physical description · ma description par cœur', type: 'Par cœur + jeux', url: 'anglais/my-description.html', id: 'anglais-project1', date: '2026-12-07' }
       ] }
     ] },
-  { cle: 'histoire', photo: 'img/histoire.jpg', nom: 'Histoire-Géo', ico: 'histoire', c: 'c-histoire', phrase: 'Le passé et le monde', chapitres: [] },
+  { cle: 'histoire', photo: 'img/histoire.jpg', nom: 'Histoire-Géo', ico: 'histoire', c: 'c-histoire', phrase: 'Le passé et le monde',
+    chapitres: [
+      { titre: 'Thème 1 · La longue histoire de l’humanité et des migrations', fiches: [
+        { num: 'Cours 1', nom: 'Chronologie, siècles, premiers hommes et grotte Chauvet', type: 'Cours + jeux + préparation du devoir', url: 'histoire/debuts-humanite.html', id: 'histoire-t1-debuts', date: '2026-12-10' }
+      ] }
+    ] },
   { cle: 'sciences', photo: 'img/sciences.jpg', nom: 'Sciences', ico: 'sciences', c: 'c-sciences', phrase: 'Observer et expérimenter',
     chapitres: [
       { titre: 'SVT · Chapitre 3 · L’évolution de notre environnement au cours des temps géologiques', fiches: [
