@@ -5,7 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cours ENVOL</title>
-<link rel="stylesheet" href="assets/envol.css?v=20261210a">
+<link rel="stylesheet" href="assets/envol.css?v=20261211a">
+<link rel="stylesheet" href="assets/missions.css?v=20261211a">
 </head>
 <body>
 <header class="top">
@@ -14,9 +15,10 @@
   <a class="pill" href="#parent">Espace papa</a>
 </header>
 <main class="wrap" id="vue"></main>
-<script src="assets/art.js?v=20261210a"></script>
-<script src="assets/catalogue.js?v=20261210a"></script>
-<script src="assets/envol.js?v=20261210a"></script>
+<script src="assets/art.js?v=20261211a"></script>
+<script src="assets/catalogue.js?v=20261211a"></script>
+<script src="assets/missions.js?v=20261211a"></script>
+<script src="assets/envol.js?v=20261211a"></script>
 <script>
 {
 const vue = document.getElementById('vue');
@@ -35,11 +37,62 @@ const sparks = [[8, 12, '#FFD36E', 0], [46, 6, '#F48FB1', .6], [88, 18, '#B9A4E8
 
 const sparksPhoto = [[4, 10, '#FFD36E', 0], [30, 8, '#F48FB1', .7], [12, 70, '#B9A4E8', 1.4]]
   .map(([x, y, c, d]) => `<span class="scintille" style="--x:${x};top:${y}%;animation-delay:${d}s">${ART.etoile(c)}</span>`).join('');
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const isoJour = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const nomJour = iso => { const d = new Date(iso + 'T12:00'); return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`; };
+const ecart = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+const ficheParId = id => { for (const m of CATALOGUE) for (const c of m.chapitres) for (const f of c.fiches) if (f.id === id) return { ...f, m }; return null; };
+const cleCase = (mi, k) => `envol:mission:${mi.cle}:${k}`;
+function carteMission(mi, it, n, retard) {
+  const f = ficheParId(it.id); if (!f) return '';
+  const fait = ENVOL.store.get(cleCase(mi, it.k), false);
+  return `<li class="mi-fiche ${fait ? 'fait' : ''} ${f.m.c}">
+    <span class="mi-n" aria-hidden="true">${fait ? '✔' : n}</span>
+    <div class="mi-txt"><span class="mi-tags">${retard ? '<span class="mi-tag retard">À rattraper</span>' : ''}${it.rappel ? '<span class="mi-tag">Rappel 5 min</span>' : ''}<span class="mi-tag">${esc(f.num)}</span></span>
+      <b>${f.nom}</b><span>${esc(it.consigne || '')}</span></div>
+    <div class="mi-act"><a class="btn" href="${it.url || f.url}">Ouvrir</a>
+      <button class="btn doux mi-case" data-cle="${cleCase(mi, it.k)}" aria-pressed="${fait}">${fait ? 'Fait ✔' : 'C’est fait'}</button></div></li>`;
+}
+function blocMissions() {
+  if (!window.MISSIONS) return '';
+  const auj = isoJour(new Date());
+  const actives = MISSIONS.filter(mi => mi.date >= auj).sort((a, b) => a.date.localeCompare(b.date));
+  if (!actives.length) return '';
+  return `<section class="missions" aria-labelledby="mi-titre"><h2 id="mi-titre">🎯 Mes missions</h2>${actives.map(mi => {
+    const items = mi.seances.flatMap((s, si) => s.fiches.map((f, fi) => ({ ...f, jour: s.jour, k: `${si}-${fi}` })));
+    const fait = it => ENVOL.store.get(cleCase(mi, it.k), false);
+    const nb = items.filter(fait).length, pct = Math.round(100 * nb / items.length);
+    const j = ecart(auj, mi.date), mat = CATALOGUE.find(m => m.cle === mi.matiere);
+    const quand = j === 0 ? 'C’est aujourd’hui !' : j === 1 ? 'C’est demain !' : `Dans ${j} jours`;
+    const entete = `<div class="mi-tete ${mat ? mat.c : ''}"><div><p class="mi-quand">${quand}</p><h3>${esc(mi.titre)} · ${nomJour(mi.date)}</h3><p>${esc(mi.but || '')}</p></div>
+      <div class="mi-prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Révisions faites"><span style="width:${pct}%"></span></div><p class="mi-compte">${nb} / ${items.length} révisions faites</p></div>`;
+    let corps;
+    if (j === 0) corps = `<p class="mi-bravo">🍀 Tu as tout préparé. Respire, relis ta description une fois, et bonne chance !</p>`;
+    else {
+      const retard = items.filter(it => it.jour < auj && !fait(it)), dujour = items.filter(it => it.jour === auj);
+      const liste = [...retard.map(it => [it, true]), ...dujour.map(it => [it, false])];
+      if (liste.length && !liste.every(([it]) => fait(it))) corps = `<h4>Aujourd’hui, dans l’ordre</h4><ol class="mi-liste">${liste.map(([it, r], k) => carteMission(mi, it, k + 1, r)).join('')}</ol>`;
+      else {
+        const proch = mi.seances.find(s => s.jour > auj);
+        corps = `<p class="mi-bravo">${liste.length ? '🎉 Séance du jour finie, bravo !' : '✨ Rien à faire aujourd’hui.'}${proch ? ` Prochaine séance : <b>${nomJour(proch.jour)}</b>` : ' Tout est prêt pour le test.'}</p>`;
+      }
+    }
+    const programme = `<details class="mi-prog-detail"><summary>Voir tout le programme</summary>${mi.seances.map((s, si) => `<h4>${s.jour === auj ? 'Aujourd’hui · ' : ''}${nomJour(s.jour)}</h4><ol class="mi-liste petit">${s.fiches.map((f, fi) => carteMission(mi, { ...f, k: `${si}-${fi}` }, fi + 1, false)).join('')}</ol>`).join('')}</details>`;
+    return `<article class="mission">${entete}${corps}${programme}</article>`;
+  }).join('')}</section>`;
+}
+function brancherMissions() {
+  vue.querySelectorAll('.mi-case').forEach(b => b.onclick = () => {
+    const v = !ENVOL.store.get(b.dataset.cle, false); ENVOL.store.set(b.dataset.cle, v);
+    if (v) ENVOL.confettis(24);
+    const ouvert = vue.querySelector('.mi-prog-detail')?.open; accueil(); if (ouvert) vue.querySelector('.mi-prog-detail').open = true;
+  });
+}
 function accueil() {
   const toutes = CATALOGUE.flatMap(m => m.chapitres.flatMap(c => c.fiches.filter(f => f.id).map(f => ({ ...f, m }))));
   const faites = toutes.filter(f => lire(f.id)?.fait).length;
   const suivante = toutes.find(f => !lire(f.id)?.fait);
-  vue.innerHTML = `
+  vue.innerHTML = `${blocMissions()}
   <section class="hero ${DIAPO.length ? 'photo' : ''}">
     ${DIAPO.length ? `<div class="diapo" aria-roledescription="diaporama">${DIAPO.map((d, k) => `<img src="${d.src}" alt="${esc(d.alt)}" class="${k ? '' : 'on'}">`).join('')}</div>
     ${DIAPO.length > 1 ? `<div class="points">${DIAPO.map((_, k) => `<button aria-label="Image ${k + 1}" class="${k ? '' : 'on'}" data-k="${k}"></button>`).join('')}</div>` : ''}` : ''}
@@ -67,6 +120,7 @@ function accueil() {
     <a class="matiere ${m.c}" href="#${m.cle}">${ART.icones[m.ico]}<b>${m.nom}</b><small>${m.phrase}</small>
     <small>${nbFiches(m) ? nbFiches(m) + ' fiche' + (nbFiches(m) > 1 ? 's' : '') : 'Bientôt'}</small></a>`).join('')}</div>`;
   diaporama();
+  brancherMissions();
 }
 let minuteur;
 function diaporama() {
