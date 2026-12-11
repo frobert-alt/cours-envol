@@ -1,0 +1,22 @@
+/* Missions de révision (accueil) */
+.missions{margin:6px 0 26px}.missions>h2{margin:0 0 10px}
+.mission{background:var(--card);border-radius:28px;padding:18px;box-shadow:var(--sh);border:3px solid var(--rose);margin-bottom:16px}
+.mi-tete{border-radius:22px;padding:16px 20px;color:var(--ink)}
+.mi-tete h3{margin:2px 0 4px;font:700 1.5rem Fredoka,sans-serif}.mi-tete p{margin:0}
+.mi-quand{display:inline-block;background:var(--card);border-radius:999px;padding:3px 14px;font-weight:800;color:var(--fram-d)}
+.mi-prog{height:16px;border-radius:999px;background:#ffffffaa;margin-top:12px;overflow:hidden}.mi-prog span{display:block;height:100%;background:var(--fram);border-radius:999px;transition:width .4s}
+.mi-compte{font-weight:800;margin-top:6px!important;font-size:.95rem}
+.mission h4{font:600 1.15rem Fredoka,sans-serif;margin:16px 4px 8px;color:var(--fram-d)}
+.mi-liste{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mi-fiche{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:22px;background:var(--rose-l);border:3px solid transparent}
+.mi-fiche.fait{background:var(--menthe-l);opacity:.85}.mi-fiche.fait b{text-decoration:line-through;text-decoration-thickness:2px}
+.mi-n{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--fram);color:#fff;font:700 1.5rem Fredoka,sans-serif}
+.mi-fiche.fait .mi-n{background:var(--ok)}
+.mi-txt{display:flex;flex-direction:column;gap:3px}.mi-txt b{font:600 1.2rem Fredoka,sans-serif}
+.mi-tags{display:flex;flex-wrap:wrap;gap:6px}.mi-tag{background:var(--card);border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:800;color:var(--soft)}
+.mi-tag.retard{background:var(--peche);color:var(--ink)}
+.mi-act{display:flex;flex-direction:column;gap:10px}.mi-act .btn{min-height:46px;font-size:1rem;padding:8px 18px}
+.mi-bravo{font-size:1.15rem;font-weight:700;padding:14px 18px;border-radius:20px;background:var(--menthe-l);margin:14px 0 0}
+.mi-prog-detail{margin-top:14px}.mi-prog-detail summary{cursor:pointer;font-weight:800;color:var(--fram-d);min-height:44px;display:flex;align-items:center}
+.mi-liste.petit .mi-fiche{grid-template-columns:44px 1fr auto;padding:10px 12px}.mi-liste.petit .mi-n{width:40px;height:40px;font-size:1.15rem}
+@media(max-width:700px){.mi-fiche{grid-template-columns:44px 1fr}.mi-act{grid-column:1/-1;flex-direction:row}.mi-act .btn{flex:1}.mi-n{width:40px;height:40px;font-size:1.2rem}}
