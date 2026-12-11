@@ -1,9 +1,14 @@
 /* Images du diaporama de l'accueil (dossier img/). Ajouter une ligne par image. */
 window.DIAPO = [
+  { src: 'img/chien-1.jpg', alt: 'Un chiot golden retriever endormi sur un cahier ouvert.' },
   { src: 'img/diapo-1.jpg', alt: 'Un chaton roux endormi sur un cahier.' },
+  { src: 'img/chien-2.jpg', alt: 'Un chiot beagle assis à côté d’une pile de livres colorés.' },
   { src: 'img/diapo-2.jpg', alt: 'Un lapin blanc à côté de livres d’école.' },
+  { src: 'img/chien-3.jpg', alt: 'Deux chiots cavaliers King Charles qui courent dans les fleurs roses.' },
   { src: 'img/diapo-3.jpg', alt: 'Une figurine de licorne près d’un cahier.' },
+  { src: 'img/chien-4.jpg', alt: 'Un chiot samoyède blanc couché près d’une trousse et de crayons.' },
   { src: 'img/diapo-4.jpg', alt: 'Une licorne dans une prairie fleurie.' },
+  { src: 'img/chien-5.jpg', alt: 'Un chiot corgi dans un panier de fleurs roses.' },
   { src: 'img/diapo-5.jpg', alt: 'Trois chatons roux dans un panier fleuri.' },
   { src: 'img/accueil-1.jpg', alt: 'Une élève écrit dans son cahier, un chat roux couché à côté d’elle.' }
 ];
