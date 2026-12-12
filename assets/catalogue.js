@@ -19,6 +19,9 @@ window.DIAPO = [
 window.CATALOGUE = [
   { cle: 'maths', photo: 'img/maths.jpg', nom: 'Maths', ico: 'maths', c: 'c-maths', phrase: 'Calculer, raisonner, comprendre',
     chapitres: [
+      { titre: 'Chapitre 4 · Multiplication de nombres décimaux', fiches: [
+        { num: 'Ex. 25 et 37', nom: 'Multiplier deux décimaux · p. 70-71', type: 'Exercices guidés', url: 'maths/multiplier-decimaux-ex25-37.html', id: 'maths-c4-ex25-37', date: '2026-12-12' }
+      ] },
       { titre: 'Chapitre 5 · Addition et soustraction', fiches: [
         { num: 'Fiche 1', nom: 'Addition, soustraction', type: 'Exercices guidés', url: 'maths/chap5-fiche1.html', id: 'maths-c5-f1', date: '2026-12-03' },
         { num: 'Fiche 2', nom: 'Ordre de grandeur', type: 'Exercices guidés', url: 'maths/chap5-fiche2.html', id: 'maths-c5-f2', date: '2026-12-03' },
