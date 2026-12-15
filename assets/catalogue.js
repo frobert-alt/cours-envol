@@ -20,7 +20,8 @@ window.CATALOGUE = [
   { cle: 'maths', photo: 'img/maths.jpg', nom: 'Maths', ico: 'maths', c: 'c-maths', phrase: 'Calculer, raisonner, comprendre',
     chapitres: [
       { titre: 'Chapitre 4 · Multiplication de nombres décimaux', fiches: [
-        { num: 'Ex. 25 et 37', nom: 'Multiplier deux décimaux · p. 70-71', type: 'Exercices guidés', url: 'maths/multiplier-decimaux-ex25-37.html', id: 'maths-c4-ex25-37', date: '2026-12-12' }
+        { num: 'Ex. 25 et 37', nom: 'Multiplier deux décimaux · p. 70-71', type: 'Exercices guidés', url: 'maths/multiplier-decimaux-ex25-37.html', id: 'maths-c4-ex25-37', date: '2026-12-12' },
+        { num: 'Ex. 16 et 59', nom: 'Multiplier par 10, 100… et par 0,1 ; 0,01… · p. 70 et 72', type: 'Exercices guidés', url: 'maths/multiplier-10-100-0-1-ex16-59.html', id: 'maths-c4-ex16-59', date: '2026-12-15' }
       ] },
       { titre: 'Chapitre 5 · Addition et soustraction', fiches: [
         { num: 'Fiche 1', nom: 'Addition, soustraction', type: 'Exercices guidés', url: 'maths/chap5-fiche1.html', id: 'maths-c5-f1', date: '2026-12-03' },
@@ -41,6 +42,9 @@ window.CATALOGUE = [
   { cle: 'francais', photo: 'img/francais.jpg', nom: 'Français', ico: 'francais', c: 'c-francais', phrase: 'Lire, écrire, bien conjuguer', chapitres: [] },
   { cle: 'anglais', photo: 'img/anglais.jpg', nom: 'Anglais', ico: 'anglais', c: 'c-anglais', phrase: 'Speak, play, learn',
     chapitres: [
+      { titre: 'Axe 1 · Personnes et personnages · Mascots', fiches: [
+        { num: 'Words p. 46', nom: 'Mascots · apprendre le vocabulaire et écrire les noms', type: 'Vocabulaire + jeux', url: 'anglais/mascots.html', id: 'anglais-words-mascots', date: '2026-12-15' }
+      ] },
       { titre: 'Tom\'s World · Friends and family', fiches: [
         { num: 'Activité 1', nom: 'His, her ou their ?', type: 'Exercice B', url: 'anglais/determinants-possessifs.html', date: '2026-12-03' },
         { num: 'Activité 2', nom: 'Possessifs et génitif · cours et jeu', type: 'Cours + jeu', url: 'anglais/possessifs-et-genitif.html', date: '2026-12-03' },
