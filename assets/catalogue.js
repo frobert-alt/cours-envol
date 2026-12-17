@@ -21,7 +21,8 @@ window.CATALOGUE = [
     chapitres: [
       { titre: 'Chapitre 4 · Multiplication de nombres décimaux', fiches: [
         { num: 'Ex. 25 et 37', nom: 'Multiplier deux décimaux · p. 70-71', type: 'Exercices guidés', url: 'maths/multiplier-decimaux-ex25-37.html', id: 'maths-c4-ex25-37', date: '2026-12-12' },
-        { num: 'Ex. 16 et 59', nom: 'Multiplier par 10, 100… et par 0,1 ; 0,01… · p. 70 et 72', type: 'Exercices guidés', url: 'maths/multiplier-10-100-0-1-ex16-59.html', id: 'maths-c4-ex16-59', date: '2026-12-15' }
+        { num: 'Ex. 16 et 59', nom: 'Multiplier par 10, 100… et par 0,1 ; 0,01… · p. 70 et 72', type: 'Exercices guidés', url: 'maths/multiplier-10-100-0-1-ex16-59.html', id: 'maths-c4-ex16-59', date: '2026-12-15' },
+        { num: 'Devoirs 4/01', nom: 'Ex. 34 et 40 p. 71 · Ex. 57 p. 72 (le mot caché)', type: 'Devoirs guidés', url: 'maths/devoirs-4-janvier.html', id: 'maths-c4-devoirs-4jan', date: '2026-12-17' }
       ] },
       { titre: 'Chapitre 5 · Addition et soustraction', fiches: [
         { num: 'Fiche 1', nom: 'Addition, soustraction', type: 'Exercices guidés', url: 'maths/chap5-fiche1.html', id: 'maths-c5-f1', date: '2026-12-03' },
@@ -39,7 +40,12 @@ window.CATALOGUE = [
         { num: 'Révision', nom: 'Les tables de multiplication', type: 'Jeu de révision', url: 'maths/tables-multiplication.html', id: 'maths-tables-multiplication', date: '2026-12-05' }
       ] }
     ] },
-  { cle: 'francais', photo: 'img/francais.jpg', nom: 'Français', ico: 'francais', c: 'c-francais', phrase: 'Lire, écrire, bien conjuguer', chapitres: [] },
+  { cle: 'francais', photo: 'img/francais.jpg', nom: 'Français', ico: 'francais', c: 'c-francais', phrase: 'Lire, écrire, bien conjuguer',
+    chapitres: [
+      { titre: 'Poésie · L’enfant-animal', fiches: [
+        { num: 'Devoir 4/01', nom: 'Mon 4e poème de l’enfant-animal (d’après Indian-castor)', type: 'Écriture guidée', url: 'francais/poeme-enfant-animal.html', id: 'francais-poeme-enfant-animal', date: '2026-12-17' }
+      ] }
+    ] },
   { cle: 'anglais', photo: 'img/anglais.jpg', nom: 'Anglais', ico: 'anglais', c: 'c-anglais', phrase: 'Speak, play, learn',
     chapitres: [
       { titre: 'Axe 1 · Personnes et personnages · Mascots', fiches: [
